@@ -267,7 +267,7 @@ function renderQuizModal() {
       <div class="quiz-menu-banner">
         <div>
           <h3>⏱️ Đề Thi Thử Tổng Hợp (40 Câu / 60 Phút)</h3>
-          <p>Ngân hàng gồm <strong>${totalAll} câu</strong> (40 câu Slide + 71 câu trắc nghiệm FIT-NEU CNTT1140) trải đều Chương 1 → 6.</p>
+          <p>Ngân hàng gồm <strong>${totalAll} câu</strong> (${QUIZ_BANK.filter(q => !q.source).length} câu Slide &amp; bẫy chi tiết + ${QUIZ_BANK.filter(q => q.source === "FIT-NEU CNTT1140").length} câu FIT-NEU CNTT1140) trải đều Chương 1 → 6.</p>
           <p class="quiz-best-note">${bestText}</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">

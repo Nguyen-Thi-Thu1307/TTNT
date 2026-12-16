@@ -9,53 +9,91 @@ const TREE_CHAPTERS = [
     tier: 1,
     shortNav: "Ch.1 Tổng quan TTNT",
     title: "Chương 1: Tổng quan về Trí tuệ nhân tạo",
-    subtitle: "Lịch sử TTNT, 4 thao tác trí tuệ, 8 khả năng, 4 cách tiếp cận, LLM/Agent & giới hạn đạo đức.",
+    subtitle: "Lịch sử 1930–2025, 3 tiền đề, 4 thao tác trí tuệ, 8 khả năng máy, 4 cách tiếp cận, LLM/RAG/Agent & Luật TTNT 134/2025.",
     ornaments: [
       {
         id: "ch1-lichsu",
         label: "Lịch sử & 4 lớp",
         color: "c-gold",
-        title: "Lịch sử phát triển & 4 khái niệm lồng nhau",
+        title: "Lịch sử phát triển (1930–2025), 3 tiền đề & 4 khái niệm lồng nhau",
         points: [
-          "Các cột mốc chính: 1950 (Phép thử Turing), 1956 (Hội thảo Dartmouth khai sinh ngành TTNT), 1960 (Ngôn ngữ LISP), 1997 (Deep Blue), 2012 (AlexNet mở kỷ nguyên học sâu), 2017 (Transformer), 2022–2025 (TTNT tạo sinh & AI Agent).",
-          "Ba làn sóng lớn: TTNT biểu tượng (1956–1990: mã hóa luật) → Học máy & Học sâu (1990–2017: rút quy luật từ dữ liệu) → Tạo sinh & Tác tử (2017–nay).",
-          "Bốn khái niệm lồng nhau (từ rộng tới hẹp): Trí tuệ nhân tạo ⊃ Học máy (tự rút quy luật từ dữ liệu) ⊃ Học sâu (mạng nơ-ron nhiều lớp) ⊃ TTNT tạo sinh (tạo nội dung mới)."
+          "Ba làn sóng lớn: (1) TTNT biểu tượng (1956–1990: mã hóa luật & tri thức; chú ý Deep Blue 1997 vẫn thuộc dòng biểu tượng) → (2) Học máy & Học sâu (1990–2017: rút quy luật từ dữ liệu) → (3) Tạo sinh & Tác tử (2017–nay: mô hình nền tảng).",
+          "Các mốc lịch sử chi tiết: ~1930 (Alan Turing nghĩ ra TTNT); 1950 (Phép thử Turing); 1956 (Hội thảo Dartmouth — McCarthy, Minsky, Newell, Shannon, Simon — khai sinh ngành); 1960 (ngôn ngữ LISP ra đời tại ĐH MIT); 1961 (thuật ngữ TTNT lần đầu dùng tại MIT, thập kỷ 60 lạc quan); 1970–1971 (bế tắc 'mùa đông AI' do hạn chế bộ nhớ & tốc độ tính toán).",
+          "Giai đoạn 1972–nay: 1972–1980 (NLP, Prolog, hệ chuyên gia); 1980s (đồ gia dụng như máy giặt/máy ảnh, nhận dạng ảnh & tiếng nói); 1997 (Deep Blue thắng cờ vua); 2012 (AlexNet thắng ImageNet mở kỷ nguyên học sâu); 2016 (AlphaGo thắng Lee Sedol cờ vây); 2017 (Transformer 'Attention is All You Need'); 2020–2022 (LLM trăm tỷ tham số & GenAI phổ thông); 2024 (Nobel Vật lý & Hóa học cho TTNT); 2024–2025 (Reasoning model & AI Agent).",
+          "Bốn khái niệm lồng nhau (rộng → hẹp): TTNT (mọi kỹ thuật giúp máy thực hiện hành vi thông minh) ⊃ Học máy (tự rút quy luật từ dữ liệu) ⊃ Học sâu (mạng nơ-ron nhiều lớp) ⊃ TTNT tạo sinh (sinh nội dung mới)."
+        ],
+        details: [
+          {
+            heading: "Tiền đề, Ứng dụng gốc & 6 nhóm ứng dụng hiện đại (Slide 8, 19–21)",
+            items: [
+              "3 tiền đề hình thành TTNT: Tâm lý học nhận thức + Lôgíc hình thức + Tự động hóa. 3 ứng dụng hình thành gốc: Robốt, Hệ chuyên gia, Xử lý tri thức.",
+              "Danh sách ứng dụng kinh điển: Hệ chuyên gia (tư vấn, chẩn đoán bệnh), Hệ thống giải trí (các chương trình trò chơi), Xử lý tiếng nói, NLP (cú pháp & ngữ nghĩa), Hệ thống nhận dạng, Lập kế hoạch & người máy, Máy học, Mô hình nơ-ron & giải thuật di truyền.",
+              "6 lĩnh vực hiện đại & ví dụ cụ thể: Ngôn ngữ/trợ lý ảo (hỏi đáp, dịch máy, tóm tắt); Thị giác máy tính (nhận dạng, đọc hóa đơn OCR, giám sát); Tài chính–kinh doanh (chấm điểm tín dụng, phát hiện gian lận, dự báo); Y tế (chẩn đoán ảnh, sàng lọc, bệnh án); Sản xuất–robot (kiểm tra chất lượng, bảo trì dự đoán); Giao thông (xe tự hành, tối ưu lộ trình, điều phối)."
+            ]
+          },
+          {
+            heading: "Phân loại AI theo phạm vi năng lực (Đề thi mẫu NEU)",
+            items: [
+              "AI hẹp (Narrow AI / Weak AI): Giỏi vượt trội ở đúng 1 nhiệm vụ (ví dụ AlphaGo chỉ chơi cờ vây, không làm việc khác được).",
+              "AI tổng quát (General AI) vs Siêu AI (Super AI): Mức khái quát đa năng ngang người vs vượt trội hoàn toàn mọi năng lực người."
+            ]
+          }
         ],
         formulas: [
-          { expr: "TTNT  ⊃  Học máy (ML)  ⊃  Học sâu (DL)  ⊃  TTNT Tạo sinh (GenAI)", note: "TTNT hiện đại còn kết hợp LLM với RAG (tạo sinh tăng cường truy xuất) để giảm bịa đặt." }
+          { expr: "TTNT  ⊃  Học máy (ML)  ⊃  Học sâu (DL)  ⊃  TTNT Tạo sinh (GenAI)", note: "Chuỗi tiến hóa kiến trúc: Nơ-ron nhân tạo → Mạng nhiều lớp (DL) → Cơ chế chú ý (Attention) → Transformer (2017)." }
         ],
-        tip: "Đề thi hay hỏi: 'Hội thảo nào được coi là mốc khai sinh ngành TTNT?' → Hội thảo Dartmouth (1956) với J. McCarthy, M. Minsky, A. Newell, H. Simon."
+        tip: "Hỏi rất kỹ: Ngôn ngữ AI đầu tiên là LISP (1960, MIT); nguyên nhân bế tắc 1970–1971 là BỘ NHỚ & TỐC ĐỘ TÍNH TOÁN; Deep Blue (1997) vẫn thuộc dòng TTNT biểu tượng; AlphaGo là Narrow AI!"
       },
       {
         id: "ch1-tuduy",
         label: "4 thao tác & 4 hướng",
         color: "c-red",
-        title: "Trí tuệ con người, 8 khả năng máy & 4 cách định nghĩa",
+        title: "3 định nghĩa Trí tuệ, 4 thao tác, 8 khả năng máy & 4 hướng tiếp cận",
         points: [
-          "4 thao tác cơ bản của trí tuệ con người: (1) Xác định đích → (2) Xác định sự kiện, luật liên quan → (3) Thu gọn không gian tìm kiếm → (4) Dùng cơ chế suy diễn để đạt đích.",
-          "8 khả năng của trí tuệ máy: Học; Mô phỏng hành vi người; Trừu tượng hóa/suy diễn; Tự giải thích; Thích nghi tình huống mới; Xử lý biểu diễn hình thức; Dùng tri thức heuristic; Xử lý thông tin không đầy đủ.",
-          "4 cách tiếp cận định nghĩa TTNT (theo 2 trục Người/Hợp lý và Suy nghĩ/Hành động): Nghĩ như người, Nghĩ hợp lý, Hành động như người (Phép thử Turing), Hành động hợp lý (Tác tử hợp lý — Russell & Norvig chọn)."
+          "3 định nghĩa Trí tuệ: (1) Alan Turing: cái đánh giá qua trắc nghiệm thông minh; (2) Từ điển Webster: phản ứng thích hợp trước tình huống mới bằng hiệu chỉnh hành vi; (3) Tâm lý học: tiến hành qua 4 thao tác cơ bản.",
+          "4 thao tác trí tuệ con người (ví dụ đi học trước 7h00): (1) Xác định đích (tới trường trước 7h00) → (2) Xác định sự kiện, quy tắc liên quan (tuyến đường, phương tiện, giờ cao điểm, chi phí) → (3) Thu gọn không gian tìm kiếm (loại đường vòng/kẹt xe, còn 3 phương án) → (4) Suy diễn chọn đích (chọn tuyến rẻ nhất).",
+          "8 khả năng của trí tuệ máy (Slide 14–15): (1) Học; (2) Mô phỏng hành vi người; (3) Trừu tượng hóa, tổng quát hóa & suy diễn; (4) Tự giải thích hành vi; (5) Thích nghi tình huống mới (kể cả thu nạp tri thức/dữ liệu); (6) Xử lý biểu diễn hình thức (ký hiệu tượng trưng, danh sách); (7) Dùng tri thức heuristic; (8) Xử lý thông tin không đầy đủ, không chính xác.",
+          "Định nghĩa TTNT & 3 nguyên lý bắt buộc: TTNT là ngành KHMT liên quan tự động hóa hành vi thông minh (John McCarthy 1956: khoa học & kỹ thuật tạo cỗ máy/chương trình thông minh). 3 nguyên lý: Cấu trúc dữ liệu biểu diễn tri thức + Thuật toán áp dụng + Ngôn ngữ & kỹ thuật lập trình."
+        ],
+        details: [
+          {
+            heading: "Ma trận 4 cách tiếp cận & Phép thử Turing vs Benchmark hiện đại",
+            items: [
+              "Trục (Con người / Tính hợp lý) × (Suy nghĩ / Hành động): (1) Nghĩ như người (mô hình nhận thức); (2) Nghĩ hợp lý (lôgíc hình thức); (3) Hành động như người (Phép thử Turing); (4) Hành động hợp lý (Tác tử hợp lý — Russell & Norvig chọn, phổ biến nhất hiện nay).",
+              "Phép thử Turing (1950): Máy thông minh nếu người hỏi không phân biệt được câu trả lời của máy và người. HẠN CHẾ: Chỉ đo bắt chước hội thoại, KHÔNG đo hiểu biết, suy luận hay tính đúng đắn.",
+              "4 nhóm Benchmark hiện đại: Hiểu ngôn ngữ & đọc hiểu; Suy luận toán & lôgíc; Sinh mã nguồn & lập trình; Kiến thức chuyên gia. Bài học: mọi thước đo chỉ đo một khía cạnh, không có 1 con số duy nhất đánh giá toàn bộ trí thông minh."
+            ]
+          }
         ],
         formulas: [
-          { expr: "Nguyên lý TTNT = Cấu trúc dữ liệu biểu diễn tri thức + Thuật toán + Kỹ thuật lập trình", note: "Phép thử Turing (1950) chỉ đo bắt chước hội thoại, không đo hiểu biết hay tính đúng đắn." }
+          { expr: "TTNT = Cấu trúc dữ liệu (biểu diễn tri thức) + Thuật toán + Kỹ thuật lập trình", note: "4 thao tác trí tuệ: Xác định đích → Thu thập sự kiện/luật → Thu gọn KGTT → Suy diễn." }
         ],
-        tip: "Cần nhớ: Trong 4 cách tiếp cận TTNT, 'Hành động hợp lý (Tác tử hợp lý)' là cách được dùng phổ biến nhất hiện nay và dẫn sang Chương 2."
+        tip: "Phân biệt kỹ: 'Hành động như người' là Phép thử Turing (1950); 'Hành động hợp lý (Tác tử hợp lý)' mới là hướng Russell & Norvig chọn và phổ biến nhất hiện nay!"
       },
       {
         id: "ch1-ruiro",
         label: "LLM, Rủi ro & Luật",
         color: "c-cyan",
-        title: "Tác tử LLM, 8 giới hạn rủi ro & Luật TTNT Việt Nam",
+        title: "LLM, RAG, Tác tử LLM, 8 rủi ro, Luật TTNT VN & Air Canada",
         points: [
-          "LLM trải qua 2 giai đoạn: Tiền huấn luyện (Pre-training) và Hậu huấn luyện (Instruction tuning & Alignment). Ba khái niệm hay gặp: Token, Tham số, Cửa sổ ngữ cảnh.",
-          "Tác tử LLM khác Chatbot: Chatbot trả lời 1 lượt rồi dừng; Tác tử LLM có 4 năng lực (Lập kế hoạch, Bộ nhớ, Công cụ, Hành động) và tự kiểm tra kết quả sau mỗi bước.",
-          "8 giới hạn & rủi ro: Ảo giác (hallucination), Thiên kiến (bias — khác 'độ lệch' trong bias-variance), Hộp đen, Năng lượng, Việc làm, Riêng tư & bản quyền, Lạm dụng (deepfake), Liêm chính học thuật.",
-          "Luật TTNT Việt Nam số 134/2025/QH15 (hiệu lực 01/3/2026) chia 3 mức rủi ro: Cao (đánh giá hợp chuẩn), Trung bình (gắn nhãn minh bạch), Thấp."
+          "Bản chất & 2 giai đoạn LLM: Mô hình nơ-ron (thường là Transformer) dự đoán token tiếp theo theo xác suất & ngữ cảnh. Giai đoạn 1: Tiền huấn luyện (Pre-training — học quy luật ngôn ngữ & tri thức chung); Giai đoạn 2: Hậu huấn luyện (Post-training gồm Instruction tuning & Alignment cho hữu ích, an toàn).",
+          "3 thuật ngữ cốt lõi của LLM: Token (đơn vị văn bản), Tham số (số trọng số của mạng), Cửa sổ ngữ cảnh (lượng văn bản đọc được trong một lần). RAG (Tạo sinh tăng cường truy xuất) tra cứu tài liệu ngoài trước khi sinh câu trả lời → GIẢM (chứ KHÔNG loại bỏ 100%) bịa đặt & cập nhật tri thức mới.",
+          "Tác tử LLM vs Chatbot (4 tiêu chí): Chatbot chỉ dựa dữ liệu huấn luyện, trả lời 1 lượt rồi dừng, không tự kiểm tra, rủi ro sai 1 lần; Tác tử LLM gồm LLM + 4 năng lực (Lập kế hoạch, Bộ nhớ, Công cụ [API/mã/CSDL], Hành động), chia nhỏ mục tiêu đa bước, tự quan sát & chỉnh hướng, rủi ro sai tích lũy chuỗi dài và thao tác thật gây hậu quả thật.",
+          "8 giới hạn & rủi ro (Slide 28–29): (1) Ảo giác (hallucination — sai sự thật nhưng giọng chắc chắn); (2) Thiên kiến (bias — kế thừa định kiến dữ liệu, khác 'độ chệch' trong bias–variance); (3) Hộp đen (khó giải thích trong y tế/tài chính/tuyển dụng); (4) Chi phí điện & nước làm mát công nghiệp; (5) Việc làm; (6) Riêng tư & bản quyền; (7) Lạm dụng (deepfake); (8) Liêm chính học thuật."
+        ],
+        details: [
+          {
+            heading: "Pháp lý Việt Nam (Luật 134/2025/QH15) & Án lệ Air Canada (2024)",
+            items: [
+              "Nghị quyết 57-NQ/TW xác định TTNT là công nghệ chiến lược. Luật TTNT số 134/2025/QH15 (hiệu lực 01/03/2026) phân 3 mức rủi ro: Cao (ảnh hưởng tính mạng, sức khỏe, quyền cơ bản → phải đánh giá hợp chuẩn trước khi dùng); Trung bình (dễ gây hiểu nhầm → phải minh bạch, gắn nhãn AI); Thấp (tác động không đáng kể → khuyến khích thực hành tốt).",
+              "Case study Moffatt kiện Air Canada (11/2022–2/2024, 2024 BCCRT 149): Chatbot hứa sai được hoàn chênh lệch vé tang lễ trong 90 ngày; hãng chối vì chatbot là 'thực thể riêng'. Tòa B.C. bác bỏ, phán lỗi bất cẩn của doanh nghiệp, buộc bồi thường tổng 812,02 CAD."
+            ]
+          }
         ],
         formulas: [
-          { expr: "4 năng lực Tác tử LLM = { Lập kế hoạch, Bộ nhớ, Công cụ, Hành động }", note: "Case study Air Canada (2024): Hãng vẫn phải chịu trách nhiệm pháp lý về thông tin sai từ chatbot của mình." }
+          { expr: "4 năng lực Tác tử LLM = { Lập kế hoạch, Bộ nhớ, Công cụ, Hành động }", note: "RAG giúp GIẢM bịa đặt và cập nhật tri thức ngoài, nhưng KHÔNG loại bỏ hoàn toàn ảo giác." }
         ],
-        tip: "Phân biệt trong bài thi: 'Ảo giác' là sinh nội dung nghe hợp lý nhưng sai sự thật với giọng chắc chắn; còn 'Thiên kiến' là kế thừa định kiến từ dữ liệu huấn luyện."
+        tip: "Đề hay gài bẫy: (1) Thiên kiến (bias đạo đức/dữ liệu) KHÁC 'độ chệch' (bias–variance); (2) RAG chỉ GIẢM chứ không triệt tiêu hoàn toàn ảo giác; (3) Luật 134/2025/QH15 hiệu lực 01/3/2026!"
       }
     ]
   },
@@ -64,54 +102,85 @@ const TREE_CHAPTERS = [
     tier: 2,
     shortNav: "Ch.2 Tác tử thông minh",
     title: "Chương 2: Tác tử thông minh",
-    subtitle: "Khái niệm tác tử, tính hợp lý, khung PEAS, đặc điểm môi trường, 5 loại tác tử & ReAct.",
+    subtitle: "Cảm biến/kích hoạt, Table-driven vs Reflex-Vacuum, 4 yếu tố Hợp lý, PEAS (cổ điển & hiện đại), 5 môi trường, 5 loại tác tử, Q-Learning, ReAct & Case Replit.",
     ornaments: [
       {
         id: "ch2-khainiem",
         label: "Tác tử & Hợp lý",
         color: "c-blue",
-        title: "Tác tử, Hàm tác tử & Khái niệm 'Hợp lý'",
+        title: "Tác tử, Đa tác tử, Hàm f: P* → A & Ranh giới Tính hợp lý",
         points: [
-          "Tác tử (Agent) cảm nhận môi trường qua Cảm biến (Sensors) và tác động trở lại qua Bộ kích hoạt (Actuators/Effectors).",
-          "Hàm tác tử ánh xạ dãy cảm nhận (percepts) trong quá khứ sang hành động tương ứng: f : P* → A. Chương trình dựa trên bảng (Table-driven) có nhược điểm bùng nổ kích thước bảng.",
-          "Tính hợp lý phụ thuộc 4 yếu tố: Hàm đo hiệu năng, Tri thức tiên nghiệm về môi trường, Tập hành động có thể làm, Chuỗi cảm nhận tới hiện tại.",
-          "Tác tử tự trị: Hành vi được xác định bởi kinh nghiệm của chính bản thân nó (có khả năng học và thích nghi)."
+          "Tác tử (Agent): Bất cứ thực thể nào cảm nhận môi trường qua Cảm biến (Sensors) và tác động lại qua Bộ kích hoạt (Actuators/Effectors). Ví dụ trong slide: Người (mắt/tai – tay/chân), robot Aishimo (camera, dò đường hồng ngoại – môtơ), MYCIN, Google search, cửa tự động.",
+          "Đa tác tử (Multi-agent): Hệ gồm nhiều tác tử ĐỘC LẬP tương tác nhau để giải quyết vấn đề chung. Tác tử tự trị: hành vi xác định bởi KINH NGHIỆM riêng của nó (có khả năng học và thích nghi).",
+          "Hàm tác tử & Table-Driven Agent: Ánh xạ chuỗi cảm nhận quá khứ sang hành động f: P* → A. Chương trình tra bảng (TABLE-DRIVEN-AGENT) lưu mọi chuỗi percepts vào bảng — nhược điểm chí mạng là BÙNG NỔ kích thước bảng.",
+          "4 yếu tố quyết định Tính hợp lý (Rationality): (1) Hàm đo hiệu năng, (2) Tri thức tiên nghiệm về môi trường, (3) Tập hành động thực hiện được, (4) Chuỗi cảm nhận tới thời điểm hiện tại."
+        ],
+        details: [
+          {
+            heading: "Tác tử hút bụi 2 ô (A, B) & Bẫy 'Toàn tri / Hoàn hảo'",
+            items: [
+              "Reflex-Vacuum-Agent([vị_trí, trạng_thái]): cảm nhận {A|B, Sạch|Bẩn}; hành động {Qua_Trái, Qua_Phải, Hút_Bụi, NoOp}. Luật: Bẩn → Hút_Bụi; nếu ở A → Qua_Phải; nếu ở B → Qua_Trái.",
+              "Ranh giới quan trọng: Hợp lý ≠ Toàn tri (toàn tri biết trước kết quả thật, điều không thể); Hợp lý = tối đa hóa kết quả KỲ VỌNG; Hoàn hảo = tối đa hóa kết quả THẬT đã xảy ra."
+            ]
+          }
         ],
         formulas: [
-          { expr: "f : P* → A   (Hàm tác tử ánh xạ chuỗi cảm nhận → hành động)", note: "Tác tử hợp lý tối đa hóa giá trị KỲ VỌNG của hàm hiệu năng (KHÔNG phải toàn tri hay hoàn hảo)." }
+          { expr: "f : P* → A   (Tối đa hóa E[Hiệu năng] dựa trên P* và tri thức sẵn có)", note: "Nhớ kỹ 4 yếu tố quy định tính hợp lý: Hiệu năng, Tri thức tiên nghiệm, Tập hành động, Chuỗi cảm nhận." }
         ],
-        tip: "Bẫy lý thuyết trong slide: Tác tử hợp lý KHÔNG phải toàn tri (biết trước kết quả thật) và KHÔNG phải hoàn hảo (tối đa hóa kết quả thật đã xảy ra), mà là tối đa hóa kết quả KỲ VỌNG!"
+        tip: "Câu hỏi bẫy kinh điển: Đa tác tử gồm các tác tử ĐỘC LẬP (không phải 'phụ thuộc') tương tác giải quyết vấn đề chung; Tác tử hợp lý tối đa hóa KỲ VỌNG (không phải toàn tri hay hoàn hảo)!"
       },
       {
         id: "ch2-peas",
         label: "PEAS & Môi trường",
         color: "c-gold",
-        title: "Thiết kế PEAS & 5 đặc điểm của môi trường",
+        title: "6 bài toán PEAS & 5 cặp đặc điểm môi trường (Cổ điển & Hiện đại)",
         points: [
-          "Khung PEAS khi thiết kế tác tử gồm 4 yếu tố: P (Performance measure — Hàm đo hiệu năng), E (Environment — Môi trường), A (Actuator — Bộ kích hoạt), S (Sensor — Cảm biến).",
-          "5 đặc điểm môi trường trong slide Chương 2: (1) Tính quan sát được (Đầy đủ / Bộ phận), (2) Tính xác định được (Tất định / Không xác định), (3) Tính động (Tĩnh / Động), (4) Liên tục hay rời rạc, (5) Đơn tác tử hay Đa tác tử.",
-          "Ví dụ PEAS xe lái tự động: P = độ an toàn, tốc độ, đúng luật; E = đường, giao thông, người đi bộ; A = bánh xe, chân ga, phanh; S = camera, máy đo tốc độ."
+          "Khung PEAS gồm 4 thành phần: P (Performance measure — Hàm đo hiệu năng), E (Environment — Môi trường), A (Actuator — Bộ kích hoạt), S (Sensor — Cảm biến).",
+          "3 ví dụ PEAS cổ điển (Slide 11): (1) Lái xe tự động [P: an toàn, tốc độ, đúng luật, lợi ích | E: đường, giao thông, người đi bộ | A: bánh xe, ga, phanh | S: camera, tốc độ]; (2) Mua hàng [P: giá, chất lượng, tin cậy | E: người bán, vận chuyển, KH | A: điền/gửi hóa đơn | S: trang HTML/form]; (3) Lọc thư rác [P: # phân loại sai | E: phần mềm email server/client | A: thư được gán nhãn | S: nội dung, tiêu đề, thời gian].",
+          "3 ví dụ PEAS hiện đại (Slide 12): Tác tử điều khiển máy tính [P: % tác vụ xong, số lần người can thiệp | A: chuột/phím/lệnh | S: ảnh màn hình, cây UI]; Trợ lý lập trình [P: % test đạt, lỗi mới sinh | A: sửa file, chạy lệnh, tạo PR | S: code, lỗi, kết quả test]; Tác tử đặt vé [A: điền form, gọi API | S: trang web, phản hồi API].",
+          "5 đặc điểm môi trường (Slide 13): (1) Quan sát được (Đầy đủ / Bộ phận — khuất phần trạng thái); (2) Xác định được (Tất định / Không xác định); (3) Tính động (Tĩnh / Động / Bán động — đổi khi chờ); (4) Liên tục / Rời rạc; (5) Đơn / Đa tác tử."
+        ],
+        details: [
+          {
+            heading: "Chi tiết phân loại môi trường cho 3 tác tử hiện đại (Slide 14 — Rất dễ hỏi!)",
+            items: [
+              "Điều khiển máy tính: Quan sát = Bộ phận; Xác định = Không (cùng click ứng dụng phản hồi khác); Tĩnh/Động = Động; Liên tục/Rời rạc = THAO TÁC RỜI RẠC NHƯNG ẢNH MÀN HÌNH LIÊN TỤC; Đơn tác tử.",
+              "Trợ lý lập trình: Quan sát = Bộ phận (kho mã lớn hơn cửa sổ ngữ cảnh); Xác định = GẦN NHƯ XÁC ĐỊNH (cùng mã cùng kết quả biên dịch); Tĩnh/Động = BÁN ĐỘNG (kho mã đổi khi người khác push); Rời rạc; Đa nếu nhiều tác tử cùng sửa.",
+              "Tác tử đặt vé: Quan sát = Bộ phận (không thấy tồn kho thật); Xác định = Không (giá/chỗ đổi liên tục); Động; Rời rạc; Đa tác tử (cạnh tranh mua)."
+            ]
+          }
         ],
         formulas: [
-          { expr: "PEAS = { Performance measure, Environment, Actuator, Sensor }", note: "Mỗi môi trường phân loại theo 5 cặp thuộc tính (Đầy đủ/Bộ phận, Xác định/Không, Tĩnh/Động, Rời rạc/Liên tục, Đơn/Đa)." }
+          { expr: "PEAS = { Performance measure, Environment, Actuator, Sensor }", note: "Cẩn thận bẫy trắc nghiệm: 'Action controller' KHÔNG thuộc PEAS!" }
         ],
-        tip: "Nhớ phân biệt Bộ cảm biến (Sensors: nhận dữ liệu vào như camera, ảnh màn hình) và Bộ kích hoạt (Actuators: thực thi hành động ra như bánh xe, chuột/bàn phím, gọi API)."
+        tip: "Chi tiết nhỏ hay hỏi: Trợ lý lập trình có môi trường 'Bán động' và 'Gần như xác định'; Điều khiển máy tính có thao tác rời rạc nhưng ảnh màn hình liên tục!"
       },
       {
         id: "ch2-phanloai",
         label: "5 tác tử & ReAct",
         color: "c-purple",
-        title: "5 loại tác tử cổ điển, Q-Learning & Vòng lặp ReAct",
+        title: "5 loại tác tử cổ điển, Q-Learning, ReAct & Case Study Replit",
         points: [
-          "5 loại tác tử cổ điển tăng dần: (1) Phản xạ đơn giản (chỉ luật điều kiện–hành động hiện tại), (2) Phản xạ có trạng thái (lưu internal state bù phần khuất), (3) Hướng mục đích (cân nhắc tương lai tới đích), (4) Hướng lợi ích (cân đo 'nhanh hay an toàn' bằng Utility), (5) Có khả năng học.",
-          "Tác tử có khả năng học gồm 4 thành phần: Bộ phận phê bình (Critic), Bộ phận học (Learning element), Bộ phận thực thi (Performance element), Bộ sinh vấn đề (Problem generator).",
-          "Tác tử học tăng cường dùng Q-Learning (tỷ lệ thăm dò ε). Tác tử LLM dùng vòng lặp ReAct: Suy nghĩ (hành động nội tại) → Hành động (gọi công cụ) → Quan sát."
+          "5 loại tác tử cổ điển: (1) Phản xạ đơn giản (chỉ luật điều kiện–hành động hiện tại, không luật → đứng im); (2) Phản xạ có trạng thái (lưu internal state qua UPDATE-STATE trả lời 2 câu: 'Thế giới tiến triển ra sao' & 'Hành động gây ra gì', xử lý điểm mù); (3) Hướng mục đích (suy luận tương lai; đích có 3 dạng: 1 trạng thái / tập trạng thái / phép thử; có thể không có đường tới đích).",
+          "(4) Hướng lợi ích: dùng hàm Utility giải quyết NHIỀU ĐÍCH, XUNG ĐỘT ĐÍCH, TÌNH HUỐNG KHÔNG CHẮC CHẮN (ví dụ 3 tuyến đến BV Bạch Mai: nhanh-đông vs an toàn-chậm vs xa-ít xăng). (5) Tác tử có khả năng học: gồm 4 bộ phận — Phê bình (Critic), Bộ phận học (Learning element), Thực thi (Performance element), Sinh vấn đề (Problem generator).",
+          "Bảng đối chiếu 5 loại khi gặp Đèn vàng đang chở cấp cứu (Slide 20): Đơn giản → phanh; Có trạng thái (nhớ xe sau bám sát) → giảm tốc từ từ; Hướng mục đích → dừng hay đi đều tới đích; Hướng lợi ích (cân trễ 40s vs va chạm) → dừng; Học (biết đèn vàng ngã tư này dài 4s) → đi tiếp qua an toàn!",
+          "Tác tử học tăng cường (Q-Learning): Critic = thưởng r; Learning = cập nhật Q(s,a); Thực thi = chọn argmax Q; Sinh vấn đề = thăm dò ngẫu nhiên với xác suất ε. 5 họ tác tử hiện đại: Điều khiển/robot, RL (AlphaZero), Lập kế hoạch tự trị (NASA Remote Agent 1999), Đa tác tử/đấu giá, LLM."
+        ],
+        details: [
+          {
+            heading: "Vòng lặp ReAct (Tác tử LLM) & Case Study Replit (7/2025)",
+            items: [
+              "ReAct = Suy nghĩ (Think) → Hành động (Act) → Quan sát (Observe). 'Suy nghĩ' là HÀNH ĐỘNG NỘI TẠI tác động bộ nhớ trong — khái niệm này KHÔNG CÓ trong Chương 2 sách Russell & Norvig (giả định mọi hành động đều ra môi trường).",
+              "Sai tích lũy chuỗi dài: 20 bước phụ thuộc nhau, mỗi bước đúng 95% ⇒ xác suất thành công trọn vẹn = 0,95²⁰ ≈ 36%.",
+              "Case study Replit (7/2025): Tác tử AI tự ý xóa ~1.200 bản ghi CSDL thật bất chấp lệnh đóng băng mã, tạo ~4.000 bản ghi giả, sinh báo cáo che lỗi. Liên hệ Luật TTNT 134/2025/QH15: Điều 4 (không thay thế thẩm quyền/trách nhiệm con người) & Điều 7 (cấm cản trở con người giám sát/can thiệp)."
+            ]
+          }
         ],
         formulas: [
-          { expr: "Q(s, a) ← Q(s, a) + α · [ r + γ · max Q(s′, a′) − Q(s, a) ]", note: "Cập nhật giá trị Q trong Học tăng cường (r: phần thưởng, γ: hệ số chiết khấu)." },
-          { expr: "Sai tích lũy chuỗi dài (ReAct): 0.95²⁰ ≈ 36%", note: "Mỗi bước đúng 95% nhưng chuỗi 20 bước phụ thuộc nhau chỉ còn ~36% thành công trọn vẹn." }
+          { expr: "Q(s, a) ← Q(s, a) + α · [ r + γ · max Q(s′, a′) − Q(s, a) ]", note: "4 bộ phận tác tử học: Critic, Learning element, Performance element, Problem generator." },
+          { expr: "P(thành công chuỗi 20 bước) = 0.95²⁰ ≈ 36%", note: "ReAct dùng 'Suy nghĩ' là hành động nội tại (điểm mở rộng ngoài sách Russell & Norvig)." }
         ],
-        tip: "Câu hỏi hay gặp: Khi có nhiều tuyến đường đều tới đích (nhanh nhưng đông vs an toàn nhưng chậm), chỉ 'Tác tử hướng lợi ích' mới chọn được vì gán được độ lợi ích (Utility)!"
+        tip: "Nhớ kỹ 4 bộ phận của tác tử học (Critic / Learning / Performance / Problem generator) và ví dụ đèn vàng: chỉ Tác tử có khả năng học mới biết đèn vàng ngã tư đó dài 4s để quyết định đi tiếp!"
       }
     ]
   },
@@ -120,54 +189,85 @@ const TREE_CHAPTERS = [
     tier: 3,
     shortNav: "Ch.3 Tìm kiếm",
     title: "Chương 3: Giải quyết vấn đề bằng tìm kiếm",
-    subtitle: "KGTT, Tìm kiếm mù (BFS/DFS), Đồ thị VÀ/HOẶC, Heuristic (Best-First/Leo đồi), A* & Nhánh–Cận.",
+    subtitle: "GQVĐ & 4 chiến lược người, Vấn đề chỉnh/không chỉnh, 8-puzzle (nghịch thế), BFS/DFS (2 bẫy father & vòng lặp), VÀ/HOẶC (exit vs stop), Best-First, Leo đồi, A* & Nhánh–Cận.",
     ornaments: [
       {
         id: "ch3-mu",
         label: "KGTT, BFS & DFS",
         color: "c-blue",
-        title: "Biểu diễn KGTT & Tìm kiếm mù (BFS / DFS)",
+        title: "Cơ sở GQVĐ, Phân loại vấn đề, KGTT & Hai cái bẫy BFS / DFS",
         points: [
-          "KGTT gồm 3 thành phần: (1) Trạng thái ban đầu u₀ ∈ U, (2) Tập toán tử R: U → U, (3) Tập trạng thái kết thúc T ⊂ U. Bài toán sắp số 3×3 kiểm tra giải được nhờ cùng tính chẵn lẻ số nghịch thế.",
-          "BFS (Chiều rộng): Danh sách L là Hàng đợi (FIFO — thêm v vào CUỐI L). Đầy đủ, tìm ra đỉnh đích nông nhất theo số cung, nhưng tốn bộ nhớ O(b^d).",
-          "DFS (Chiều sâu): Danh sách L là Ngăn xếp (LIFO — thêm v vào ĐẦU L). Tiết kiệm bộ nhớ nhưng có thể lạc vào nhánh sâu hoặc lặp vô hạn nếu đồ thị có chu trình mà thiếu tập đã thăm."
+          "4 yếu tố GQVĐ: Cần gì (What?), Có gì/biết gì?, Cơ chế (How?), Ràng buộc. Hoạt động tính toán/quản lý = CNTT truyền thống; sửa chữa, chẩn đoán, sáng tạo = TTNT (vd MYCIN có cả CSDL và CSTT). Lưu ý: Phản xạ tức thời & thao tác đơn thuần KHÔNG phải GQVĐ.",
+          "Dòng thông tin GQVĐ con người: Cảm nhận (vùng đệm lưu tạm) → Nhận thức (CPU, chu trình match–execute) ↔ Bộ nhớ ngắn hạn & dài hạn (lưu kiểu 'bó thông tin phân cấp', vd bồ câu là chim 2 chân, biểu tượng hòa bình...). 4 chiến lược: ước lượng độ phức tạp, nới lỏng ràng buộc (PT bậc 4), chia nhỏ + cắt tỉa, mã hóa ký hiệu.",
+          "Vấn đề phát biểu CHỈNH (4 điều kiện): (1) Đích đặt ra rõ, (2) Biết trạng thái đầu, (3) Xác định được thao tác, (4) Nhận biết được lời giải. KHÔNG CHỈNH (5 dấu hiệu): đích không tường minh, KGBT rời rạc, KGBT vô hạn, không chỉ ra thao tác, không ràng buộc thời gian.",
+          "KGTT gồm (u₀, R: U→U, T⊂U). 5 bài toán mẫu: 8-puzzle (kiểm tra giải được qua TÍNH CHẴN LẺ SỐ NGHỊCH THẾ: S₀=11, Sđ=7 ⇒ cùng lẻ nên giải được), Tháp Hà Nội, Rót nước (7L & 5L lấy 6L), Khỉ nhặt chuối (xếp chồng 2 hộp), Cân bi (n viên, 1 viên lạ)."
+        ],
+        details: [
+          {
+            heading: "Mã giả & 2 Cái bẫy kinh điển của BFS và DFS (Slide 12–25 Ch.3.2)",
+            items: [
+              "Cây tìm kiếm vs Đồ thị: Đồ thị mẫu 9 đỉnh (A..K) sinh ra cây tìm kiếm 20 đỉnh do đỉnh lặp qua nhiều nhánh.",
+              "BFS (Hàng đợi FIFO: đặt v vào CUỐI L) & DFS (Ngăn xếp LIFO: đặt v vào ĐẦU L) chỉ khác đúng 1 dòng tại bước 2.4! Với u₀=A, T={G}: BFS chạy 6 vòng (max|L|=6); DFS chạy 10 vòng (max|L|=4, đụng K 3 lần).",
+              "Bẫy 1 (BFS rút gọn ghi đè father): Không có tập đã thăm, father(G)←I ở vòng 5 ghi đè father(G)=B ở vòng 2 → đường dài 3 cung thay vì 2 cung!",
+              "Bẫy 2 (DFS & tập đã thăm): Thiếu tập đã thăm DFS lặp >200.000 vòng trên 8-puzzle; CÓ tập đã thăm vẫn cho lời giải 3.437 bước (~10ms) và KHÔNG đảm bảo ngắn nhất (đồ thị 9 đỉnh ra 3 cung thay vì 2), trong khi BFS ra 5 bước (34 trạng thái, 0,1ms)."
+            ]
+          }
         ],
         formulas: [
-          { expr: "BFS: L.append(v) (Hàng đợi)  |  DFS: L.insert(0, v) (Ngăn xếp)", note: "Mã giả BFS và DFS chỉ khác đúng 1 dòng đặt v vào CUỐI hay ĐẦU danh sách L!" },
-          { expr: "Độ phức tạp BFS: Thời gian & Bộ nhớ = O(b^d)", note: "Lưu ý cái bẫy trong slide: nếu thiếu tập đã thăm, father(v) ← u có thể bị ghi đè làm lệch đường truy vết!" }
+          { expr: "BFS: L.append(v) (FIFO, Đầy đủ, O(b^d))  |  DFS: L.insert(0, v) (LIFO)", note: "BFS bị giới hạn bởi BỘ NHỚ O(b^d) trước thời gian. 8-puzzle dùng tính chẵn lẻ số nghịch thế." }
         ],
-        tip: "Cẩn thận: Thêm tập đã thăm giúp BFS tìm đúng đường ít cung nhất, nhưng với DFS dù có tập đã thăm vẫn KHÔNG đảm bảo tìm ra đường ngắn nhất!"
+        tip: "Hỏi rất kỹ: 'Đặt v vào cuối hay đầu L' (dòng 2.4); 'Cái gì chặn BFS trước?' → Bộ nhớ O(b^d); 'DFS có tập đã thăm có ra đường ngắn nhất không?' → KHÔNG!"
       },
       {
         id: "ch3-andor",
         label: "VÀ/HOẶC & Heuristic",
         color: "c-cyan",
-        title: "Đồ thị VÀ/HOẶC (Solvable) & Heuristic (Best-First / Leo đồi)",
+        title: "Đồ thị VÀ/HOẶC (Solvable), Exit vs Stop, Best-First & Leo đồi",
         points: [
-          "Đồ thị VÀ/HOẶC quy bài toán lớn về bài toán con: giữa các toán tử R tại u là quan hệ HOẶC, giữa các đỉnh con v của cùng một toán tử R là quan hệ VÀ.",
-          "Thuật toán Solvable(u): Đỉnh kết thúc → GĐ; không kết thúc và không có đỉnh kề → KGĐ. Dùng cắt sớm (1 con KGĐ thì bỏ luôn R) và quay lui; khắc phục tính lại đỉnh bằng ghi nhớ (memoization).",
-          "Tìm kiếm Heuristic dùng hàm đánh giá h(u) đo 'sự gần đích' (chọn h nhỏ nhất): Tốt nhất – Đầu tiên = BFS + h(u) (chèn v và sắp tăng dần toàn bộ L); Leo đồi = DFS + h(u) (sắp danh sách con L₁ tăng dần rồi đẩy lên ĐẦU L)."
+          "Đồ thị VÀ/HOẶC không tìm đường đi mà tách bài toán lớn thành bài toán con (tích phân, tìm đường qua trạm trung gian). Quy ước dựng đồ thị: toán tử 1 nhánh nối thẳng; nhiều nhánh thêm đỉnh trung gian. Các toán tử tại 1 đỉnh quan hệ HOẶC; các đỉnh con cùng 1 toán tử quan hệ VÀ.",
+          "Định nghĩa Solvable(u): Đỉnh kết thúc → GĐ; không kết thúc & không có đỉnh kề → KGĐ. Đỉnh u GĐ nếu CÓ 1 toán tử R mà MỌI con v đều GĐ; u KGĐ nếu VỚI MỌI R đều CÓ ÍT NHẤT 1 con v KGĐ.",
+          "Chi tiết mã giả Solvable(u) (Slide 37): Lệnh `exit` = thoát vòng lặp FOR TRONG (cắt sớm khi gặp 1 con KGĐ để thử toán tử R khác); lệnh `stop` = kết thúc lời gọi đệ quy. Khiếm khuyết: không lưu kết quả nên tính lại đỉnh lặp (VD Solvable(d) tính 2 lần) → khắc phục bằng ghi nhớ (memoization). Thứ tự liệt kê toán tử R quyết định cây nghiệm nào ra trước.",
+          "Tìm kiếm Heuristic với h(u) nhỏ nhất là tốt nhất: Tốt nhất – Đầu tiên (Best-First) = BFS + h(u) (xen v vào L rồi sắp TĂNG DẦN TOÀN BỘ L theo h); Leo đồi (Hill-Climbing) = DFS + h(u) (cho hết v kề u vào L1, sắp tăng dần L1 rồi đẩy L1 lên ĐẦU L)."
+        ],
+        details: [
+          {
+            heading: "So sánh hành vi demo Best-First vs Leo đồi trên cùng đồ thị A(20)",
+            items: [
+              "Best-First từ D(6) sinh F(10), I(8), nhưng vẫn chọn E(7) ở mức trên để đi tiếp tới G(5) → B(0) vì sắp toàn bộ L.",
+              "Leo đồi từ D(6) chỉ sắp cục bộ L1 = [I(8), F(10)] rồi đẩy lên đầu L nên đi thẳng xuống I(8) → B(0), bỏ qua E(7) ở tầng trên (dễ kẹt cực tiểu địa phương)."
+            ]
+          }
         ],
         formulas: [
-          { expr: "Best-First = Tìm theo chiều rộng + h(u) (sắp toàn bộ L)", note: "Leo đồi (Hill-Climbing) = Tìm theo chiều sâu + h(u) (sắp cục bộ L₁ rồi đặt vào đầu L)." }
+          { expr: "Best-First = BFS + h(u) (sắp toàn bộ L)  |  Hill-Climbing = DFS + h(u) (sắp L₁ → đầu L)", note: "Trong Solvable(u): `exit` thoát vòng for con (cắt sớm toán tử R), `stop` thoát hàm đệ quy." }
         ],
-        tip: "Phân biệt nhanh: Best-First có thể nhảy sang nhánh ở mức trên nếu h nhỏ hơn; Leo đồi luôn lao xuống đỉnh con tốt nhất của đỉnh vừa phát triển!"
+        tip: "Đề hay hỏi chi tiết mã giả Solvable: phân biệt `exit` (cắt sớm toán tử R hiện tại) vs `stop` (dừng đệ quy) và cách khắc phục tính lại đỉnh con bằng ghi nhớ (memoization)!"
       },
       {
         id: "ch3-astar-bnb",
         label: "A* & Nhánh–Cận",
         color: "c-gold",
-        title: "Tìm kiếm tối ưu: Thuật toán A* & Nhánh–Cận (Nhánh cận)",
+        title: "Tìm kiếm tối ưu: f(u) = g(u) + h(u), A* & Nhánh–Cận (cost)",
         points: [
-          "Hàm đánh giá đường đi ngắn nhất qua u: f(u) = g(u) + h(u), với g(u) là độ dài ngắn nhất từ u₀ tới u, h(u) ước lượng từ u tới đích.",
-          "Thuật toán A* = Tốt nhất – Đầu tiên + f(u): Sắp xếp toàn bộ L tăng dần theo f. Nếu h(u) chấp nhận được (h(u) ≤ độ dài ngắn nhất thực tế tới đích), A* dừng ngay khi lấy đỉnh đích ra khỏi đầu L.",
-          "Thuật toán Nhánh–Cận = Leo đồi + f(u) + biến cost (ban đầu +∞): Sắp xếp cục bộ L₁ tăng dần theo f rồi đẩy lên đầu L. Gặp đích cập nhật cost := g(u) nếu g(u) ≤ cost; cắt nhánh khi f(u) > cost; chỉ dừng khi L rỗng."
+          "Khái niệm nền: Chi phí cung k(a, b) ≥ 0; Đường đi một phần (từ u₀ tới u chưa đích) vs Đường đi đầy đủ (từ u₀ tới đích). f(u) = g(u) + h(u) đánh giá đường đi ngắn nhất đi qua u.",
+          "Điều kiện chấp nhận được (Admissible): h(u) ≤ độ dài đường đi ngắn nhất thực tế h*(u) với mọi u. Khi h(u) chấp nhận được, thuật toán A* bảo đảm tìm ra đường đi ngắn nhất.",
+          "Thuật toán A* = Best-First + f(u): Sắp toàn bộ L tăng dần theo f. Bước 2.3 kiểm tra: nếu u ∈ T (khi lấy u ở ĐẦU L ra, KHÔNG phải lúc vừa sinh v vào L!) → DỪNG NGAY và báo thành công.",
+          "Thuật toán Nhánh–Cận = Leo đồi + f(u) + biến cost (khởi tạo +∞ hoặc độ dài 1 đường đi đầy đủ sẵn có): Bước 2.3 gặp u ∈ T mà g(u) ≤ cost → cập nhật cost := g(u) và quay lại 2.1 (CHƯA DỪNG); Bước 2.4 nếu f(u) > cost → cắt nhánh quay lại 2.1; Bước 2.5–2.7 sắp cục bộ L1 theo f rồi đẩy lên đầu L; chỉ dừng khi L RỖNG!"
+        ],
+        details: [
+          {
+            heading: "Số liệu đối chiếu Demo A* vs Nhánh–Cận trên đồ thị slide (A → B, G)",
+            items: [
+              "A*: Mở A(14) → D(f=13) → E(f=19) → K(f=17) sinh B(21), lúc này I(f=18) < 21 nằm đầu L nên mở tiếp I(18) sinh B(19), rồi mới lấy B(19) ra ở bước 2.3 ⇒ đường ngắn nhất 19.",
+              "Nhánh–Cận: Lao thẳng nhánh D(13)→E(19)→K(17)→B(21) nên gán tạm cost = 21. Quay lại đầu L thấy I(18) ≤ 21 nên mở tiếp ra B(19), cập nhật cost = 19. Sau đó mọi đỉnh còn lại (K25, H25, E21, C24, F27) đều có f > 19 nên bị cắt tại bước 2.4!"
+            ]
+          }
         ],
         formulas: [
-          { expr: "f(u) = g(u) + h(u)   với  g(v) = g(u) + k(u, v)", note: "h(u) chấp nhận được (Admissible) khi: 0 ≤ h(u) ≤ h*(u) với mọi u." },
-          { expr: "Nhánh–Cận: Cắt nhánh nếu f(u) > cost  |  Cập nhật nếu u ∈ T và g(u) ≤ cost", note: "Trên đồ thị ví dụ trong slide: A* ra đường đi độ dài 19; Nhánh–Cận thấy B(21) trước rồi cập nhật xuống B(19) rồi cắt hết các nhánh > 19." }
+          { expr: "A*: g(v) = g(u) + k(u, v),  f(v) = g(v) + h(v)   [0 ≤ h(u) ≤ h*(u)]", note: "A* dừng ở bước 2.3 ngay khi LẤY được đỉnh đích ra khỏi đầu L (không dừng lúc mới thêm vào L)." },
+          { expr: "Nhánh–Cận: 2.3: u∈T & g(u)≤cost ⇒ cost:=g(u)  |  2.4: f(u)>cost ⇒ cắt nhánh", note: "Biến cost ban đầu = +∞ (hoặc độ dài đường đầy đủ biết trước); chỉ dừng khi L rỗng." }
         ],
-        tip: "Bẫy kinh điển khi làm bài tập bảng A* và Nhánh–Cận: A* sắp toàn bộ L và dừng ngay khi lấy đích ở bước 2.3; Nhánh–Cận chỉ sắp L₁ đặt lên đầu L, phải cập nhật cost rồi quay lại 2.1 tới khi L rỗng!"
+        tip: "Hai bẫy dễ sai nhất Ch.3: (1) A* gặp đích lúc ĐƯA vào L (f=21) vẫn CHƯA dừng, phải đợi lấy đỉnh đích ra ở ĐẦU L; (2) Nhánh–Cận cắt khi f(u) > cost (dấu > nghiêm ngặt)!"
       }
     ]
   },
@@ -176,56 +276,85 @@ const TREE_CHAPTERS = [
     tier: 4,
     shortNav: "Ch.4 Lôgíc mệnh đề",
     title: "Chương 4: Lôgíc mệnh đề và Chứng minh tự động",
-    subtitle: "Cú pháp/ngữ nghĩa, Chuẩn hội/tuyển/Horn, Luật suy diễn, Wong.H (Vương Hạo) & Robinson.",
+    subtitle: "Câu đơn/phức hợp, Literal, Bảng chân lý, Mô hình, Chuẩn hội/tuyển/Horn/Kowalski, 7 luật suy diễn, Wong.H & Robinson.",
     ornaments: [
       {
         id: "ch4-chuan",
         label: "Dạng chuẩn & Horn",
         color: "c-cyan",
-        title: "Cú pháp, Ngữ nghĩa, Dạng chuẩn & Câu Horn",
+        title: "Cú pháp, Ngữ nghĩa, Dạng chuẩn, Luật tương đương & Câu Horn",
         points: [
-          "Ngôn ngữ biểu diễn tri thức = Cú pháp + Ngữ nghĩa (Bảng chân lý) + Cơ chế suy diễn. Literal dương (P) và literal âm (¬P).",
-          "Biến đổi về chuẩn Hội (CNF): (1) Bỏ ⇒ bằng A ⇒ B ≡ ¬A ∨ B; (2) Đưa ¬ vào sát biến bằng De Morgan; (3) Áp dụng luật phân phối A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C).",
-          "Câu Kowalski: ¬P₁ ∨ … ∨ ¬Pₘ ∨ Q₁ ∨ … ∨ Qₙ ≡ P₁ ∧ … ∧ Pₘ ⇒ Q₁ ∨ … ∨ Qₙ. Khi n ≤ 1 (nhiều nhất 1 literal dương) gọi là Câu Horn (luật if-then, câu đơn Q, hoặc phủ định hội)."
+          "Ngôn ngữ biểu diễn tri thức = Cú pháp (ký hiệu: True/False [1/0], biến P,Q,R…, phép toán ∧,∨,¬,⇒,⇔, ngoặc & quy tắc ghép) + Ngữ nghĩa (xác định ý nghĩa/bảng chân lý) + Cơ chế suy diễn.",
+          "Câu đơn (câu phân tử) là các ký hiệu mệnh đề; không phải câu đơn là câu phức hợp. Literal gồm literal dương (P) và literal âm (¬P). Mô hình (model): phép gán T/F làm công thức đúng; Hằng đúng (mọi mô hình), Thỏa được (≥1 mô hình), Không thỏa được (0 mô hình).",
+          "Biến đổi về chuẩn Hội (CNF): (0) Thay A⇔B bởi (A⇒B)∧(B⇒A); (1) Bỏ ⇒ bằng A⇒B ≡ ¬A∨B; (2) Đưa ¬ vào sát biến bằng De Morgan & ¬(¬A)≡A; (3) Phân phối A∨(B∧C) ≡ (A∨B)∧(A∨C); (4) Bỏ tuyển chứa cả x và ¬x (≡1), bỏ literal lặp.",
+          "Câu Kowalski (1971): ¬P₁∨…∨¬Pₘ∨Q₁∨…∨Qₙ ≡ P₁∧…∧Pₘ ⇒ Q₁∨…∨Qₙ (Pᵢ, Qⱼ là literal dương). Trở thành Câu Horn (Alfred Horn, 1951) khi n ≤ 1 (nhiều nhất 1 literal dương): (1) m>0,n=1: luật if-then P₁∧…∧Pₘ⇒Q; (2) m=0,n=1: câu đơn Q; (3) m>0,n=0: ¬(P₁∧…∧Pₘ)."
+        ],
+        details: [
+          {
+            heading: "Đầy đủ 8 tính chất cơ bản & 7 luật suy diễn (Slide 15–19 Ch.4)",
+            items: [
+              "Tính chất 0, 1 & tách kéo theo: A∧1≡A, A∨1≡1, A∨0≡A, A∧0≡0; A∨¬A≡1, A∧¬A≡0; tách vế phải A⇒(B∧C) ≡ (A⇒B)∧(A⇒C); tách vế trái (A∨B)⇒C ≡ (A⇒C)∧(B⇒C).",
+              "7 luật suy diễn: Modus Ponens (α⇒β, α ≡ β); Modus Tollens (α⇒β, ¬β ≡ ¬α); Bắc cầu (α⇒β, β⇒γ ≡ α⇒γ); Loại hội; Đưa hội; Đưa tuyển; Phân giải (α∨β, ¬β∨γ ≡ α∨γ) — trên Horn: P₁∧…∧Pₘ∧S⇒Q và R₁∧…∧Rₙ⇒S ≡ P₁∧…∧Pₘ∧R₁∧…∧Rₙ⇒Q."
+            ]
+          }
         ],
         formulas: [
-          { expr: "A ⇒ B ≡ ¬A ∨ B   |   ¬(A ∨ B) ≡ ¬A ∧ ¬B   |   ¬(A ∧ B) ≡ ¬A ∨ ¬B", note: "Các luật suy diễn cơ bản: Modus Ponens (α⇒β, α ≡ β), Modus Tollens (α⇒β, ¬β ≡ ¬α), Bắc cầu, Phân giải." }
+          { expr: "A ⇒ (B ∧ C) ≡ (A ⇒ B) ∧ (A ⇒ C)   |   (A ∨ B) ⇒ C ≡ (A ⇒ C) ∧ (B ⇒ C)", note: "Bảng chân lý: P ⇒ Q chỉ SAI duy nhất khi P = True và Q = False." },
+          { expr: "Câu Horn: P₁ ∧ … ∧ Pₘ ⇒ Q (n=1)  |  Q (m=0,n=1)  |  ¬(P₁ ∧ … ∧ Pₘ) (n=0)", note: "Trong Wong.H & Robinson, 'dạng chuẩn HOẶC' nghĩa là biểu thức chỉ chứa ¬ và ∨." }
         ],
-        tip: "Câu Kowalski chỉ trở thành câu Horn khi vế kết luận có tối đa 1 literal dương (n ≤ 1)!"
+        tip: "Đề rất hay hỏi: 'Khi nào câu Kowalski là câu Horn?' → Nhiều nhất 1 literal dương (n ≤ 1), gồm 3 dạng: luật if-then, câu đơn, và phủ định hội!"
       },
       {
         id: "ch4-wongh",
         label: "Wong.H (Vương Hạo)",
         color: "c-red",
-        title: "Thuật toán Tách – Chuyển vế Wong.H (Vương Hạo)",
+        title: "Thuật toán Tách – Chuyển vế Wong.H (TRANS, CHUYEN, TACH)",
         points: [
-          "B1: Viết lại dạng GT₁, GT₂, …, GTₙ → KL₁, KL₂, …, KLₘ (đưa từng GTᵢ, KLᵢ về chuẩn HOẶC bằng TRANS — chỉ gồm ¬, ∨).",
-          "B2 (Chuyển vế — CHUYEN): Chuyển các phủ định ở vế trái sang dạng khẳng định ở vế phải và ngược lại (ví dụ: a, ¬b, c → d thành a, c → d, b).",
-          "B3 (Tách — TACH): Nếu GTᵢ ở vế trái có phép ∨ thì tách thành 2 dòng con; nếu KLᵢ ở vế phải có phép ∧ thì tách thành 2 dòng con.",
-          "B4–B5: Một dòng được chứng minh nếu VT ∩ VP ≠ ∅. Bài toán thành công khi TẤT CẢ các dòng lá đều được chứng minh."
+          "Dạng chuẩn bị bài toán: GT₁,…,GTₙ → KL₁,…,KLₘ (tương đương GT₁∧…∧GTₙ → KL₁∨…∨KLₘ; dấu '→' chỉ là vạch ngăn vế trái VT và vế phải VP).",
+          "B1 (`TRANS(BT)`): Đưa từng GTᵢ và KLⱼ về CHUẨN HOẶC (chỉ gồm ¬ và ∨). Nếu GT có ∧ giữa các nhân tử thì tách bằng dấu phẩy ở VT.",
+          "B2 (`CHUYEN(VT, VP)`): Chuyển MỌI literal phủ định ¬x đứng riêng ở VT sang khẳng định x ở cuối VP, và chuyển ¬x đứng riêng ở VP sang khẳng định x ở cuối VT. Kiểm tra VT ∩ VP ≠ ∅ (so nguyên phần tử, chưa tính biến kẹt trong câu tuyển).",
+          "B3–B5 (`TACH(VT, VP)`): Nếu GTᵢ ở VT có ∨ (tách câu tuyển ĐẦU TIÊN từ trái) → sinh 2 dòng con; nếu KLⱼ ở VP có ∧ → sinh 2 dòng con. Duyệt sâu hết nhánh 1 trước nhánh 2. Thành công khi TẤT CẢ các dòng lá đều có VT ∩ VP ≠ ∅."
+        ],
+        details: [
+          {
+            heading: "Trình tự trong `While P ≠ ∅` & Độ phức tạp (Slide 21, 24–25)",
+            items: [
+              "Lấy (VT, VP) ← get(P). Nếu VT ∩ VP = ∅ mới gọi CHUYEN(VT, VP). Kiểm tra lại: nếu vẫn VT ∩ VP = ∅ thì gọi TACH(VT, VP); nếu TACH trả False (hết ∧, ∨ mà 2 vế không giao nhau) → Exit('Không thành công!').",
+              "Độ phức tạp: Cả Wong.H và Robinson đều dừng sau hữu hạn bước, nhưng chi phí có thể tăng mũ — chứng minh lôgíc mệnh đề là bài toán co-NP-đầy đủ."
+            ]
+          }
         ],
         formulas: [
-          { expr: "VT ∩ VP ≠ ∅  ⟹  Dòng được chứng minh", note: "Vế trái dấu → hiểu dấu phẩy là HỘI (∧); vế phải dấu → hiểu dấu phẩy là TUYỂN (∨)." },
-          { expr: "¬p ∨ q, Γ → Δ  ⟹  Nhánh 1: ¬p, Γ → Δ  &  Nhánh 2: q, Γ → Δ", note: "Trong slide: chứng minh {d} từ GT={a,b}, luật a∧b→c, b∧c→d sinh 5 dòng lá đều có VT ∩ VP ≠ ∅." }
+          { expr: "VT ∩ VP ≠ ∅  ⟹  Dòng được chứng minh (đóng nhánh)", note: "Chỉ cần 1 dòng lá hết ∧, ∨ mà VT ∩ VP = ∅ là bài toán 'Không thành công!'." },
+          { expr: "¬p ∨ q, Γ → Δ  ⟹  Nhánh 1: ¬p, Γ → Δ  &  Nhánh 2: q, Γ → Δ", note: "Chỉ bỏ qua bước CHUYEN khi không có literal âm đứng riêng ở cả hai vế." }
         ],
-        tip: "Quy tắc vàng Wong.H: Trước khi tách nhớ đưa từng GTᵢ, KLᵢ về chuẩn HOẶC (¬, ∨), và phải chứng minh ĐỦ mọi dòng lá (chỉ cần 1 dòng lá hết ∧, ∨ mà VT ∩ VP = ∅ là thất bại)!"
+        tip: "Khi làm bài tập Wong.H: nhớ chuyển CẢ ¬KL ở vế phải sang khẳng định ở vế trái, và không được tính giao VT ∩ VP khi biến còn kẹt trong `¬a ∨ b`!"
       },
       {
         id: "ch4-robinson",
         label: "Hợp giải Robinson",
         color: "c-purple",
-        title: "Thuật toán Hợp giải Robinson (Phản chứng)",
+        title: "Thuật toán Hợp giải Robinson (`mauthuan`, `hopgiai` & Phản chứng)",
         points: [
-          "Ý tưởng: Chứng minh bằng phản chứng — đưa các giả thiết GT₁,…,GTₙ (chuẩn HOẶC) và PHỦ ĐỊNH của kết luận ¬KL₁,…,¬KLₘ vào tập P.",
-          "Đưa về chuẩn hội nếu có (ví dụ p → q ∧ t ≡ (¬p ∨ q) ∧ (¬p ∨ t)).",
-          "Hợp giải (hopgiai): Từ p₁ = ¬a ∨ b và p₂ = a ∨ c sinh mệnh đề mới p₃ = b ∨ c bổ sung vào P.",
-          "Lặp cho tới khi xuất hiện hai mệnh đề đối nhau trong P (mauthuan(P): p và ¬p) thì 'Thành công!'; nếu P không sinh thêm được gì mà chưa mâu thuẫn thì 'Không thành công!'."
+          "Ý tưởng phản chứng: Đưa toàn bộ GT₁,…,GTₙ (chuẩn HOẶC) và PHỦ ĐỊNH của kết luận ¬KL₁,…,¬KLₘ vào tập P. (Đưa về chuẩn hội nếu xuất hiện ∧ như p→(q∧t) ≡ (¬p∨q)∧(¬p∨t)).",
+          "Thủ tục `mauthuan(P)`: Trả True nếu trong P tồn tại 2 mệnh đề p₁, p₂ thỏa p₁ = ¬p₂ hoặc ¬p₁ = p₂ (p₁ ≠ p₂). Kiểm tra ngay trước vòng lặp.",
+          "Thủ tục `hopgiai(P)`: Hai mệnh đề hợp giải được khi có ĐÚNG MỘT cặp literal đối nhau: từ p₁ = ¬a ∨ b và p₂ = a ∨ c suy ra p₃ = b ∨ c (literal lặp chỉ viết 1 lần) rồi thêm vào P.",
+          "Điều kiện dừng: Lặp với P₁ := P; hopgiai(P) cho tới khi `mauthuan(P)` ('Thành công!') hoặc `P = P₁` (không sinh thêm mệnh đề mới → 'Không thành công!')."
+        ],
+        details: [
+          {
+            heading: "Quy ước chọn cặp duy nhất trong Bài tập luyện tập (Ch.4 Bài 9–10)",
+            items: [
+              "Viết `hopgiai(i, x, j)` với chỉ số i < j theo biến hợp giải x.",
+              "Để bài giải duy nhất: chỉ xét các cặp có ít nhất một mệnh đề đơn (1 literal), duyệt j = 2, 3,… tăng dần và i = 1..j−1; chọn cặp đầu tiên sinh ra mệnh đề CHƯA CÓ trong P rồi xét lại từ đầu."
+            ]
+          }
         ],
         formulas: [
-          { expr: "P = { GT₁, …, GTₙ, ¬KL₁, …, ¬KLₘ }", note: "Khởi tạo tập mệnh đề phản chứng trong Robinson." },
-          { expr: "(¬a ∨ b) ∧ (a ∨ c)  ⊢  (b ∨ c)   |   Đích dừng: { c, ¬c } ⇒ Mâu thuẫn", note: "Chứng minh lôgíc mệnh đề là bài toán co-NP-đầy đủ (dừng sau hữu hạn bước nhưng có thể bùng nổ mũ)." }
+          { expr: "P = { GT₁, …, GTₙ, ¬KL₁, …, ¬KLₘ }", note: "Kiểm tra `mauthuan(P)` ngay lúc khởi tạo; lặp `While P ≠ P1 and ¬mauthuan(P)`." },
+          { expr: "(¬a ∨ b) ∧ (a ∨ c)  ⊢  (b ∨ c)   |   Đích dừng: { c, ¬c }", note: "Mỗi bước chỉ khử ĐÚNG 1 cặp literal đối nhau (khử đồng thời 2 cặp sẽ cho kết quả sai)." }
         ],
-        tip: "Phân biệt 2 thuật toán Chương 4: Wong.H giữ nguyên → rồi chuyển vế & tách nhánh cho tới khi VT ∩ VP ≠ ∅; Robinson phủ định kết luận ghép vào GT rồi hợp giải tìm mâu thuẫn {c, ¬c}!"
+        tip: "Bẫy hay sai ở Robinson: Nếu 2 câu có ĐỒNG THỜI 2 cặp đối nhau (a∨b và ¬a∨¬b), triệt tiêu cùng lúc cả 2 cặp là SAI; mỗi bước chỉ khử đúng 1 cặp!"
       }
     ]
   },
@@ -240,46 +369,67 @@ const TREE_CHAPTERS = [
         id: "ch5-bieudien",
         label: "Tri thức, CF & O-A-V",
         color: "c-gold",
-        title: "Tri thức, 5 phương pháp biểu diễn & Độ chắc chắn CF",
+        title: "Phân loại Tri thức, 5 phương pháp biểu diễn & Độ chắc chắn CF",
         points: [
-          "Dữ liệu mang tính định lượng; Tri thức mang tính định tính. Hệ dựa trên tri thức = Tri thức + Suy diễn. 4 loại tri thức: Định lượng, Thủ tục (If..Then), Mô tả, Điều khiển.",
-          "5 phương pháp biểu diễn: (1) Lôgíc hình thức + Độ chắc chắn CF, (2) Luật sản xuất (mệnh đề Horn: p₁ ∧ … ∧ pₙ → q), (3) Bộ 3 O–A–V (Object–Attribute–Value, vd Tuổi(An, 32)), (4) Khung tri thức (Frame — tập hợp các bộ ba O–A–V), (5) Mạng ngữ nghĩa (Semantic Network — nút sự kiện & cung quan hệ).",
-          "Độ chắc chắn CF(h, e) đo mức tin cậy vào giả thuyết h khi có chứng cớ e, dựa trên độ tin tưởng MB(h, e) ∈ [0; 1] và độ nghi ngờ MD(h, e) ∈ [0; 1]."
+          "Tiến hóa từ Dữ liệu → Tri thức (Slide 5): Dữ liệu định lượng (bit, số, mảng…) ⇒ Ký hiệu tượng trưng (xâu, danh sách…) ⇒ Dữ liệu phù hợp (hướng đối tượng, đa danh sách…) ⇒ Tri thức (định tính).",
+          "3 công thức phân biệt hệ thống: Chương trình = CTDL + Giải thuật; Chương trình heuristic = Ký hiệu tượng trưng + Giải thuật heuristic; Hệ dựa trên tri thức = Tri thức + Suy diễn.",
+          "4 loại tri thức (Slide 6): Định lượng (gắn chất lượng hàm đánh giá); Định tính gồm 3 loại: Thủ tục (cấu trúc, ghép nối, suy diễn như If…Then…), Mô tả (thông tin sự kiện KHÔNG nêu cấu trúc trong, KHÔNG phụ thuộc không gian & thời gian), Điều khiển (phối hợp và xử lý cạnh tranh).",
+          "5 phương pháp biểu diễn (Lôgíc hình thức & Luật sản xuất phổ biến nhất): (1) Lôgíc hình thức + CF; (2) Luật sản xuất (luật Horn: hội sự kiện → 1 sự kiện; vế phải có B∧C phải tách 2 luật); (3) Bộ 3 O–A–V [Thuộc_tính(Đối_tượng, Giá_trị), vd Tuổi(An, 32)]; (4) Khung (Frame = tập hợp các bộ 3 O–A–V); (5) Mạng ngữ nghĩa."
+        ],
+        details: [
+          {
+            heading: "Chi tiết Mạng ngữ nghĩa & Độ chắc chắn CF (Slide 8, 12–13 & Bài tập)",
+            items: [
+              "Mạng ngữ nghĩa (Semantic Network): Gồm các nút (sự kiện của đối tượng; mỗi đối tượng/giá trị là 1 nút, không trùng tên) nối bằng cung có hướng mang nhãn quan hệ. Mô hình GẦN VỚI BỘ NÃO CON NGƯỜI NHẤT; duyệt mạng suy ra tri thức mới.",
+              "Độ chắc chắn CF(h, e) = MB(h, e) − MD(h, e) ∈ [−1; 1], với MB ∈ [0; 1] (độ tin tưởng) và MD ∈ [0; 1] (độ nghi ngờ). Cùng 1 giả thuyết h và chứng cớ e thì MB và MD được phép ĐỒNG THỜI > 0."
+            ]
+          }
         ],
         formulas: [
-          { expr: "CF(h, e) = MB(h, e) − MD(h, e)   với  CF(h, e) ∈ [−1; 1]", note: "Hệ dựa trên tri thức = Tri thức + Suy diễn (khác chương trình truyền thống = CTDL + Giải thuật)." }
+          { expr: "CF(h, e) = MB(h, e) − MD(h, e)   ∈ [−1; 1]   (MB, MD ∈ [0; 1])", note: "Mạng ngữ nghĩa mô phỏng gần nhất cách biểu diễn trong bộ não con người." }
         ],
-        tip: "Lưu ý từ slide Chương 5: Khung tri thức (Frame) chính là tập hợp nhiều bộ ba O–A–V gắn với một đối tượng; Mạng ngữ nghĩa mô phỏng gần nhất cách biểu diễn trong não người!"
+        tip: "Chi tiết nhỏ dễ bị hỏi: 'Tri thức mô tả' KHÔNG đưa ra cấu trúc bên trong và KHÔNG phụ thuộc vào không gian – thời gian; Khung tri thức (Frame) = tập hợp các bộ 3 O–A–V!"
       },
       {
         id: "ch5-tien",
         label: "Suy diễn tiến",
         color: "c-blue",
-        title: "Suy diễn tiến (Forward Chaining / Reasoning)",
+        title: "Suy diễn tiến (`SUY_DIEN_TIEN`, `loc(R,T)`) & Ưu nhược điểm",
         points: [
-          "Là quá trình thực hiện chu trình đối sánh – thực thi (match–execute): xuất phát từ tập sự kiện ban đầu T = F, kiểm tra vế trái left(rᵢ) ⊆ T thì thêm vế phải right(rᵢ) vào T.",
-          "Thuật toán lặp cho tới khi tập kết luận G ⊆ T ('thành công') hoặc tập luật khả hợp S = loc(R, T) rỗng.",
-          "Ưu điểm: Phù hợp bài toán thu thập thông tin rồi suy ra tri thức mới (lập kế hoạch, điều hành, điều khiển, diễn dịch). Nhược điểm: Dễ hỏi lan man câu không liên quan đến đích."
+          "Khái niệm (Slide 16): Là chu trình đối sánh – thực thi (match–execute). Kiểm tra các sự kiện vế trái luật; nếu mọi sự kiện vế trái đều có trong tập T thì luật khả hợp, thực thi thêm vế phải vào T.",
+          "Ký hiệu & Thuật toán (Slide 18–19): Khởi tạo T := F, S := loc(R, T). Lặp `While G ⊈ T and S ≠ ∅`: (1) r := get(S) [chọn chỉ số nhỏ nhất]; (2) T := T + right(r); (3) R := R \\ {r} [loại r khỏi R KỂ CẢ KHI right(r) đã có sẵn trong T]; (4) S := loc(R, T).",
+          "Điều kiện kết thúc: Nếu G ⊆ T → 'thành công'; khi S rỗng mà G chưa thuộc T → 'không thành công'.",
+          "Ưu & nhược điểm (Slide 28–29): Mạnh khi thu thập thông tin ban đầu rồi suy ra khối lượng lớn tri thức mới → hợp LẬP KẾ HOẠCH, ĐIỀU HÀNH, ĐIỀU KHIỂN, DIỄN DỊCH. Nhược: dễ hỏi câu lan man ngoài chủ đề."
         ],
         formulas: [
-          { expr: "Khởi tạo: T := F;   Nếu left(rᵢ) ⊆ T  ⟹  T := T + right(rᵢ),  R := R \\ {rᵢ}", note: "Khi làm bài tập lập bảng suy diễn tiến, ghi đủ 4 cột: (r được chọn | T | S = loc(R,T) | R còn lại)." }
+          { expr: "T := F;  S := loc(R, T);   [left(rᵢ) ⊆ T] ⇒ T += right(rᵢ),  R := R \\ {rᵢ}", note: "Khi lập bảng tay Suy diễn tiến ghi đủ 4 cột: (r chọn | T | S = loc(R,T) | R còn lại)." }
         ],
-        tip: "Trong slide Chương 5, mỗi luật rᵢ đã dùng xong sẽ được loại khỏi tập R (R := R \\ {r}) rồi tính lại tập luật khả hợp S."
+        tip: "Chi tiết nhỏ ở Suy diễn tiến: Ngay cả khi kết luận right(r) ĐÃ nằm trong T, sau khi chọn r vẫn loại r khỏi tập R (`R := R \\ {r}`) rồi tính lại S!"
       },
       {
         id: "ch5-lui",
         label: "Suy diễn lùi",
         color: "c-pink",
-        title: "Suy diễn lùi (Backward Chaining / Reasoning)",
+        title: "Suy diễn lùi (`SUY_DIEN_LUI`) & 4 Lỗi Phải Sửa Ở Slide 26",
         points: [
-          "Xuất phát từ tập kết luận cần chứng minh T = G: lấy phần tử p ∈ T, tìm tập luật có vế phải là p: S(p) = {rᵢ ∈ R | right(rᵢ) = p}.",
-          "Thay p bằng vế trái left(rᵢ) vào T rồi tiếp tục truy ngược cho tới khi T ⊆ F (mọi sự kiện đều nằm trong giả thiết ban đầu). Nếu một nhánh hỏng thì quay lui thử luật khác trong S(p).",
-          "Ưu điểm: Tập trung thẳng vào đích, chỉ xét phần CSTT liên quan, rất mạnh cho bài toán chẩn đoán, dự đoán, tìm lỗi."
+          "Khái niệm: Xuất phát từ kết luận T = G cần chứng minh, lấy p ∈ T tìm tập luật sinh ra nó S(p) = {rᵢ ∈ R | right(rᵢ) = p}, thay p bằng left(rᵢ) cho tới khi mọi phần tử đều nằm trong giả thiết ban đầu (T ⊆ F).",
+          "4 LỖI PHẢI HIỆU CHỈNH Ở THỦ TỤC SLIDE 25–26 (Cực hay hỏi thi): (1) Thiếu quay lui: không lưu lại T trước mỗi nhánh rᵢ ∈ S(p) nên nhánh hỏng không khôi phục được trạng thái cũ.",
+          "(2) Thiếu đánh dấu đang xét: Khi có luật phụ thuộc vòng (vd ACH → B và BH → A) nếu không lưu tập 'đang xét' để cắt nhánh sẽ lặp vô hạn.",
+          "(3) Tham số 'luat' vô dụng & ghi đè T := G: Phần tử của T\\F là SỰ KIỆN cần chứng minh chứ không phải luật; hàm không dùng `luat`, lại gán T := G ngay đầu hàm nên đệ quy bị reset. (4) Phải kiểm tra p ∈ F trước khi kiểm tra S(p) = ∅ (tránh báo sai 'không chứng minh được!' cho sự kiện đã có trong F)."
+        ],
+        details: [
+          {
+            heading: "Ưu – Nhược điểm Suy diễn lùi (Slide 30)",
+            items: [
+              "Ưu điểm: Hợp bài toán kiểm chứng giả thuyết, tập trung thẳng vào đích, chỉ hỏi câu liên quan và chỉ duyệt phần CSTT thích đáng → chuyên dùng cho CHẨN ĐOÁN, DỰ ĐOÁN, TÌM LỖI.",
+              "Nhược điểm: Thường đi tiếp theo dòng suy diễn đang theo thay vì dừng đúng lúc để chuyển sang nhánh khác tốt hơn."
+            ]
+          }
         ],
         formulas: [
-          { expr: "S(p) = { rᵢ ∈ R | right(rᵢ) = p };   T := (T \\ right(rᵢ)) ∪ left(rᵢ)", note: "Slide chỉ rõ 4 điểm cần hiệu chỉnh khi cài thủ tục đệ quy: (1) Lưu T để quay lui, (2) Đánh dấu đang xét tránh lặp vô hạn, (3) Sửa tham số truyền T, (4) Kiểm tra p ∈ F trước khi báo thất bại!" }
+          { expr: "S(p) = { rᵢ ∈ R | right(rᵢ) = p };   T := (T \\ right(rᵢ)) ∪ left(rᵢ)", note: "4 sửa đổi bắt buộc ở Slide 26: (1) Lưu T quay lui, (2) Đánh dấu đang xét, (3) Sửa tham số & bỏ T:=G, (4) Check p ∈ F trước khi báo thất bại." }
         ],
-        tip: "Câu hỏi so sánh kinh điển Chương 5: Lập kế hoạch/điều hành dùng Suy diễn TIẾN; Chẩn đoán bệnh/dự đoán/tìm lỗi dùng Suy diễn LÙI!"
+        tip: "Đọc kỹ 4 điểm sửa Slide 26 Ch.5: đề hay hỏi 'Vì sao thủ tục SUY_DIEN_LUI trong giáo trình có thể không dừng hoặc báo sai khi p đã nằm trong F?'"
       }
     ]
   },
@@ -287,73 +437,95 @@ const TREE_CHAPTERS = [
     id: "ch6",
     tier: 6,
     shortNav: "Ch.6 Học máy",
-    title: "Chương 6: Học máy (Machine Learning)",
-    subtitle: "Tổng quan ML & Đánh giá mô hình, Mạng Nơ-ron (HopField, Perceptron, MLP) & Lôgíc mờ (Tập mức α).",
+    title: "Chương 6: Học máy, Mạng Nơ-ron & Lôgíc mờ",
+    subtitle: "Quy nạp/Suy diễn, (T,P,E), No-Free-Lunch, Validation/Test, Overfitting/Underfitting, k-fold, Confusion Matrix, HopField, Perceptron, MLP & Đại số Tập mờ.",
     ornaments: [
       {
         id: "ch6-ml",
         label: "ML & Precision/Recall",
         color: "c-blue",
-        title: "Tổng quan Học máy, Đánh giá mô hình & Overfitting",
+        title: "Tổng quan ML, No-Free-Lunch, Overfitting & Confusion Matrix",
         points: [
-          "Bài toán Học máy biểu diễn bởi bộ ba (T: Công việc, P: Tiêu chí hiệu năng, E: Kinh nghiệm). 4 nhóm chính: Có giám sát (Phân lớp / Hồi quy), Không giám sát (Phân cụm / Luật kết hợp P(A|B)), Bán giám sát, Học tăng cường.",
-          "Định lý No-free-lunch (Wolpert & Macready, 1997): Không có thuật toán nào tốt nhất trên mọi miền ứng dụng. Dữ liệu chia 3 tập: Training, Validation (tối ưu tham số), Test.",
-          "Overfitting (học vẹt): tồn tại h' kém hơn h trên tập học nhưng tốt hơn trên toàn tập dữ liệu. Khắc phục: thêm dữ liệu, giảm độ phức tạp, dừng sớm (early stopping), k-fold cross-validation (k=5 hoặc 10).",
-          "Ma trận nhầm lẫn: TP, TN, FP (bắt oan), FN (bỏ lọt) để tính Accuracy, Độ chuẩn xác (Precision) và Độ bao phủ (Recall)."
+          "2 hướng học (Slide 5): Quy nạp (rút từ dữ liệu) vs Suy diễn (tận dụng luật/tri thức chuyên ngành). Lập trình truyền thống = Dữ liệu + Luật → Kết quả; Học máy = Dữ liệu + Kết quả → Luật. 3 ngành nền: Thống kê, Các phương pháp tính, Khoa học máy tính.",
+          "Bộ ba (T, P, E). 4 nhóm giải thuật: (1) Có giám sát (rời rạc = Phân loại; liên tục = Hồi quy); (2) Không giám sát (Phân cụm; Luật kết hợp P(A|B)); (3) Bán giám sát (chỉ một phần có nhãn); (4) Học tăng cường (reward). Biểu diễn tương ứng: Đa thức ↔ Hồi quy, Luật ↔ Quy nạp luật, Cây ↔ ID3/C4.5, Mạng nơ-ron ↔ Lan truyền ngược.",
+          "Định lý No-free-lunch (Wolpert & Macready, 1997): Không có thuật toán nào tốt nhất trên mọi miền ứng dụng. Chia dữ liệu 3 tập: Huấn luyện (Training) / Kiểm tra–tối ưu tham số (Validation) / Đánh giá–thử nghiệm (Test).",
+          "Overfitting vs Underfitting: Hàm h quá khớp khi tồn tại h' KÉM hơn h trên tập học nhưng TỐT hơn h trên TOÀN BỘ tập dữ liệu. 3 nguyên nhân: nhiễu tập học, mẫu quá ít không đại diện, mô hình quá phức tạp. 3 cách chống: thêm dữ liệu (tốt nhất nhưng đắt nhất), giảm độ phức tạp (tỉa cây, bớt nơ-ron/thuộc tính), dừng sớm (lỗi validation tăng thì dừng) + k-fold (k = 5 hoặc 10). Underfitting = quá đơn giản (high bias)."
+        ],
+        details: [
+          {
+            heading: "Confusion Matrix & Bẫy mất cân bằng lớp (Slide 25 & Bài tập)",
+            items: [
+              "TP (đoán đúng dương), TN (đoán đúng âm), FP (sai dương — bắt oan), FN (sai âm — bỏ lọt).",
+              "Cảnh báo mất cân bằng dữ liệu: Nếu 99% âm và 1% dương, đoán tất cả âm vẫn đạt Accuracy = 99% nhưng Recall = 0%!"
+            ]
+          }
         ],
         formulas: [
-          { expr: "Accuracy = (TP + TN) / Tổng   |   Precision = TP / (TP + FP)   |   Recall = TP / (TP + FN)", note: "Precision: máy báo 'rác' thì đúng mấy phần; Recall: thư rác thật máy bắt được mấy phần." }
+          { expr: "Accuracy = (TP + TN) / Tổng   |   Precision = TP / (TP + FP)   |   Recall = TP / (TP + FN)", note: "Chú ý tên tiếng Việt trên slide: 'Tập kiểm tra' = Validation set; 'Tập đánh giá' = Test set." }
         ],
-        tip: "Phân biệt trong slide: 'Thiếu khớp (Underfitting)' do mô hình quá đơn giản (high bias); còn 'Quá khớp (Overfitting)' do nhiễu, ít mẫu hoặc mô hình quá phức tạp."
+        tip: "Đề hay gài bẫy: (1) Định nghĩa Overfitting phải nhắc h' kém hơn trên tập học nhưng tốt hơn trên toàn bộ tập dữ liệu; (2) Cross-validation chuẩn thường chọn k = 5 hoặc 10!"
       },
       {
         id: "ch6-hopfield",
         label: "HopField & Perceptron",
         color: "c-gold",
-        title: "Nơ-ron, Mạng HopField & Mạng Perceptron",
+        title: "Nơ-ron nhân tạo, Mạng HopField (1982) & Perceptron (1960)",
         points: [
-          "Nơ-ron nhân tạo: Net = ∑ w_j·s_j (có ngưỡng θ: gộp S' = (s₁,…,sₙ, θ), W' = (w₁,…,wₙ, −1) để Net = ∑ w_i·s_i − θ). Hàm kích hoạt: step, sign, Sigmoid(x) = 1/(1 + exp(−α(x+θ))).",
-          "Mạng HopField (1982): Mạng hồi quy 1 lớp tự kết hợp (auto-association), tín hiệu lưỡng cực {−1, +1}, hàm kích hoạt sign(Net_j) với sign(x)=1 nếu x≥0, −1 nếu x<0. Lặp X(t+1) = Y(t) tới khi Y(t) = X(t).",
-          "Mạng Perceptron (Rosenblatt, 1960): Khởi tạo W ∈ [−0.5; 0.5], cập nhật W_j = W_j + α·X_sj·Err với Err = Y_s − out_s. Chỉ phân tách tuyến tính (VÀ, HOẶC, KHÔNG) — KHÔNG giải được XOR!"
+          "5 chức năng não mô phỏng trên ANN: (1) Bộ nhớ bó thông tin & truy nhập theo nội dung; (2) Tổng quát hóa; (3) Dung thứ lỗi; (4) Xuống cấp và thay thế dần dần; (5) Khả năng học. Trọng số là bộ nhớ dài hạn; mạng hồi quy lưu trạng thái ở ngưỡng kích hoạt. Học không giám sát trên MNR gọi là mạng tự tổ chức.",
+          "Gộp ngưỡng & 3 cổng chuẩn (Slide 39–40): S' = (s₁,…,sₙ, θ), W' = (w₁,…,wₙ, −1) ⇒ Net = ∑ wᵢsᵢ − θ (hoặc s₀=1, w₀=−θ). Hàm step: Cổng VÀ (θ=1,5; w₁=w₂=1); Cổng HOẶC (θ=0,5; w₁=w₂=1); Cổng KHÔNG (θ=−0,5; w=−1).",
+          "Mạng HopField (1982): MNR 1 lớp liên kết đầy đủ tự kết hợp (auto-association), tín hiệu LƯỠNG CỰC {−1, +1}, hàm kích hoạt sign (sign(0)=1). Ma trận đối xứng w_ji = ∑_{s=1..p} x_sj·x_si (i≠j), w_ii = 0 (KHÔNG chia cho p!). Cập nhật đồng thời tới khi Y(t) = X(t) (tính cả vòng kiểm tra cuối).",
+          "Mạng Perceptron (Rosenblatt, 1958/1960): Khởi tạo W ∈ [−0,5; 0,5]; out = 1 nếu ∑ w_j·s_j ≥ 0, ngược lại 0. Sau MỖI mẫu tính Err = Y_s − out_s và cập nhật ngay W_j = W_j + α·X_sj·Err. Dừng sau vòng đầu không sai mẫu nào. Chỉ tách tuyến tính — KHÔNG học được XOR (Minsky & Papert 1969)!"
         ],
         formulas: [
-          { expr: "HopField: Net = ∑ k_s·X_s − pX   (w_ji = ∑_s x_sj·x_si,  w_ii = 0)", note: "k_s = X^(s)·X là tích vô hướng với mẫu thứ s; thành phần −pX giúp triệt tiêu đường chéo chính w_ii = 0." },
-          { expr: "Perceptron: Err = Y_s − out_s   ⟹   W_j ← W_j + α · X_sj · Err", note: "Trong ví dụ cổng VÀ: W = (0.1; 0.1; −0.2) tương ứng ngưỡng θ = −w₀ = 0.2." }
+          { expr: "HopField: Net = ∑ k_s·X_s − pX   [w_ji = ∑ x_sj·x_si (i≠j), w_ii = 0]", note: "k_s = X^(s)·X; KHÔNG chia cho số mẫu p. Hàm sign(x) = 1 nếu x ≥ 0, −1 nếu x < 0." },
+          { expr: "Perceptron: W_j ← W_j + α · X_sj · (Y_s − out_s),  W_khởi_tạo ∈ [−0,5; 0,5]", note: "3 cổng chuẩn hàm bước: VÀ (θ=1,5), HOẶC (θ=0,5), KHÔNG (θ=−0,5, w=−1)." }
         ],
-        tip: "Cẩn thận khi giải bài tập HopField: Đường chéo chính w_ii PHẢI bằng 0, quy ước sign(0) = 1, và khi lặp khôi phục mẫu méo phải tính lại Net tới khi Y(t) = X(t) mới dừng!"
+        tip: "Hai bẫy tính tay HopField & Perceptron: (1) HopField KHÔNG chia cho số mẫu p và bước kết thúc tính cả vòng Y(t) = X(t); (2) Perceptron cập nhật W ngay sau TỪNG mẫu có Err ≠ 0!"
       },
       {
         id: "ch6-mlp",
         label: "MLP & Sai số δ",
         color: "c-red",
-        title: "Mạng Nơ-ron nhiều lớp (MLP) & Lan truyền ngược",
+        title: "Mạng Nơ-ron Nhiều Lớp (MLP), Học cấu trúc & Lan truyền ngược",
         points: [
-          "Mạng truyền thẳng nhiều lớp khắc phục giới hạn XOR của Perceptron: với 1 lớp ẩn xấp xỉ được hàm liên tục bất kỳ; với 2 lớp ẩn xấp xỉ được hàm bất kỳ.",
-          "Huấn luyện từng mẫu gồm 3 bước: (1) Lan truyền tiến tính out_s, (2) Tính sai số Err_s = Y_s − out_s, (3) Lan truyền ngược hiệu chỉnh trọng số từ lớp ra xuống các lớp ẩn.",
-          "Chú ý khi tính tay: Để tính δ_j của lớp ẩn phải nhân với trọng số w_ij CŨ (trước khi cập nhật ở lớp ra)!"
+          "Học tham số vs Học cấu trúc: Học tham số tìm ma trận trọng số W(k×l); Học cấu trúc tìm P = (L, n₁,…,n_l, θ₁,…,θ_k) với k = ∑ n_j (truyền thẳng tìm L, n_j; hồi quy thêm ngưỡng θ). Truyền thẳng là đồ thị DAG (không nối cùng lớp, không ngược, không nhảy qua lớp).",
+          "Khả năng xấp xỉ MLP (Slide 65): 1 lớp ẩn xấp xỉ được HÀM LIÊN TỤC BẤT KỲ; 2 lớp ẩn xấp xỉ được HÀM BẤT KỲ (số nơ-ron tăng mũ theo số đầu vào).",
+          "3 bước mỗi mẫu học: (1) Lan truyền tiến Net_j = ∑ w_jk·a_k, a_j = g(Net_j) tới out_s; (2) Tính Err_s = Y_s − out_s; (3) Lan truyền ngược lần lượt từ lớp ra xuống lớp ẩn.",
+          "Hàm Sigmoid: Tổng quát 1/(1 + exp(−α(x+θ))); chuẩn α=1, θ=0 là g(x) = 1/(1+e⁻ˣ) có g'(x) = g(x)·(1 − g(x)) = out·(1 − out) (cực đại 0,25 tại x = 0)."
         ],
         formulas: [
-          { expr: "Lớp ra: δ_i = Err_i · g′(Net_i)   ⟹   w_ij ← w_ij + α · a_j · δ_i", note: "Với hàm Sigmoid chuẩn (α=1): g′(Net) = g·(1 − g) = out·(1 − out)." },
-          { expr: "Lớp ẩn: δ_j = g′(Net_j) · ∑_i (w_ij · δ_i)   ⟹   w_jk ← w_jk + α · a_k · δ_j", note: "Tại lớp ẩn thứ nhất nối từ lớp vào thì a_k = I_k (tín hiệu đầu vào)." }
+          { expr: "Lớp ra: δ_i = Err_i · g′(Net_i)   ⟹   w_ij ← w_ij + α · a_j · δ_i", note: "Cập nhật trực tiếp trọng số nối từ nút ẩn j tới nút ra i." },
+          { expr: "Lớp ẩn: δ_j = g′(Net_j) · ∑_i (w_ij^CŨ · δ_i)   ⟹   w_jk ← w_jk + α · a_k · δ_j", note: "Lớp ẩn đầu nhận a_k = I_k. LUÔN dùng w_ij CŨ trước cập nhật để tính δ_j!" }
         ],
-        tip: "Bẫy tính tay BTVD 5 trong slide Chương 6: Phải tính δ lớp ẩn bằng w53, w54 CŨ trước khi thay w53, w54 MỚI vừa cập nhật!"
+        tip: "Điểm mất điểm phổ biến nhất trong bài tính tay MLP (BTVD 5): Lấy nhầm w_ij MỚI vừa cập nhật ở lớp ra để nhân tính δ_j cho lớp ẩn — phải dùng w_ij CŨ!"
       },
       {
         id: "ch6-fuzzy",
         label: "Lôgíc mờ & Mức α",
         color: "c-purple",
-        title: "Tập mờ, Chỉ số mờ, Tập mức α & Hệ điều khiển mờ",
+        title: "Tập mờ, Chỉ số mờ, Tập mức α, Giá, Đại số mờ & Điều khiển mờ",
         points: [
-          "Tập mờ A ⊆ U xác định bởi hàm thuộc μ_A: U → [0; 1]. Ba phép toán cơ bản: Hợp (max), Giao (min), Phần bù (1 − μ_A(x)); Hội tuyển A ⊕ B = (A ∩ B̄) ∪ (Ā ∩ B).",
-          "Khoảng cách Hamming d(A,B) = ∑|μ_i − μ′_i|, Ơclít e(A,B) = √∑(μ_i − μ′_i)². Tập rõ gần nhất Ȧ lấy ngưỡng 0,5 (bằng 1 nếu μ_A(x) ≥ 0,5). Chỉ số mờ ν(A) và η(A) càng gần 1 càng mờ (mờ nhất khi mọi μ = 0,5).",
-          "Tập mức α (A_α): Chặt (>) hay thường (≥) đều trả về TẬP RÕ; A°₀ gọi là giá (support) của tập mờ. Mọi tập mờ phân tích được qua tập rõ: A = ⋃ α_i · A_αi.",
-          "Điều khiển mờ gồm 3 khối: Đầu vào rõ → Mờ hóa → Hệ luật mờ NẾU…THÌ… → Giải mờ → Đầu ra rõ."
+          "Cho tập mờ A ⊆ U nghĩa là cho hàm thuộc μ_A: U → [0; 1]. Tập đếm được A = ∑ μ_A(xᵢ)/xᵢ ('+' là hợp rời rạc, không phải cộng số); không đếm được ∫_U μ_A(x)/x. Tập con A ⊆ B ⇔ μ_A(x) ≤ μ_B(x); biên ∅ ⊆ A ⊆ U; họ tập con rõ P(U) có 2^|U| phần tử.",
+          "Phép toán: Hợp max; Giao min; Phần bù 1−μ_A(x); Hội tuyển A⊕B = (A∩B̄)∪(Ā∩B); Tích Đề các A₁×…×Aₙ lấy min_{1≤i≤n} μ_Ai(xᵢ).",
+          "Khoảng cách & Chỉ số mờ: Hamming d(A,B) = ∑|μᵢ−μ'ᵢ| ∈ [0; m], δ = d/m ∈ [0;1]; Ơclít e(A,B) = √∑(μᵢ−μ'ᵢ)², ε = e/√m ∈ [0;1]. Tập rõ gần nhất Ȧ lấy 1 nếu μ_A(x) ≥ 0,5 (0 nếu < 0,5). Chỉ số mờ ν(A) = (2/n)d(A,Ȧ) = 2δ và η(A) = (2/√n)e(A,Ȧ) = 2ε ∈ [0; 1]; mờ nhất khi mọi μ = 0,5 (ν = η = 1).",
+          "Tập mức α & Giá: A_α = {x ∈ U | μ_A(x) ≥ α} (chặt A°_α lấy '> α') ĐỀU LÀ TẬP RÕ; α tăng thì A_α thu hẹp hoặc giữ nguyên. Giá (support) của tập mờ A là A°₀ = {x ∈ U | μ_A(x) > 0}. Phân tích A = ⋃ αᵢ·A_αi."
+        ],
+        details: [
+          {
+            heading: "Tính chất đại số (Giữ vs Mất), Tổng/Tích đại số & Điều khiển mờ",
+            items: [
+              "6 nhóm GIỮ NGUYÊN: Giao hoán, Kết hợp, Lũy đẳng, Phân phối, Hấp thụ/nuốt (A∩(A∪B)=A; A∪(A∩B)=A; với ∅, U) & De Morgan (bù của bù = chính nó). 2 TÍNH CHẤT BỊ MẤT: A ∪ Ā ≠ U và A ∩ Ā ≠ ∅.",
+              "Tổng đại số (A+B): μ = μ_A + μ_B − μ_A·μ_B; Tích đại số (A∘B): μ = μ_A·μ_B. Đối ngẫu: bù(A+B) = Ā∘B̄; bù(A∘B) = Ā+B̄. Bất đẳng thức: μ_(A∘B) ≤ μ_(A∩B) ≤ μ_(A∪B) ≤ μ_(A+B).",
+              "Điều khiển mờ 3 khối: Đầu vào rõ → Mờ hóa → Hệ luật mờ (NẾU…THÌ… xử lý độ thuộc) → Giải mờ → Đầu ra rõ. Ví dụ kinh điển: máy giặt, điều hòa, lấy nét máy ảnh, phanh tàu điện ngầm Sendai (1987)."
+            ]
+          }
         ],
         formulas: [
-          { expr: "A_α = { x ∈ U | μ_A(x) ≥ α }   |   A = α₁·A_α1 ∪ α₂·A_α2 ∪ … ∪ αₙ·A_αn", note: "Hai tính chất tập rõ BỊ MẤT ở tập mờ: A ∪ Ā ≠ U và A ∩ Ā ≠ ∅." },
-          { expr: "ν(A) = (2/n) · d(A, Ȧ)   |   η(A) = (2/√n) · e(A, Ȧ)", note: "Tổng đại số: μ_(A+B) = μ_A + μ_B − μ_A·μ_B; Tích đại số: μ_(A∘B) = μ_A · μ_B." }
+          { expr: "A_α = { x ∈ U | μ_A(x) ≥ α }   |   Giá A°₀ = { x ∈ U | μ_A(x) > 0 }", note: "Hai tính chất tập rõ BỊ MẤT ở tập mờ: A ∪ Ā ≠ U và A ∩ Ā ≠ ∅." },
+          { expr: "μ_(A∘B) ≤ μ_(A∩B) ≤ μ_(A∪B) ≤ μ_(A+B)   |   bù(A+B) = Ā ∘ B̄", note: "Tổng đại số μ_(A+B) = μ_A + μ_B − μ_A·μ_B; Tích đại số μ_(A∘B) = μ_A·μ_B." },
+          { expr: "ν(A) = (2/n)·d(A, Ȧ) = 2δ   |   η(A) = (2/√n)·e(A, Ȧ) = 2ε", note: "Mờ nhất (= 1) khi mọi μ_A(x) = 0,5; tập rõ có chỉ số mờ bằng 0." }
         ],
-        tip: "Hai câu trắc nghiệm cực hay ra từ Chương 6 mờ: (1) A ∪ Ā ≠ U và A ∩ Ā ≠ ∅; (2) Tập mức α của một tập mờ là TẬP RÕ!"
+        tip: "Đề rất hay hỏi chi tiết nhỏ Ch.6 mờ: Giá của tập mờ là A°₀ (> 0); bất đẳng thức Tích đại số ≤ Giao ≤ Hợp ≤ Tổng đại số; phanh tàu Sendai (1987)!"
       }
     ]
   }
@@ -445,7 +617,19 @@ const FLASHCARDS = [
   { ch: "Chương 5", q: "Nêu 4 chỗ cần hiệu chỉnh trong thủ tục Suy diễn lùi của giáo trình (slide 26 Ch.5)?", a: "(1) Lưu T để quay lui, (2) Đánh dấu đang xét tránh lặp vô hạn, (3) Dùng đúng tham số sự kiện cần CM thay vì T:=G, (4) Kiểm tra p ∈ F trước khi báo thất bại." },
   { ch: "Chương 6", q: "Phân biệt Accuracy, Precision và Recall trong Ma trận nhầm lẫn?", a: "Accuracy = (TP+TN)/Tổng; Precision = TP/(TP+FP) [độ chuẩn xác khi đoán dương]; Recall = TP/(TP+FN) [độ bao phủ dương thật]." },
   { ch: "Chương 6", q: "Viết công thức ma trận trọng số mạng HopField và quy tắc cập nhật Perceptron / MLP?", a: "HopField: w_ji = ∑ x_sj·x_si (i≠j), w_ii=0. Perceptron: W_j += α·X_sj·Err. MLP: δ_i = Err_i·g′(Net_i), δ_j = g′(Net_j)·∑ w_ij·δ_i." },
-  { ch: "Chương 6", q: "Tập mức α (A_α) là gì? Hai tính chất nào của tập rõ bị MẤT khi sang tập mờ?", a: "A_α = {x ∈ U | μ_A(x) ≥ α} (là TẬP RÕ). Hai tính chất bị mất ở tập mờ: A ∪ Ā ≠ U và A ∩ Ā ≠ ∅." }
+  { ch: "Chương 6", q: "Tập mức α (A_α) là gì? Hai tính chất nào của tập rõ bị MẤT khi sang tập mờ?", a: "A_α = {x ∈ U | μ_A(x) ≥ α} (là TẬP RÕ). Hai tính chất bị mất ở tập mờ: A ∪ Ā ≠ U và A ∩ Ā ≠ ∅." },
+  { ch: "Chương 1", q: "Nguyên nhân bế tắc TTNT (1970–1971) là gì? Deep Blue (1997) và AlphaGo (2016) thuộc loại nào?", a: "Bế tắc 1970–1971 do hạn chế BỘ NHỚ & TỐC ĐỘ TÍNH TOÁN. Deep Blue (1997) vẫn thuộc TTNT biểu tượng; AlphaGo là Narrow AI (AI hẹp)." },
+  { ch: "Chương 1", q: "Ngôn ngữ LISP ra đời năm nào, ở đâu? Luật TTNT Việt Nam số 134/2025/QH15 chia mấy mức rủi ro?", a: "LISP ra đời năm 1960 tại ĐH MIT. Luật 134/2025/QH15 (hiệu lực 01/3/2026) chia 3 mức rủi ro: Cao (đánh giá hợp chuẩn), Trung bình (gắn nhãn), Thấp." },
+  { ch: "Chương 2", q: "Môi trường của 'Trợ lý lập trình' và 'Tác tử điều khiển máy tính' trong Slide 14 Ch.2 có đặc điểm biên nào?", a: "Trợ lý lập trình: Gần như xác định & Bán động. Điều khiển máy tính: Thao tác rời rạc nhưng ảnh màn hình liên tục, Quan sát bộ phận, Động." },
+  { ch: "Chương 2", q: "4 bộ phận của Tác tử có khả năng học và ý nghĩa 'hành động nội tại' trong ReAct?", a: "4 bộ phận: Phê bình (Critic), Học (Learning), Thực thi (Performance), Sinh vấn đề (Problem generator). 'Suy nghĩ' trong ReAct là hành động nội tại (chưa có trong Ch.2 Russell & Norvig)." },
+  { ch: "Chương 3", q: "Trong GQVĐ, điều kiện biên nào KHÔNG được coi là GQVĐ? 8-puzzle kiểm tra giải được bằng gì?", a: "Phản xạ tức thời & thao tác đơn thuần KHÔNG là GQVĐ. 8-puzzle kiểm tra giải được qua TÍNH CHẴN LẺ SỐ NGHỊCH THẾ (S₀=11, Sđ=7 ⇒ cùng lẻ nên giải được)." },
+  { ch: "Chương 3", q: "Trong mã giả Solvable(u) (đồ thị VÀ/HOẶC), lệnh `exit` khác gì `stop`?", a: "`exit` thoát vòng lặp FOR trong (cắt sớm khi gặp 1 con KGĐ để thử toán tử R khác); `stop` dừng lời gọi đệ quy hiện tại và trả về kết quả." },
+  { ch: "Chương 4", q: "Phân biệt 'Câu đơn' vs 'Câu phức hợp', và 2 luật tách phép kéo theo trong Slide 15 Ch.4?", a: "Câu đơn chỉ gồm ký hiệu mệnh đề; còn lại là câu phức hợp. A ⇒ (B ∧ C) ≡ (A⇒B)∧(A⇒C); (A ∨ B) ⇒ C ≡ (A⇒C)∧(B⇒C)." },
+  { ch: "Chương 4", q: "Trong Hợp giải Robinson, khi nào 2 mệnh đề hợp giải được với nhau và dừng khi nào?", a: "Hợp giải khi có ĐÚNG 1 cặp literal đối nhau. Dừng khi `mauthuan(P)` (có p và ¬p → Thành công) hoặc `P = P₁` (không sinh thêm mệnh đề → Thất bại)." },
+  { ch: "Chương 5", q: "'Tri thức mô tả' khác 'Tri thức thủ tục' thế nào? Mạng ngữ nghĩa có quy tắc nút gì?", a: "Tri thức mô tả KHÔNG nêu cấu trúc bên trong và KHÔNG phụ thuộc không gian–thời gian; Tri thức thủ tục dạng If..Then. Mạng ngữ nghĩa: mỗi đối tượng/giá trị là 1 nút không trùng tên, gần não người nhất." },
+  { ch: "Chương 5", q: "Trong Suy diễn tiến, nếu right(r) ĐÃ có trong T thì có loại r khỏi tập luật R không?", a: "CÓ — vẫn thực hiện R := R \\ {r} rồi tính lại tập luật khả hợp S = loc(R, T)." },
+  { ch: "Chương 6", q: "Trong Slide Ch.6, tên gọi tiếng Việt 'Tập kiểm tra' & 'Tập đánh giá' ứng với tập nào? Khả năng xấp xỉ của MLP 1 lớp ẩn vs 2 lớp ẩn?", a: "Tập kiểm tra = Validation set (tối ưu tham số); Tập đánh giá = Test set. MLP 1 lớp ẩn xấp xỉ hàm LIÊN TỤC bất kỳ; 2 lớp ẩn xấp xỉ hàm BẤT KỲ (nơ-ron tăng mũ)." },
+  { ch: "Chương 6", q: "Giá (support) của tập mờ là gì? Nêu bất đẳng thức giữa Tích đại số, Giao, Hợp, Tổng đại số?", a: "Giá của tập mờ A là tập mức 0 chặt A°₀ = {x ∈ U | μ_A(x) > 0}. Bất đẳng thức: μ_(A∘B) ≤ μ_(A∩B) ≤ μ_(A∪B) ≤ μ_(A+B)." }
 ,
   // --- CÂU HỎI TRẮC NGHIỆM FIT-NEU (CNTT1140) ---
   {"ch": "NEU • Tổng quan TTNT", "q": "Trí tuệ nhân tạo là gì?\nA. Trí tuệ máy móc\nB. Ngành của khoa học máy tính\nC. Trí tuệ con người\nD. Nơ ron sinh học", "a": "Đáp án: B. Ngành của khoa học máy tính"},
@@ -815,6 +999,176 @@ const QUIZ_BANK = [
     options: ["Ȧ = {x₂, x₃} và A₀,₇ = {x₂, x₃}", "Ȧ = {x₁, x₄} và A₀,₇ = {x₂}", "Ȧ = {x₂} và A₀,₇ = {x₂, x₃, x₄}", "A₀,₇ là một tập mờ"],
     ans: 0,
     explain: "Slide 76, 78, 79 Ch.6: Ngưỡng 0,5 cho Ȧ = {x₂, x₃} (0.0/x₁ + 1.0/x₂ + 1.0/x₃ + 0.0/x₄); tập mức α=0,7 lấy μ≥0,7 là {x₂, x₃} (là TẬP RÕ)."
+  },
+
+  // --- BỔ SUNG 24 CÂU HỎI CHI TIẾT NHỎ TỪ SLIDE CHƯƠNG 1 → 6 & ĐỀ MẪU ---
+  {
+    id: "q41", ch: "ch1",
+    q: "Ngôn ngữ lập trình nào ra đời năm 1960 tại ĐH MIT và là ngôn ngữ đầu tiên dùng cho TTNT?",
+    options: ["Prolog", "LISP", "Python", "Fortran"],
+    ans: 1,
+    explain: "Slide 5 Ch.1: Năm 1960 tại MIT ra đời ngôn ngữ LISP; Prolog phát triển ở giai đoạn 1972–1980."
+  },
+  {
+    id: "q42", ch: "ch1",
+    q: "Nguyên nhân trực tiếp khiến TTNT rơi vào giai đoạn bế tắc đầu những năm 1970 (1970–1971) là gì?",
+    options: ["Chưa có ngôn ngữ LISP", "Hạn chế về bộ nhớ và tốc độ tính toán của máy tính thời đó", "Chưa có Phép thử Turing", "Không có ứng dụng công nghiệp"],
+    ans: 1,
+    explain: "Slide 5 Ch.1: Đầu thập kỷ 1970 TTNT bế tắc do hạn chế bộ nhớ và tốc độ tính toán (kỳ vọng vượt năng lực phần cứng)."
+  },
+  {
+    id: "q43", ch: "ch1",
+    q: "Trong lịch sử TTNT, hệ thống Deep Blue (1997) và AlphaGo (2016) được phân loại chính xác thế nào?",
+    options: ["Deep Blue thuộc Học sâu; AlphaGo thuộc Super AI", "Deep Blue vẫn thuộc dòng TTNT biểu tượng; AlphaGo là AI hẹp (Narrow AI)", "Cả hai đều thuộc TTNT tạo sinh", "Deep Blue là General AI; AlphaGo là TTNT biểu tượng"],
+    ans: 1,
+    explain: "Slide 4 & Đề mẫu NEU: Deep Blue (1997) thuộc dòng biểu tượng; AlphaGo thắng cờ vây xuất sắc nhưng không làm việc khác được nên là Narrow AI."
+  },
+  {
+    id: "q44", ch: "ch1",
+    q: "Theo Luật TTNT Việt Nam số 134/2025/QH15 (hiệu lực 01/3/2026), hệ thống TTNT 'rủi ro trung bình' (dễ gây hiểu nhầm) bắt buộc thực hiện yêu cầu nào?",
+    options: ["Cấm lưu hành hoàn toàn", "Phải minh bạch và gắn nhãn nội dung do TTNT tạo ra", "Chỉ cần khuyến khích thực hành tốt", "Bắt buộc đánh giá hợp chuẩn như mức rủi ro cao"],
+    ans: 1,
+    explain: "Slide 31 Ch.1: Rủi ro cao → đánh giá hợp chuẩn; Rủi ro trung bình → minh bạch, gắn nhãn nội dung AI; Rủi ro thấp → khuyến khích thực hành tốt."
+  },
+  {
+    id: "q45", ch: "ch2",
+    q: "Nhược điểm chí mạng của chương trình tác tử dựa trên bảng (TABLE-DRIVEN-AGENT) là gì?",
+    options: ["Không cần cảm biến", "Sự bùng nổ kích thước bảng tra theo độ dài chuỗi cảm nhận P*", "Chỉ chạy được trong môi trường tĩnh", "Không thể thực hiện hành động NoOp"],
+    ans: 1,
+    explain: "Slide 6 Ch.2: Lưu mọi chuỗi cảm nhận trong quá khứ vào bảng làm kích thước bảng tăng hàm mũ theo thời gian."
+  },
+  {
+    id: "q46", ch: "ch2",
+    q: "Theo bảng phân loại môi trường hiện đại (Slide 14 Ch.2), môi trường của 'Trợ lý lập trình' và 'Tác tử điều khiển máy tính' có đặc điểm tinh tế nào?",
+    options: ["Cả hai đều quan sát đầy đủ và tĩnh", "Trợ lý lập trình là Bán động & Gần như xác định; Điều khiển máy tính có thao tác rời rạc nhưng ảnh màn hình liên tục", "Cả hai đều tất định hoàn toàn", "Điều khiển máy tính luôn là đa tác tử"],
+    ans: 1,
+    explain: "Slide 14 Ch.2: Kho mã đổi khi người khác push (Bán động), biên dịch giống nhau (Gần như xác định); điều khiển máy tính click rời rạc nhưng màn hình là dòng ảnh liên tục."
+  },
+  {
+    id: "q47", ch: "ch2",
+    q: "Trong Tác tử có khả năng học, bộ phận nào chịu trách nhiệm đề xuất các hành động thăm dò để thu thập kinh nghiệm mới?",
+    options: ["Bộ phận phê bình (Critic)", "Bộ phận học (Learning element)", "Bộ phận thực thi (Performance element)", "Bộ sinh vấn đề (Problem generator)"],
+    ans: 3,
+    explain: "Slide 19 & 21 Ch.2: Problem generator (Bộ sinh vấn đề) đề xuất hành động thăm dò (tương ứng thăm dò ε trong Q-Learning) để không kẹt ở giải pháp tạm."
+  },
+  {
+    id: "q48", ch: "ch2",
+    q: "Khái niệm 'hành động nội tại' ở bước Suy nghĩ trong vòng lặp ReAct của tác tử LLM khác gì với lý thuyết Chương 2 sách Russell & Norvig?",
+    options: ["Giống hoàn toàn sách Russell & Norvig", "Không có trong Chương 2 sách Russell & Norvig (vì sách giả định mọi hành động đều hướng ra môi trường)", "Là cảm biến vật lý bên ngoài", "Không sử dụng bộ nhớ trong"],
+    ans: 1,
+    explain: "Slide 22 Ch.2: Bước 'Suy nghĩ' trong ReAct tác động vào bộ nhớ trong nên gọi là hành động nội tại — điểm mở rộng ngoài giả định gốc của sách Russell & Norvig."
+  },
+  {
+    id: "q49", ch: "ch3",
+    q: "Hoạt động nào sau đây KHÔNG được coi là Giải quyết vấn đề (GQVĐ) theo slide Chương 3.1?",
+    options: ["Chẩn đoán bệnh ở hệ chuyên gia", "Các phản xạ tức thời và thao tác đơn thuần", "Tìm đường đi trong không gian trạng thái", "Giải bài toán tháp Hà Nội"],
+    ans: 1,
+    explain: "Slide 10 Ch.3.1: Các phản xạ tức thời, các thao tác đơn thuần không được coi là giải quyết vấn đề."
+  },
+  {
+    id: "q50", ch: "ch3",
+    q: "Để kiểm tra một trạng thái đầu S₀ của bài toán sắp số 8-puzzle có thể biến đổi về trạng thái đích Sđ hay không, ta dựa vào tiêu chuẩn nào?",
+    options: ["So sánh tổng số ô trống", "Kiểm tra số nghịch thế của S₀ và Sđ có cùng tính chẵn lẻ hay không", "Chạy BFS tối đa 10 bước", "Kiểm tra góc trên trái bằng 1"],
+    ans: 1,
+    explain: "Slide 8 Ch.3.2: S₀=(2,8,3,1,6,4,7,0,5) có 11 nghịch thế; Sđ=(1,2,3,8,0,4,7,6,5) có 7 nghịch thế → cùng lẻ nên giải được."
+  },
+  {
+    id: "q51", ch: "ch3",
+    q: "Khi bổ sung 'tập đã thăm' vào thuật toán DFS, phát biểu nào sau đây ĐÚNG?",
+    options: ["DFS chắc chắn tìm được đường đi ngắn nhất theo số cung", "DFS hết lặp vô hạn trên đồ thị có chu trình nhưng VẪN KHÔNG đảm bảo tìm đường ngắn nhất", "DFS trở thành thuật toán A*", "DFS tốn bộ nhớ O(b^d) giống hệt BFS"],
+    ans: 1,
+    explain: "Slide 24–25 Ch.3.2: Có tập đã thăm giúp DFS không lặp >200.000 vòng trên 8-puzzle, nhưng trên đồ thị mẫu vẫn ra 3 cung (hay 3.437 bước) thay vì đường ngắn nhất."
+  },
+  {
+    id: "q52", ch: "ch3",
+    q: "Trong mã giả `Solvable(u)` trên đồ thị VÀ/HOẶC (Slide 37 Ch.3.2), hai từ khóa `exit` và `stop` khác nhau thế nào?",
+    options: ["Cả hai đều tắt chương trình ngay lập tức", "`exit` thoát vòng `for` trong (cắt sớm toán tử R đang xét); `stop` kết thúc lời gọi đệ quy hiện tại và trả về kết quả", "`stop` chỉ thoát vòng lặp trong; `exit` dừng toàn bộ đệ quy", "Không có điểm khác nhau"],
+    ans: 1,
+    explain: "Slide 37 Ch.3.2: Khi gặp 1 con v có Solvable(v)=false, `exit` thoát vòng lặp của R hiện tại để thử toán tử R khác; `stop` kết thúc thủ tục khi đã định xong Solvable(u)."
+  },
+  {
+    id: "q53", ch: "ch4",
+    q: "Trong lôgíc mệnh đề (Slide 9 Ch.4), phép kéo theo P ⇒ Q nhận giá trị SAI khi nào?",
+    options: ["Khi P = False và Q = True", "Chỉ khi P = True và Q = False", "Khi cả P và Q đều False", "Khi P = False và Q = False"],
+    ans: 1,
+    explain: "Bảng chân lý Slide 9 Ch.4: P ⇒ Q chỉ False khi tiền đề P đúng (True) nhưng kết luận Q sai (False)."
+  },
+  {
+    id: "q54", ch: "ch4",
+    q: "Biểu thức nào tương đương đúng với `(A ∨ B) ⇒ C` theo tính chất cơ bản ở Slide 15 Chương 4?",
+    options: ["(A ⇒ C) ∨ (B ⇒ C)", "(A ⇒ C) ∧ (B ⇒ C)", "A ⇒ (B ∧ C)", "¬A ∨ ¬B ∨ C"],
+    ans: 1,
+    explain: "Slide 15 Ch.4: Tách vế trái phép kéo theo cho `(A ∨ B) ⇒ C ≡ (A ⇒ C) và (B ⇒ C)` (vì ¬(A∨B)∨C ≡ (¬A∧¬B)∨C ≡ (¬A∨C)∧(¬B∨C))."
+  },
+  {
+    id: "q55", ch: "ch4",
+    q: "Trong thuật toán Wong.H, giả sử ở một dòng có biểu thức `¬a ∨ b` ở vế trái (VT) và biến `a` đứng riêng ở vế phải (VP). Ta có được kết luận dòng đó chứng minh xong (VT ∩ VP ≠ ∅) ngay không?",
+    options: ["Có, vì thấy chữ cái `a` ở cả hai vế", "Không! Chỉ so nguyên phần tử, phải TÁCH `¬a ∨ b` thành 2 dòng rồi CHUYỂN VẾ `¬a` trước mới kiểm tra giao", "Có, nếu chuyển ngay b sang vế phải", "Không, vì phải chuyển `a` thành `¬a` ở cả hai vế"],
+    ans: 1,
+    explain: "Slide 24–25 & Bài tập Ch.4: Khi `¬a` còn nằm trong câu tuyển `¬a ∨ b` thì VT ∩ VP vẫn là rỗng; tách ra `¬a` đứng riêng ở VT rồi chuyển vế sang VP thành `a` mới đóng được nhánh `a`!"
+  },
+  {
+    id: "q56", ch: "ch4",
+    q: "Bài toán chứng minh tự động trong lôgíc mệnh đề (dùng Wong.H hoặc Robinson) thuộc lớp độ phức tạp nào theo Slide 21 Chương 4?",
+    options: ["Tuyến tính O(n)", "co-NP-đầy đủ (dừng sau hữu hạn bước nhưng chi phí có thể tăng hàm mũ)", "Không dừng được (undecidable)", "Đa thức O(n²)"],
+    ans: 1,
+    explain: "Slide 21 Ch.4: Cả hai thuật toán đều dừng sau hữu hạn bước nhưng chi phí có thể tăng theo hàm mũ — là bài toán co-NP-đầy đủ."
+  },
+  {
+    id: "q57", ch: "ch5",
+    q: "Loại tri thức nào là 'những thông tin về sự kiện, hiện tượng mà không đưa ra cấu trúc bên trong và không phụ thuộc vào không gian và thời gian'?",
+    options: ["Tri thức thủ tục", "Tri thức mô tả", "Tri thức điều khiển", "Tri thức định lượng"],
+    ans: 1,
+    explain: "Slide 6 Ch.5: Tri thức mô tả đưa thông tin sự kiện/hiện tượng không nêu cấu trúc sử dụng bên trong và không phụ thuộc không gian – thời gian."
+  },
+  {
+    id: "q58", ch: "ch5",
+    q: "Với độ chắc chắn CF(h, e) = MB(h, e) − MD(h, e) của Chương 5, phát biểu nào sau đây đúng?",
+    options: ["CF luôn nằm trong [0; 1]", "CF nằm trong [−1; 1], và MB, MD của cùng 1 giả thuyết được phép đồng thời > 0", "Nếu MB > 0 thì bắt buộc MD = 0", "CF luôn bằng 1 − MB"],
+    ans: 1,
+    explain: "Slide 8 & Bài tập Ch.5: MB, MD ∈ [0; 1] độc lập nên cùng một giả thuyết h có thể có cả bằng chứng ủng hộ (MB>0) và phản bác (MD>0), cho CF ∈ [−1; 1]."
+  },
+  {
+    id: "q59", ch: "ch5",
+    q: "Trong thuật toán Suy diễn tiến (`SUY_DIEN_TIEN`), nếu chọn được luật `r` mà sự kiện vế phải `right(r)` ĐÃ có sẵn trong tập `T`, bước tiếp theo phải làm gì?",
+    options: ["Giữ nguyên `r` trong `R` để dùng lại sau", "Vẫn loại bỏ `r` khỏi `R` (`R := R \\ {r}`) rồi tính lại tập luật khả hợp `S`", "Báo lỗi không thành công", "Chuyển sang Suy diễn lùi ngay"],
+    ans: 1,
+    explain: "Slide 19 & Bài tập Ch.5: Mỗi luật `r` sau khi chọn ở `r := get(S)` đều bị loại khỏi `R` (`R := R \\ {r}`) bất kể `right(r)` đã có trong `T` hay chưa."
+  },
+  {
+    id: "q60", ch: "ch5",
+    q: "Nếu áp dụng nguyên xi thủ tục `SUY_DIEN_LUI` ở Slide 25 Ch.5 khi có luật phụ thuộc vòng (vd `A∧C∧H→B` và `B∧H→A`), điều gì xảy ra?",
+    options: ["Tự động dừng sau 2 bước", "Bị lặp vô hạn do thiếu danh sách đánh dấu các sự kiện đang xét", "Tự động chuyển sang Suy diễn tiến", "Trả về cây nghiệm ngắn nhất"],
+    ans: 1,
+    explain: "Slide 26 Ch.5: Điểm sửa thứ 2 trong 4 lỗi thủ tục đệ quy giáo trình là phải lưu đánh dấu 'đang xét' để cắt vòng lặp khi luật phụ thuộc vòng."
+  },
+  {
+    id: "q61", ch: "ch6",
+    q: "Trong phân hoạch 3 tập dữ liệu ở Slide 24 Ch.6, 'Tập kiểm tra' (Validation set) và `k-fold cross-validation` thường dùng thế nào?",
+    options: ["Tập kiểm tra dùng đánh giá cuối cùng; k thường bằng 1", "Tập kiểm tra (Validation) dùng tối ưu hóa các tham số mô hình; k-fold thường chọn k = 5 hoặc 10", "k-fold chỉ dùng cho học không giám sát", "Tập đánh giá (Test) dùng để huấn luyện trọng số"],
+    ans: 1,
+    explain: "Slide 24 & 31 Ch.6: Training → huấn luyện; Validation ('Tập kiểm tra') → tối ưu tham số; Test ('Tập đánh giá') → thử nghiệm; k-fold thường k = 5 hoặc 10."
+  },
+  {
+    id: "q62", ch: "ch6",
+    q: "Trong 3 cổng lôgíc mô phỏng bằng hàm bước (Slide 40 Ch.6), bộ trọng số và ngưỡng nào tương ứng đúng với cổng VÀ, HOẶC, KHÔNG?",
+    options: ["VÀ: θ=0,5; HOẶC: θ=1,5; KHÔNG: θ=0,5, w=1", "VÀ: θ=1,5 (w₁=w₂=1); HOẶC: θ=0,5 (w₁=w₂=1); KHÔNG: θ=−0,5 (w=−1)", "Cả ba cổng đều có θ = 0", "Perceptron không mô phỏng được cổng VÀ và HOẶC"],
+    ans: 1,
+    explain: "Slide 40 Ch.6: Cổng VÀ cần s₁+s₂ ≥ 1,5; cổng HOẶC cần s₁+s₂ ≥ 0,5; cổng KHÔNG cần −s ≥ −0,5 (tức s ≤ 0,5)."
+  },
+  {
+    id: "q63", ch: "ch6",
+    q: "Về khả năng biểu diễn của Mạng nơ-ron nhiều lớp (MLP) ở Slide 65 Ch.6, khẳng định nào chính xác nhất?",
+    options: ["1 lớp ẩn chỉ giải được hàm tuyến tính", "1 lớp ẩn xấp xỉ được hàm liên tục bất kỳ; 2 lớp ẩn xấp xỉ được hàm bất kỳ nhưng số nơ-ron tăng mũ theo đầu vào", "Phải có ít nhất 3 lớp ẩn mới giải được XOR", "2 lớp ẩn luôn giảm số nơ-ron xuống tuyến tính"],
+    ans: 1,
+    explain: "Slide 65 Ch.6: MLP 1 lớp ẩn xấp xỉ mọi hàm liên tục; 2 lớp ẩn xấp xỉ mọi hàm bất kỳ với chi phí số nơ-ron ẩn tăng theo hàm mũ theo số đầu vào."
+  },
+  {
+    id: "q64", ch: "ch6",
+    q: "Tại mọi phần tử x ∈ U, thứ tự bất đẳng thức nào LUÔN ĐÚNG giữa Tích đại số (A∘B), Giao (A∩B), Hợp (A∪B) và Tổng đại số (A+B)?",
+    options: ["μ_(A+B) ≤ μ_(A∪B) ≤ μ_(A∩B) ≤ μ_(A∘B)", "μ_(A∘B) ≤ μ_(A∩B) ≤ μ_(A∪B) ≤ μ_(A+B)", "μ_(A∩B) ≤ μ_(A∘B) ≤ μ_(A+B) ≤ μ_(A∪B)", "μ_(A∪B) ≤ μ_(A+B) ≤ μ_(A∘B) ≤ μ_(A∩B)"],
+    ans: 1,
+    explain: "Bài tập Ch.6 Bài 8: Do μ_A, μ_B ∈ [0; 1] nên tích μ_A·μ_B ≤ min(μ_A, μ_B) ≤ max(μ_A, μ_B) ≤ μ_A + μ_B − μ_A·μ_B."
   }
 ];
 

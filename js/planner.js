@@ -505,11 +505,11 @@ function renderPlannerModal() {
         <div>${daysText}</div>
       </div>
       <div class="planner-stat-box">
-        <span>📝 Ngân hàng 111 câu</span>
+        <span>📝 Ngân hàng ${totalQAll} câu</span>
         <div><strong>${totalQCorrect}/${totalQAll}</strong> câu đã chinh phục</div>
       </div>
       <div class="planner-stat-box">
-        <span>⭐ Flashcard (87 thẻ)</span>
+        <span>⭐ Flashcard (${FLASHCARDS.length} thẻ)</span>
         <div><strong>${totalFcMastered}</strong> đã nhớ • <strong style="color:#dc2626;">${totalFcReview}</strong> chưa nhớ</div>
       </div>
       <div class="planner-stat-box">

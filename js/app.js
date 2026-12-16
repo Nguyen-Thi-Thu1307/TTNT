@@ -89,6 +89,23 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
   `).join("");
 
   const pointsHtml = ornament.points.map(p => `<li>${highlightText(p)}</li>`).join("");
+  const detailsHtml = Array.isArray(ornament.details) && ornament.details.length
+    ? `
+      <div class="section-block">
+        <div class="section-heading">🔬 Chi tiết slide &amp; Ranh giới hay hỏi thi</div>
+        <div class="detail-stack">
+          ${ornament.details.map((sec, sIdx) => `
+            <details class="detail-card" ${sIdx === 0 ? "open" : ""}>
+              <summary>${highlightText(sec.heading)}</summary>
+              <ul class="detail-sublist">
+                ${sec.items.map(it => `<li>${highlightText(it)}</li>`).join("")}
+              </ul>
+            </details>
+          `).join("")}
+        </div>
+      </div>
+    `
+    : "";
   const formulasHtml = ornament.formulas.map(f => `
     <div class="formula-item">
       <div>${highlightText(f.expr)}</div>
@@ -120,6 +137,8 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
       <div class="section-heading">📚 Kiến thức trọng tâm</div>
       <ul class="key-points">${pointsHtml}</ul>
     </div>
+
+    ${detailsHtml}
 
     <div class="section-block">
       <div class="section-heading">📐 Công thức &amp; Ký hiệu cần nhớ</div>
@@ -194,10 +213,14 @@ function renderGiftCard(gift) {
  * 3. TÌM KIẾM TỪ KHÓA & LÀM SÁNG ĐÈN TRÊN CÂY SVG + MIND MAP
  * -------------------------------------------------------------------------- */
 function ornamentSearchBlob(ch, orn) {
+  const detailsTxt = Array.isArray(orn.details)
+    ? orn.details.flatMap(d => [d.heading, ...(d.items || [])])
+    : [];
   return [
     ch.title, ch.subtitle, ch.shortNav,
     orn.label, orn.title,
     ...orn.points,
+    ...detailsTxt,
     ...orn.formulas.map(f => `${f.expr} ${f.note}`),
     orn.tip
   ].join(" ").toLowerCase();
@@ -358,8 +381,16 @@ function updateFlashcardFilterCounts() {
   const store = loadStudyStore();
   const revCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review").length;
   const okCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered").length;
+  const slideCount = FLASHCARDS.filter(c => !c.ch.startsWith("NEU •")).length;
+  const neuCount = FLASHCARDS.filter(c => c.ch.startsWith("NEU •")).length;
+  const allOpt = fcFilterSelect.querySelector('option[value="ALL"]');
+  const slideOpt = fcFilterSelect.querySelector('option[value="SLIDE"]');
+  const neuOpt = fcFilterSelect.querySelector('option[value="NEU_ALL"]');
   const revOpt = fcFilterSelect.querySelector('option[value="NEED_REVIEW"]');
   const okOpt = fcFilterSelect.querySelector('option[value="MASTERED"]');
+  if (allOpt) allOpt.textContent = `Tất cả (${FLASHCARDS.length} thẻ)`;
+  if (slideOpt) slideOpt.textContent = `Tóm tắt & Chi tiết Slide (${slideCount} thẻ)`;
+  if (neuOpt) neuOpt.textContent = `FIT-NEU CNTT1140 (${neuCount} câu)`;
   if (revOpt) revOpt.textContent = `🔁 Thẻ chưa nhớ (${revCount})`;
   if (okOpt) okOpt.textContent = `✅ Thẻ đã nhớ (${okCount})`;
 }

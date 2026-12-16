@@ -844,6 +844,56 @@ body {
 
 .tip-box strong { color: #b45309; }
 
+.detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-card {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+
+.detail-card summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0369a1;
+  outline: none;
+}
+
+.detail-card[open] summary {
+  margin-bottom: 7px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #7dd3fc;
+}
+
+.detail-sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-sublist li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.detail-sublist li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #0284c7;
+}
+
 .panel-quick-actions {
   margin-top: 14px;
   display: flex;
