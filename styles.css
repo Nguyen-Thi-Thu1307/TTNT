@@ -35,6 +35,15 @@ body {
   z-index: 1;
 }
 
+#quizFxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 220;
+}
+
 .app-shell {
   position: relative;
   z-index: 2;
@@ -1427,6 +1436,16 @@ mark.hl {
   font-size: 0.72rem;
   font-weight: 700;
 }
+.q-shuffle-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
 .quiz-ch-submeta {
   font-size: 0.76rem;
   color: #475569;
@@ -1434,11 +1453,58 @@ mark.hl {
 }
 .quiz-cheer-banner {
   margin-top: 12px;
-  padding: 9px 13px;
+  padding: 10px 14px;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 0.88rem;
-  animation: popIn 0.2s ease-out;
+  font-size: 0.89rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: popIn 0.22s ease-out;
+}
+.quiz-reaction-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.quiz-reaction-face.happy {
+  animation: emojiCelebrate 0.65s ease-in-out 2;
+}
+.quiz-reaction-face.sad {
+  animation: emojiSadDroop 0.8s ease-in-out 2;
+}
+.quiz-question-card.pop-right {
+  animation: quizCardPop 0.36s ease-out;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+.quiz-question-card.shake-wrong {
+  animation: quizCardShake 0.42s ease-in-out;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+@keyframes emojiCelebrate {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.26) rotate(-10deg); }
+  65% { transform: scale(1.2) rotate(10deg); }
+}
+@keyframes emojiSadDroop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(3px) rotate(-10deg); }
+  65% { transform: translateY(4px) rotate(8deg); }
+}
+@keyframes quizCardPop {
+  0% { transform: scale(0.985); }
+  50% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+@keyframes quizCardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
 }
 .quiz-cheer-banner.ok {
   background: linear-gradient(135deg, #dcfce7, #fef3c7);

@@ -497,8 +497,13 @@ document.getElementById("closeFlashcardBtn").addEventListener("click", () => fla
 flashcardModal.addEventListener("click", (e) => {
   if (e.target === flashcardModal) flashcardModal.classList.remove("open");
 });
-flashcardCard.addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
-document.getElementById("fcFlipBtn").addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
+function toggleFlashcardFlip() {
+  flashcardCard.classList.toggle("flipped");
+  if (typeof playFeedbackSfx === "function") playFeedbackSfx("flip");
+}
+
+flashcardCard.addEventListener("click", toggleFlashcardFlip);
+document.getElementById("fcFlipBtn").addEventListener("click", toggleFlashcardFlip);
 document.getElementById("fcNextBtn").addEventListener("click", () => {
   if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
   const list = getFilteredFlashcards();

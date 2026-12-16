@@ -31,6 +31,7 @@ function loadStudyStore() {
     quizStatus: {},     // { [qId]: "mastered" | "review" }
     wrongIds: {},       // { [qId]: true }
     sfxEnabled: true,
+    autoShuffle: true,
     planner: {
       configured: false,
       examDate: getDefaultExamDateStr(7),
@@ -51,6 +52,7 @@ function loadStudyStore() {
       quizStatus: parsed.quizStatus || {},
       wrongIds: parsed.wrongIds || {},
       sfxEnabled: parsed.sfxEnabled !== undefined ? Boolean(parsed.sfxEnabled) : true,
+      autoShuffle: parsed.autoShuffle !== undefined ? Boolean(parsed.autoShuffle) : true,
       planner: {
         configured: Boolean(parsed.planner?.configured),
         examDate: parsed.planner?.examDate || fallback.planner.examDate,
@@ -132,6 +134,10 @@ function playFeedbackSfx(kind = "correct") {
       [349.23, 311.13, 261.63].forEach((f, i) => {
         playFeedbackTone(ctx, f, i * 0.13, 0.28, "sine", 0.12);
       });
+    } else if (kind === "flip") {
+      // Tiếng lật thẻ Flashcard gọn tai
+      playFeedbackTone(ctx, 370.0, 0, 0.065, "triangle", 0.09);
+      playFeedbackTone(ctx, 587.33, 0.038, 0.085, "sine", 0.11);
     } else if (kind === "finish_good") {
       [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5].forEach((f, i) => {
         playFeedbackTone(ctx, f, i * 0.095, 0.3, "triangle", 0.16);
@@ -144,6 +150,65 @@ function playFeedbackSfx(kind = "correct") {
   } catch (_) {}
 }
 
+let fireworkParticles = [];
+let fireworkRafId = null;
+
+function launchQuizFireworks(burstCount = 2) {
+  const canvas = document.getElementById("quizFxCanvas");
+  if (!canvas || typeof canvas.getContext !== "function") return;
+  const ctx = canvas.getContext("2d");
+  const w = (canvas.width = window.innerWidth);
+  const h = (canvas.height = window.innerHeight);
+  const palette = ["#ef4444", "#f59e0b", "#22c55e", "#38bdf8", "#a855f7", "#fde047", "#ec4899"];
+
+  for (let b = 0; b < burstCount; b++) {
+    const cx = w * (0.22 + Math.random() * 0.56);
+    const cy = h * (0.18 + Math.random() * 0.34);
+    const count = 34;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+      const speed = 2.4 + Math.random() * 4.8;
+      fireworkParticles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.2,
+        r: 2.2 + Math.random() * 2.4,
+        color: palette[(i + b) % palette.length],
+        alpha: 1,
+        decay: 0.014 + Math.random() * 0.012
+      });
+    }
+  }
+
+  if (fireworkRafId) return;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fireworkParticles = fireworkParticles.filter(p => p.alpha > 0.03);
+    for (const p of fireworkParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.11;
+      p.vx *= 0.985;
+      p.alpha -= p.decay;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.restore();
+    }
+    if (fireworkParticles.length > 0) {
+      fireworkRafId = requestAnimationFrame(step);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fireworkRafId = null;
+    }
+  }
+  fireworkRafId = requestAnimationFrame(step);
+}
+
 function getMotivationalFeedback(isCorrect, elapsedSec = 8, streak = 1) {
   if (isCorrect) {
     if (elapsedSec > 0 && elapsedSec <= 4.5) {
@@ -153,6 +218,7 @@ function getMotivationalFeedback(isCorrect, elapsedSec = 8, streak = 1) {
       ];
       return {
         sfxType: "fast",
+        faceEmoji: "🤩",
         badge: "⚡ Vua tốc độ",
         title: fastMsgs[Math.floor(Math.random() * fastMsgs.length)]
       };
@@ -160,6 +226,7 @@ function getMotivationalFeedback(isCorrect, elapsedSec = 8, streak = 1) {
     if (streak >= 3) {
       return {
         sfxType: "streak",
+        faceEmoji: "🥳",
         badge: `🔥 Chuỗi ${streak} câu đúng`,
         title: `🔥 Làm tốt lắm! Chuỗi ${streak} câu đúng liên tiếp — giữ vững phong độ!`
       };
@@ -171,21 +238,25 @@ function getMotivationalFeedback(isCorrect, elapsedSec = 8, streak = 1) {
     ];
     return {
       sfxType: "correct",
+      faceEmoji: "😄",
       badge: "🎉 Chính xác",
       title: okMsgs[Math.floor(Math.random() * okMsgs.length)]
     };
   }
 
+  const sadFaces = ["😢", "🥺", "😭", "😔"];
   const wrongMsgs = [
     "😢 Tiếc quá, cố gắng lên nhé! Xem giải thích ngay bên dưới.",
-    "💪 Sai một chút thôi, tiếp tục nào — bạn sắp nhớ rồi!",
-    "📘 Đừng nản nhé, vấp câu này giúp tránh bẫy phòng thi!",
-    "🌱 Cố gắng nhé! Đánh dấu 'Chưa nhớ' để hệ thống nhắc ôn lại."
+    "🥺 Sai một chút thôi, tiếp tục nào — bạn sắp nhớ rồi!",
+    "😔 Đừng nản nhé, vấp câu này giúp tránh bẫy phòng thi!",
+    "😭 Cố gắng nhé! Đánh dấu 'Chưa nhớ' để hệ thống nhắc ôn lại."
   ];
+  const pick = Math.floor(Math.random() * wrongMsgs.length);
   return {
     sfxType: "wrong",
+    faceEmoji: sadFaces[pick],
     badge: "💪 Cố gắng nhé",
-    title: wrongMsgs[Math.floor(Math.random() * wrongMsgs.length)]
+    title: wrongMsgs[pick]
   };
 }
 
