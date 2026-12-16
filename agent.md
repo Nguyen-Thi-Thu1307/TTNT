@@ -1,7 +1,7 @@
 # AGENT.md — Hướng dẫn dự án Cây Thông Noel Kiến Thức TTNT
 
 ## 1. Tổng quan dự án
-Ứng dụng web tương tác hỗ trợ ôn thi môn **Trí tuệ nhân tạo (TTNT)** từ **Chương 1 đến Chương 6** (bám sát slide bài giảng ĐH Kinh tế Quốc dân — ThS. Nguyễn Quốc Thái). Không sử dụng thư viện ngoài hay build tool, chạy trực tiếp bằng Live Server, trình duyệt (`file://`) hoặc GitHub Pages.
+Ứng dụng web tương tác hỗ trợ ôn thi môn **Trí tuệ nhân tạo (TTNT)** từ **Chương 1 đến Chương 6**. Không sử dụng thư viện ngoài hay build tool, chạy trực tiếp bằng Live Server, trình duyệt (`file://`) hoặc GitHub Pages.
 
 - **Repository Git:** `https://github.com/Nguyen-Thi-Thu1307/TTNT.git` (nhánh `main`)
 - **GitHub Pages:** `https://nguyen-thi-thu1307.github.io/TTNT/`

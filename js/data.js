@@ -1,6 +1,6 @@
 /* ============================================================================
  * DỮ LIỆU HỌC THUẬT MÔN TRÍ TUỆ NHÂN TẠO (CHƯƠNG 1 → CHƯƠNG 6)
- * Bám sát slide bài giảng ĐH Kinh tế Quốc dân — ThS. Nguyễn Quốc Thái
+ * Bám sát nội dung môn học Trí tuệ nhân tạo (Chương 1 → Chương 6)
  * ============================================================================ */
 
 const TREE_CHAPTERS = [
