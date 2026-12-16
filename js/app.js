@@ -1057,9 +1057,6 @@ document.getElementById("calcModal").addEventListener("click", (e) => {
   if (e.target.id === "calcModal") closeCalcModal();
 });
 
-document.getElementById("presentationBtn").addEventListener("click", () => togglePresentationMode());
-document.getElementById("exitPresBtn").addEventListener("click", () => togglePresentationMode(false));
-
 const openPlannerBtn = document.getElementById("openPlannerBtn");
 const closePlannerBtn = document.getElementById("closePlannerBtn");
 const plannerModalEl = document.getElementById("plannerModal");
@@ -1068,59 +1065,6 @@ if (closePlannerBtn) closePlannerBtn.addEventListener("click", () => { if (typeo
 if (plannerModalEl) plannerModalEl.addEventListener("click", (e) => {
   if (e.target.id === "plannerModal" && typeof closePlannerModal === "function") closePlannerModal();
 });
-
-/* Menu thu gọn cho tablet / điện thoại + danh sách trỏ xuống trên thanh header */
-const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-const headerControlsBar = document.getElementById("headerControlsBar");
-const headerDropdown = document.getElementById("headerDropdown");
-const headerDropdownBtn = document.getElementById("headerDropdownBtn");
-
-function setMobileMenuOpen(open) {
-  if (!mobileMenuBtn || !headerControlsBar) return;
-  headerControlsBar.classList.toggle("open", open);
-  mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  mobileMenuBtn.textContent = open ? "✕ Đóng" : "☰ Công cụ";
-}
-
-function setDropdownOpen(open) {
-  if (!headerDropdown || !headerDropdownBtn) return;
-  headerDropdown.classList.toggle("open", open);
-  headerDropdownBtn.setAttribute("aria-expanded", open ? "true" : "false");
-}
-
-if (headerDropdown && headerDropdownBtn) {
-  headerDropdownBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setDropdownOpen(!headerDropdown.classList.contains("open"));
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!headerDropdown.contains(e.target)) {
-      setDropdownOpen(false);
-    }
-  });
-}
-
-if (mobileMenuBtn && headerControlsBar) {
-  mobileMenuBtn.addEventListener("click", () => {
-    setMobileMenuOpen(!headerControlsBar.classList.contains("open"));
-  });
-
-  headerControlsBar.querySelectorAll("button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.id === "headerDropdownBtn") return;
-      if (btn.closest("#headerDropdownMenu")) {
-        setDropdownOpen(false);
-      }
-      if (window.innerWidth <= 1100) setMobileMenuOpen(false);
-    });
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 1100) setMobileMenuOpen(false);
-    setDropdownOpen(false);
-  });
-}
 
 /* --------------------------------------------------------------------------
  * KHỞI CHẠY ỨNG DỤNG

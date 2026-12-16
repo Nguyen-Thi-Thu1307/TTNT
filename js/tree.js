@@ -355,22 +355,11 @@ function updateTreeProgressBadges() {
 }
 
 /* ============================================================================
- * CHẾ ĐỘ TRÌNH CHIẾU (PHÍM 1–6, MŨI TÊN CHUYỂN TẦNG & QUẢ CHÂU)
+ * PHÍM TẮT ĐIỀU HƯỚNG CÂY THÔNG (PHÍM 1–6, MŨI TÊN CHUYỂN TẦNG & QUẢ CHÂU)
  * ============================================================================ */
-function togglePresentationMode(forceState = null) {
-  const active = forceState !== null ? forceState : !document.body.classList.contains("presentation-mode");
-  document.body.classList.toggle("presentation-mode", active);
-  const btn = document.getElementById("presentationBtn");
-  if (btn) {
-    btn.classList.toggle("on", active);
-    btn.textContent = active ? "⏹️ Thoát trình chiếu" : "📽️ Trình chiếu";
-  }
-}
-
 document.addEventListener("keydown", (e) => {
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
   if (tag === "input" || tag === "textarea" || tag === "select") return;
-  // Bỏ qua phím tắt chuyển tầng nếu đang mở modal quiz/calculator/flashcard
   if (document.querySelector(".modal-backdrop.open")) {
     if (e.key === "Escape") {
       document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
@@ -395,7 +384,5 @@ document.addEventListener("keydown", (e) => {
     const delta = e.key === "ArrowLeft" ? -1 : 1;
     const nextO = (oIdx + delta + ch.ornaments.length) % ch.ornaments.length;
     selectOrnament(ch.id, ch.ornaments[nextO].id);
-  } else if (e.key === "Escape" && document.body.classList.contains("presentation-mode")) {
-    togglePresentationMode(false);
   }
 });

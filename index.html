@@ -20,7 +20,6 @@
             <span class="brand-sub">Trí Tuệ Nhân Tạo</span>
           </div>
         </div>
-        <button id="mobileMenuBtn" class="btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="headerControlsBar">☰ Công cụ</button>
       </div>
 
       <div id="headerControlsBar" class="controls-bar">
@@ -35,21 +34,12 @@
           <button id="openCalcBtn" class="btn btn-calc" type="button" title="Máy tính Hopfield, Suy diễn &amp; Tập mờ">🧮 Máy tính</button>
           <button id="openFlashcardBtn" class="btn btn-star" type="button" title="Chế độ ôn nhanh 87 Flashcard">⭐ Flashcard</button>
           <button id="openPlannerBtn" class="btn btn-planner" type="button" title="Lộ trình ôn thi, thời gian biểu &amp; nhắc nhở">📅 Lộ trình</button>
+          <button id="scrollMindmapBtn" class="btn btn-mindmap" type="button" title="Đi tới Mind Map">🗺️ Mind Map</button>
         </div>
 
         <div class="header-action-group ambient-group">
           <button id="toggleLightsBtn" class="btn btn-lights on" type="button" title="Bật / Tắt đèn nhấp nháy trên cây thông">💡 Đèn: Bật</button>
           <button id="headerMusicBtn" class="btn btn-play-music" type="button" title="Phát / Tạm dừng nhạc Giáng sinh">🎵 Nhạc</button>
-        </div>
-
-        <div class="header-dropdown" id="headerDropdown">
-          <button id="headerDropdownBtn" class="btn btn-more" type="button" aria-expanded="false" aria-controls="headerDropdownMenu" title="Chuyển chế độ xem &amp; sơ đồ tư duy">
-            🧭 Xem <span class="dropdown-caret">▾</span>
-          </button>
-          <div id="headerDropdownMenu" class="header-dropdown-menu" role="menu">
-            <button id="scrollMindmapBtn" class="btn btn-mindmap dropdown-item" type="button" role="menuitem">🗺️ Mind Map (Sơ đồ tư duy)</button>
-            <button id="presentationBtn" class="btn btn-pres dropdown-item" type="button" role="menuitem">📽️ Chế độ Trình chiếu</button>
-          </div>
         </div>
       </div>
     </div>
@@ -162,11 +152,11 @@
       <aside class="knowledge-panel" id="knowledgePanel" aria-live="polite"></aside>
     </main>
 
-    <!-- SƠ ĐỒ TƯ DUY (MIND MAP) TỔNG HỢP 6 CHƯƠNG -->
-    <section class="mindmap-section" id="mindmapSection" aria-label="Sơ đồ tư duy 6 chương Trí tuệ nhân tạo">
+    <!-- MIND MAP TỔNG HỢP 6 CHƯƠNG -->
+    <section class="mindmap-section" id="mindmapSection" aria-label="Mind Map 6 chương Trí tuệ nhân tạo">
       <div class="mindmap-header">
         <div>
-          <h2>🗺️ Sơ Đồ Tư Duy (Mind Map) — Trí Tuệ Nhân Tạo (Chương 1 → 6)</h2>
+          <h2>🗺️ Mind Map — Trí Tuệ Nhân Tạo (Chương 1 → 6)</h2>
           <p>Click vào nhánh chương hoặc nút kiến thức để đồng bộ với Cây thông và Thẻ học tập • Bấm dấu ± để thu gọn/mở rộng nhánh</p>
         </div>
         <div class="mindmap-controls">
@@ -184,12 +174,6 @@
       </div>
       <div class="mm-preview-bar" id="mmPreviewBar"></div>
     </section>
-  </div>
-
-  <!-- THANH TRỢ NĂNG CHẾ ĐỘ TRÌNH CHIẾU -->
-  <div class="pres-hud">
-    <span>📽️ Trình chiếu: Phím <strong>1–6</strong> chọn tầng • <strong>↑↓</strong> đổi tầng • <strong>←→</strong> đổi quả châu • <strong>Esc</strong> thoát</span>
-    <button class="btn" id="exitPresBtn" type="button" style="padding:3px 10px; font-size:0.75rem;">Thoát</button>
   </div>
 
   <!-- MODAL FLASHCARD -->
