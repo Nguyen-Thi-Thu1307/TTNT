@@ -15,8 +15,9 @@
       <div class="header-top-row">
         <div class="brand">
           <div class="brand-badge">🎄</div>
-          <div>
-            <h1>Cây Thông Noel Kiến Thức — Trí Tuệ Nhân Tạo</h1>
+          <div class="brand-text">
+            <h1>Cây Thông Noel Kiến Thức</h1>
+            <span class="brand-sub">Trí Tuệ Nhân Tạo</span>
           </div>
         </div>
         <button id="mobileMenuBtn" class="btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="headerControlsBar">☰ Công cụ</button>
@@ -30,11 +31,19 @@
         </div>
         <button id="openQuizBtn" class="btn btn-quiz" type="button">📝 Ôn thi &amp; Đề 40 câu</button>
         <button id="openCalcBtn" class="btn btn-calc" type="button">🧮 Máy tính AI</button>
-        <button id="presentationBtn" class="btn btn-pres" type="button">📽️ Trình chiếu</button>
-        <button id="toggleLightsBtn" class="btn btn-lights on" type="button">💡 Đèn Noel: BẬT</button>
-        <button id="headerMusicBtn" class="btn btn-play-music" type="button">🎵 Nhạc Noel</button>
         <button id="scrollMindmapBtn" class="btn btn-mindmap" type="button">🗺️ Mind Map</button>
         <button id="openFlashcardBtn" class="btn btn-star" type="button">⭐ Flashcard</button>
+
+        <div class="header-dropdown" id="headerDropdown">
+          <button id="headerDropdownBtn" class="btn btn-more" type="button" aria-expanded="false" aria-controls="headerDropdownMenu">
+            ✨ Tiện ích <span class="dropdown-caret">▾</span>
+          </button>
+          <div id="headerDropdownMenu" class="header-dropdown-menu" role="menu">
+            <button id="presentationBtn" class="btn btn-pres dropdown-item" type="button" role="menuitem">📽️ Trình chiếu</button>
+            <button id="toggleLightsBtn" class="btn btn-lights on dropdown-item" type="button" role="menuitem">💡 Đèn Noel: BẬT</button>
+            <button id="headerMusicBtn" class="btn btn-play-music dropdown-item" type="button" role="menuitem">🎵 Nhạc Noel</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
