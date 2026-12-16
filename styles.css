@@ -1337,6 +1337,25 @@ mark.hl {
   color: #7c2d12;
   box-shadow: 0 4px 14px rgba(234, 88, 12, 0.1);
 }
+.study-reminder-bar.onboarding {
+  background: linear-gradient(135deg, #eff6ff, #ecfeff);
+  border-color: #93c5fd;
+  border-left-color: #0284c7;
+  color: #0c4a6e;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.09);
+}
+.study-reminder-bar.onboarding .rem-close-btn { color: #0369a1; }
+.planner-welcome-note {
+  background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+  border: 1px solid #93c5fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  font-size: 0.83rem;
+  color: #0c4a6e;
+  line-height: 1.45;
+}
 .reminder-msg {
   display: flex;
   align-items: center;

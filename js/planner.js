@@ -32,6 +32,7 @@ function loadStudyStore() {
     wrongIds: {},       // { [qId]: true }
     sfxEnabled: true,
     planner: {
+      configured: false,
       examDate: getDefaultExamDateStr(7),
       dailyMinutes: 45,
       reminderTime: "20:00",
@@ -51,6 +52,7 @@ function loadStudyStore() {
       wrongIds: parsed.wrongIds || {},
       sfxEnabled: parsed.sfxEnabled !== undefined ? Boolean(parsed.sfxEnabled) : true,
       planner: {
+        configured: Boolean(parsed.planner?.configured),
         examDate: parsed.planner?.examDate || fallback.planner.examDate,
         dailyMinutes: Number(parsed.planner?.dailyMinutes) || 45,
         reminderTime: parsed.planner?.reminderTime || "20:00",
@@ -492,13 +494,20 @@ function renderPlannerModal() {
     </div>
   `).join("");
 
-  const daysText = daysLeft > 0
-    ? `Còn <strong>${daysLeft} ngày</strong> tới ngày thi (${p.examDate})`
-    : daysLeft === 0
-      ? "<strong>Hôm nay là ngày thi dự kiến!</strong>"
-      : `Đã qua ngày thi dự kiến (${p.examDate}) — cập nhật ngày mới bên dưới`;
+  const daysText = !p.configured
+    ? "Chưa thiết lập (đang xem mẫu 7 ngày)"
+    : daysLeft > 0
+      ? `Còn <strong>${daysLeft} ngày</strong> tới ngày thi (${p.examDate})`
+      : daysLeft === 0
+        ? "<strong>Hôm nay là ngày thi dự kiến!</strong>"
+        : `Đã qua ngày thi dự kiến (${p.examDate}) — cập nhật ngày mới bên dưới`;
+
+  const onboardingNoteHtml = !p.configured
+    ? `<div class="planner-welcome-note">👋 Bạn chưa thiết lập kế hoạch cá nhân — hãy chọn <strong>Ngày thi dự kiến</strong>, <strong>Thời lượng học/ngày</strong> bên dưới rồi bấm <strong>Lưu &amp; Cập nhật lộ trình</strong> để bật nhắc nhở và đếm ngược chuẩn xác!</div>`
+    : "";
 
   body.innerHTML = `
+    ${onboardingNoteHtml}
     <div class="planner-summary-grid">
       <div class="planner-stat-box">
         <span>⏳ Đếm ngược ngày thi</span>
@@ -597,6 +606,7 @@ function renderPlannerModal() {
 
   document.getElementById("savePlannerCfgBtn").addEventListener("click", () => {
     const s = loadStudyStore();
+    s.planner.configured = true;
     s.planner.examDate = document.getElementById("plExamDate").value || getDefaultExamDateStr(7);
     s.planner.dailyMinutes = Number(document.getElementById("plDailyMinutes").value) || 45;
     s.planner.reminderTime = document.getElementById("plReminderTime").value || "20:00";
@@ -688,6 +698,31 @@ function updateStudyReminderBar(forceShow = false) {
     return;
   }
 
+  // Người mới chưa thiết lập kế hoạch cá nhân -> hiển thị lời mời lên lịch chuyên nghiệp
+  if (!store.planner.configured) {
+    bar.classList.add("onboarding");
+    bar.style.display = "flex";
+    bar.innerHTML = `
+      <div class="reminder-msg">
+        <span class="reminder-bell">✨</span>
+        <span><strong>Lên lịch ôn thi hiệu quả:</strong> Chọn ngày thi và quỹ thời gian mỗi ngày để hệ thống gợi ý lộ trình cá nhân hóa và nhắc ôn tập thông minh.</span>
+      </div>
+      <div class="reminder-actions">
+        <button class="btn btn-quiz" id="remOpenPlannerBtn" type="button">📅 Thiết lập lộ trình</button>
+        <button class="btn btn-mindmap" id="remDiagnosticBtn" type="button">🚀 Thi thử 40 câu</button>
+        <button class="rem-close-btn" id="remDismissBtn" type="button" title="Ẩn gợi ý">✕</button>
+      </div>
+    `;
+    document.getElementById("remOpenPlannerBtn").addEventListener("click", openPlannerModal);
+    document.getElementById("remDiagnosticBtn").addEventListener("click", () => runPlannerAction("exam40", ""));
+    document.getElementById("remDismissBtn").addEventListener("click", () => {
+      reminderDismissedSession = true;
+      bar.style.display = "none";
+    });
+    return;
+  }
+
+  bar.classList.remove("onboarding");
   const daysLeft = getDaysUntilExam(store.planner.examDate);
   const gaps = analyzeChapterGaps();
   const weakest = [...gaps].sort((a, b) => b.priorityScore - a.priorityScore)[0];
