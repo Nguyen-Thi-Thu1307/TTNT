@@ -91,6 +91,16 @@ function highlightText(text) {
   return text.replace(re, '<mark class="hl">$1</mark>');
 }
 
+function formatPointHtml(text) {
+  const colonIdx = text.indexOf(":");
+  if (colonIdx > 0 && colonIdx <= 46) {
+    const head = text.slice(0, colonIdx + 1);
+    const body = text.slice(colonIdx + 1).trim();
+    return `<strong class="kp-lead">${highlightText(head)}</strong> ${highlightText(body)}`;
+  }
+  return highlightText(text);
+}
+
 function renderKnowledgeCard(chapter, ornament, isPreview) {
   const subTabsHtml = chapter.ornaments.map(o => `
     <button class="sub-tab ${o.id === ornament.id ? "active" : ""}"
@@ -101,7 +111,27 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
     </button>
   `).join("");
 
-  const pointsHtml = ornament.points.map(p => `<li>${highlightText(p)}</li>`).join("");
+  const pointsHtml = ornament.points.map(p => `<li>${formatPointHtml(p)}</li>`).join("");
+
+  const timelineHtml = ornament.timeline && Array.isArray(ornament.timeline.items)
+    ? `
+      <div class="section-block">
+        <div class="section-heading">${highlightText(ornament.timeline.heading)}</div>
+        <div class="milestone-list">
+          ${ornament.timeline.items.map(ms => `
+            <div class="milestone-item">
+              <span class="ms-icon" aria-hidden="true">${ms.icon || "📌"}</span>
+              <div class="ms-body">
+                ${ms.tag ? `<span class="ms-tag">${highlightText(ms.tag)}</span>` : ""}
+                <span class="ms-text">${highlightText(ms.text)}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `
+    : "";
+
   const detailsHtml = Array.isArray(ornament.details) && ornament.details.length
     ? `
       <div class="section-block">
@@ -111,7 +141,7 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
             <details class="detail-card" ${sIdx === 0 ? "open" : ""}>
               <summary>${highlightText(sec.heading)}</summary>
               <ul class="detail-sublist">
-                ${sec.items.map(it => `<li>${highlightText(it)}</li>`).join("")}
+                ${sec.items.map(it => `<li>${formatPointHtml(it)}</li>`).join("")}
               </ul>
             </details>
           `).join("")}
@@ -150,6 +180,8 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
       <div class="section-heading">📚 Kiến thức trọng tâm</div>
       <ul class="key-points">${pointsHtml}</ul>
     </div>
+
+    ${timelineHtml}
 
     ${detailsHtml}
 
@@ -231,10 +263,14 @@ function ornamentSearchBlob(ch, orn) {
   const detailsTxt = Array.isArray(orn.details)
     ? orn.details.flatMap(d => [d.heading, ...(d.items || [])])
     : [];
+  const timelineTxt = orn.timeline && Array.isArray(orn.timeline.items)
+    ? [orn.timeline.heading, ...orn.timeline.items.flatMap(m => [m.tag || "", m.text || ""])]
+    : [];
   return [
     ch.title, ch.subtitle, ch.shortNav,
     orn.label, orn.title,
     ...orn.points,
+    ...timelineTxt,
     ...detailsTxt,
     ...orn.formulas.map(f => `${f.expr} ${f.note}`),
     orn.tip
