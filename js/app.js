@@ -323,7 +323,7 @@ toggleLightsBtn.addEventListener("click", () => {
   state.lightsOn = !state.lightsOn;
   document.body.classList.toggle("lights-active", state.lightsOn);
   toggleLightsBtn.classList.toggle("on", state.lightsOn);
-  toggleLightsBtn.textContent = state.lightsOn ? "💡 Đèn Noel: BẬT" : "💡 Đèn Noel: TẮT";
+  toggleLightsBtn.textContent = state.lightsOn ? "💡 Đèn: Bật" : "💡 Đèn: Tắt";
 });
 
 /* --------------------------------------------------------------------------
@@ -669,7 +669,7 @@ function syncMusicButtons() {
   playMusicBtn.classList.toggle("playing", playing);
   headerMusicBtn.classList.toggle("playing", playing);
   playMusicBtn.textContent = playing ? "⏸ Tạm dừng" : "▶ Phát nhạc";
-  headerMusicBtn.textContent = playing ? "⏸ Tắt nhạc" : "🎵 Nhạc Noel";
+  headerMusicBtn.textContent = playing ? "⏸ Dừng" : "🎵 Nhạc";
   musicSongLabelEl.textContent = playing
     ? `🎶 Đang phát: ${CHRISTMAS_SONGS[musicPlayer.songKey].title}`
     : "🎵 Nhạc Giáng Sinh Kèm Lời";
@@ -1015,12 +1015,12 @@ if (mobileMenuBtn && headerControlsBar) {
       if (btn.closest("#headerDropdownMenu")) {
         setDropdownOpen(false);
       }
-      if (window.innerWidth <= 980) setMobileMenuOpen(false);
+      if (window.innerWidth <= 1100) setMobileMenuOpen(false);
     });
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) setMobileMenuOpen(false);
+    if (window.innerWidth > 1100) setMobileMenuOpen(false);
     setDropdownOpen(false);
   });
 }

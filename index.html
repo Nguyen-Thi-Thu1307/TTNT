@@ -26,22 +26,28 @@
       <div id="headerControlsBar" class="controls-bar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input id="searchInput" type="text" placeholder="Tìm từ khóa: Hopfield, PEAS, Wong.H, mờ..." />
+          <input id="searchInput" type="text" placeholder="Tìm nhanh: Hopfield, PEAS, A*, mờ..." />
           <button id="clearSearchBtn" class="clear-search" title="Xóa tìm kiếm">✕</button>
         </div>
-        <button id="openQuizBtn" class="btn btn-quiz" type="button">📝 Ôn thi &amp; Đề 40 câu</button>
-        <button id="openCalcBtn" class="btn btn-calc" type="button">🧮 Máy tính AI</button>
-        <button id="scrollMindmapBtn" class="btn btn-mindmap" type="button">🗺️ Mind Map</button>
-        <button id="openFlashcardBtn" class="btn btn-star" type="button">⭐ Flashcard</button>
+
+        <div class="header-action-group study-group">
+          <button id="openQuizBtn" class="btn btn-quiz" type="button" title="Ôn thi theo chương &amp; Đề 40 câu / 60 phút">📝 Ôn thi 40 câu</button>
+          <button id="openCalcBtn" class="btn btn-calc" type="button" title="Máy tính Hopfield, Suy diễn &amp; Tập mờ">🧮 Máy tính AI</button>
+          <button id="openFlashcardBtn" class="btn btn-star" type="button" title="Chế độ ôn nhanh 87 Flashcard">⭐ Flashcard</button>
+        </div>
+
+        <div class="header-action-group ambient-group">
+          <button id="toggleLightsBtn" class="btn btn-lights on" type="button" title="Bật / Tắt đèn nhấp nháy trên cây thông">💡 Đèn: Bật</button>
+          <button id="headerMusicBtn" class="btn btn-play-music" type="button" title="Phát / Tạm dừng nhạc Giáng sinh">🎵 Nhạc</button>
+        </div>
 
         <div class="header-dropdown" id="headerDropdown">
-          <button id="headerDropdownBtn" class="btn btn-more" type="button" aria-expanded="false" aria-controls="headerDropdownMenu">
-            ✨ Tiện ích <span class="dropdown-caret">▾</span>
+          <button id="headerDropdownBtn" class="btn btn-more" type="button" aria-expanded="false" aria-controls="headerDropdownMenu" title="Chuyển chế độ xem &amp; sơ đồ tư duy">
+            🧭 Xem <span class="dropdown-caret">▾</span>
           </button>
           <div id="headerDropdownMenu" class="header-dropdown-menu" role="menu">
-            <button id="presentationBtn" class="btn btn-pres dropdown-item" type="button" role="menuitem">📽️ Trình chiếu</button>
-            <button id="toggleLightsBtn" class="btn btn-lights on dropdown-item" type="button" role="menuitem">💡 Đèn Noel: BẬT</button>
-            <button id="headerMusicBtn" class="btn btn-play-music dropdown-item" type="button" role="menuitem">🎵 Nhạc Noel</button>
+            <button id="scrollMindmapBtn" class="btn btn-mindmap dropdown-item" type="button" role="menuitem">🗺️ Mind Map (Sơ đồ tư duy)</button>
+            <button id="presentationBtn" class="btn btn-pres dropdown-item" type="button" role="menuitem">📽️ Chế độ Trình chiếu</button>
           </div>
         </div>
       </div>
