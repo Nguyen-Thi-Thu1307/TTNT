@@ -722,19 +722,74 @@ function bezierPath(x1, y1, x2, y2) {
   return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
 }
 
+function wrapMindmapText(text, maxChars) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [""];
+  const lines = [];
+  let current = "";
+  for (const w of words) {
+    const candidate = current ? `${current} ${w}` : w;
+    if (candidate.length <= maxChars || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function appendWrappedSvgText(parent, x, centerY, lines, opts = {}) {
+  const fontSize = opts.fontSize || 12.5;
+  const lineHeight = opts.lineHeight || Math.round(fontSize * 1.24);
+  const totalSpan = (lines.length - 1) * lineHeight;
+  const firstBaselineY = centerY - totalSpan / 2 + fontSize * 0.35;
+
+  const textEl = createSvgNode("text", {
+    x,
+    y: firstBaselineY,
+    "text-anchor": "middle",
+    "font-size": fontSize,
+    "font-weight": opts.fontWeight || 600,
+    fill: opts.fill || "#0f172a"
+  });
+
+  lines.forEach((line, idx) => {
+    const tspan = createSvgNode("tspan", {
+      x,
+      dy: idx === 0 ? 0 : lineHeight
+    }, line);
+    textEl.appendChild(tspan);
+  });
+
+  parent.appendChild(textEl);
+}
+
+function scrollToKnowledgeContent() {
+  const header = document.querySelector(".top-header");
+  const headerH = header ? header.getBoundingClientRect().height : 0;
+  const targetEl = window.innerWidth <= 980
+    ? document.getElementById("knowledgePanel")
+    : document.querySelector(".main-grid");
+  if (!targetEl) return;
+  const y = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerH - 12);
+  window.scrollTo({ top: y, behavior: "smooth" });
+}
+
 function renderMindmap() {
   if (!mindmapSvg) return;
   mindmapSvg.innerHTML = "";
-  const rootX = 630, rootY = 360, rootW = 216, rootH = 60;
+  const rootX = 630, rootY = 360, rootW = 208, rootH = 62;
   const layoutMap = {
-    ch1: { side: "left",  cx: 382, cy: 120, leafYs: [62, 120, 178] },
-    ch2: { side: "left",  cx: 382, cy: 350, leafYs: [292, 350, 408] },
-    ch3: { side: "left",  cx: 382, cy: 590, leafYs: [532, 590, 648] },
-    ch4: { side: "right", cx: 878, cy: 120, leafYs: [62, 120, 178] },
-    ch5: { side: "right", cx: 878, cy: 350, leafYs: [292, 350, 408] },
-    ch6: { side: "right", cx: 878, cy: 590, leafYs: [504, 561, 618, 675] }
+    ch1: { side: "left",  cx: 392, cy: 120, leafYs: [58, 120, 182] },
+    ch2: { side: "left",  cx: 392, cy: 350, leafYs: [288, 350, 412] },
+    ch3: { side: "left",  cx: 392, cy: 590, leafYs: [528, 590, 652] },
+    ch4: { side: "right", cx: 868, cy: 120, leafYs: [58, 120, 182] },
+    ch5: { side: "right", cx: 868, cy: 350, leafYs: [288, 350, 412] },
+    ch6: { side: "right", cx: 868, cy: 590, leafYs: [496, 558, 620, 682] }
   };
-  const chW = 198, chH = 44, leafW = 224, leafH = 36;
+  const chW = 212, leafW = 228;
   const edgesGroup = createSvgNode("g");
   const nodesGroup = createSvgNode("g");
   mindmapSvg.appendChild(edgesGroup);
@@ -745,6 +800,9 @@ function renderMindmap() {
     const pal = MM_COLORS[ch.id];
     const isLeft = pos.side === "left";
     const isCollapsed = mindmapState.collapsed.has(ch.id);
+    const chTopic = ch.shortNav.replace(/^Ch\.\d+\s*/i, "");
+    const chLines = [`Tầng ${ch.tier} • Ch.${ch.tier}`, ...wrapMindmapText(chTopic, 19)];
+    const chH = chLines.length > 2 ? 62 : 52;
 
     edgesGroup.appendChild(createSvgNode("path", {
       d: bezierPath(isLeft ? rootX - rootW / 2 : rootX + rootW / 2, rootY, isLeft ? pos.cx + chW / 2 : pos.cx - chW / 2, pos.cy),
@@ -753,11 +811,14 @@ function renderMindmap() {
 
     if (!isCollapsed) {
       const chEdgeToLeafX = isLeft ? pos.cx - chW / 2 : pos.cx + chW / 2;
-      const leafX = isLeft ? 132 : 1128;
+      const leafX = isLeft ? 130 : 1130;
       const leafEdgeX = isLeft ? leafX + leafW / 2 : leafX - leafW / 2;
 
       ch.ornaments.forEach((orn, idx) => {
         const ly = pos.leafYs[idx] ?? pos.cy;
+        const leafLines = wrapMindmapText(orn.label, 18);
+        const leafH = leafLines.length > 1 ? 46 : 36;
+
         edgesGroup.appendChild(createSvgNode("path", {
           d: bezierPath(chEdgeToLeafX, pos.cy, leafEdgeX, ly),
           class: "mm-edge mm-leaf-edge", "data-ch": ch.id, "data-orn": orn.id,
@@ -769,10 +830,16 @@ function renderMindmap() {
           x: leafX - leafW / 2, y: ly - leafH / 2, width: leafW, height: leafH, rx: 10,
           fill: pal.leafFill, stroke: pal.stroke, "stroke-width": 1.6
         }));
-        leafG.appendChild(createSvgNode("text", {
-          x: leafX, y: ly + 5, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: "#0f172a"
-        }, orn.label));
-        leafG.addEventListener("click", () => selectOrnament(ch.id, orn.id));
+        appendWrappedSvgText(leafG, leafX, ly, leafLines, {
+          fontSize: leafLines.length > 1 ? 12 : 12.8,
+          lineHeight: 15,
+          fontWeight: 600,
+          fill: "#0f172a"
+        });
+        leafG.addEventListener("click", () => {
+          selectOrnament(ch.id, orn.id);
+          scrollToKnowledgeContent();
+        });
         nodesGroup.appendChild(leafG);
       });
     }
@@ -782,9 +849,12 @@ function renderMindmap() {
       x: pos.cx - chW / 2, y: pos.cy - chH / 2, width: chW, height: chH, rx: 13,
       fill: pal.fill, stroke: pal.stroke, "stroke-width": 2.2
     }));
-    chG.appendChild(createSvgNode("text", {
-      x: pos.cx - 8, y: pos.cy + 5, "text-anchor": "middle", "font-size": 13.5, "font-weight": 700, fill: pal.text
-    }, `Tầng ${ch.tier} • ${ch.shortNav}`));
+    appendWrappedSvgText(chG, pos.cx - 12, pos.cy, chLines, {
+      fontSize: 12.5,
+      lineHeight: 16,
+      fontWeight: 700,
+      fill: pal.text
+    });
 
     const toggleX = pos.cx + chW / 2 - 16;
     const toggleG = createSvgNode("g", { style: "cursor:pointer;" });
@@ -797,7 +867,10 @@ function renderMindmap() {
       renderMindmap();
       updateActiveHighlights();
     });
-    chG.addEventListener("click", () => selectOrnament(ch.id, ch.ornaments[0].id));
+    chG.addEventListener("click", () => {
+      selectOrnament(ch.id, ch.ornaments[0].id);
+      scrollToKnowledgeContent();
+    });
     chG.appendChild(toggleG);
     nodesGroup.appendChild(chG);
   });
@@ -849,7 +922,7 @@ function renderMindmapPreview() {
       <div><strong>📌 Đang chọn trên Mind Map:</strong> Tầng ${ch.tier} (${ch.shortNav}) → <strong>${orn.title}</strong></div>
       ${firstFormula ? `<div class="mm-preview-formula">📐 ${firstFormula}</div>` : ""}
     </div>
-    <button class="btn btn-mindmap" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    <button class="btn btn-mindmap" type="button" onclick="scrollToKnowledgeContent()">
       ↑ Xem chi tiết trên Cây &amp; Thẻ học
     </button>
   `;
