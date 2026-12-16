@@ -206,6 +206,17 @@
       border-color: #d97706;
     }
 
+    .btn-mindmap {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .btn-mindmap:hover {
+      background: #bae6fd;
+      border-color: #0284c7;
+    }
+
     /* Thanh gợi ý từ khóa + chuyển nhanh 6 chương */
     .quick-strip {
       display: flex;
@@ -1065,6 +1076,125 @@
       gap: 10px;
     }
 
+    /* ================= SƠ ĐỒ TƯ DUY (MIND MAP) ================= */
+    .mindmap-section {
+      margin-top: 22px;
+      scroll-margin-top: 96px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .mindmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mindmap-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mindmap-header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mindmap-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mindmap-viewport {
+      width: 100%;
+      overflow: auto;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .mindmap-canvas-wrap {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      display: flex;
+      justify-content: center;
+    }
+
+    #mindmapSvg {
+      width: 100%;
+      min-width: 920px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .mm-edge {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.2s, stroke-width 0.2s;
+    }
+
+    .mm-node {
+      cursor: pointer;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+
+    .mm-node:hover rect {
+      filter: brightness(0.97) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16));
+    }
+
+    .mm-node.selected rect {
+      stroke-width: 2.8px;
+      filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.35));
+    }
+
+    .mm-node.search-hit rect {
+      stroke: #f59e0b !important;
+      stroke-width: 3px !important;
+      fill: #fef3c7 !important;
+    }
+
+    .mm-node.dimmed,
+    .mm-edge.dimmed {
+      opacity: 0.24;
+    }
+
+    .mm-preview-bar {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #0f172a;
+    }
+
+    .mm-preview-formula {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      color: #1e3a8a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
     /* Responsive cho màn hình nhỏ */
     @media (max-width: 980px) {
       .main-grid {
@@ -1105,6 +1235,7 @@
         </div>
         <button id="toggleLightsBtn" class="btn btn-lights on" type="button">💡 Đèn Noel: BẬT</button>
         <button id="headerMusicBtn" class="btn btn-play-music" type="button">🎵 Nhạc Noel</button>
+        <button id="scrollMindmapBtn" class="btn btn-mindmap" type="button">🗺️ Mind Map</button>
         <button id="openFlashcardBtn" class="btn btn-star" type="button">⭐ Ôn nhanh Flashcard</button>
       </div>
     </header>
@@ -1247,6 +1378,31 @@
       <!-- BẢNG THẺ KIẾN THỨC CHI TIẾT -->
       <aside class="knowledge-panel" id="knowledgePanel" aria-live="polite"></aside>
     </main>
+
+    <!-- SƠ ĐỒ TƯ DUY (MIND MAP) TỔNG HỢP 6 CHƯƠNG -->
+    <section class="mindmap-section" id="mindmapSection" aria-label="Sơ đồ tư duy 6 chương Trí tuệ nhân tạo">
+      <div class="mindmap-header">
+        <div>
+          <h2>🗺️ Sơ Đồ Tư Duy (Mind Map) — Trí Tuệ Nhân Tạo (Chương 1 → 6)</h2>
+          <p>Click vào nhánh chương hoặc nút kiến thức để đồng bộ với Cây thông và Thẻ học tập • Bấm dấu ± để thu gọn/mở rộng nhánh</p>
+        </div>
+        <div class="mindmap-controls">
+          <button class="btn" id="mmExpandAllBtn" type="button">⊞ Mở tất cả</button>
+          <button class="btn" id="mmCollapseAllBtn" type="button">⊟ Thu gọn nhánh</button>
+          <button class="btn" id="mmZoomOutBtn" type="button" title="Thu nhỏ">➖</button>
+          <button class="btn" id="mmZoomResetBtn" type="button" title="Mặc định 100%">100%</button>
+          <button class="btn" id="mmZoomInBtn" type="button" title="Phóng to">➕</button>
+        </div>
+      </div>
+
+      <div class="mindmap-viewport">
+        <div class="mindmap-canvas-wrap" id="mindmapCanvasWrap">
+          <svg id="mindmapSvg" viewBox="0 0 1260 740" role="img" aria-label="Mind Map 6 chương Trí tuệ nhân tạo"></svg>
+        </div>
+      </div>
+
+      <div class="mm-preview-bar" id="mmPreviewBar"></div>
+    </section>
   </div>
 
   <!-- MODAL FLASHCARD -->
@@ -1758,6 +1914,10 @@
     }
 
     function selectOrnament(chId, ornId) {
+      selectOrnamentStateOnly(chId, ornId);
+    }
+
+    function selectOrnamentStateOnly(chId, ornId) {
       state.selectedChapterId = chId;
       state.selectedOrnamentId = ornId;
       updateActiveHighlights();
@@ -1884,6 +2044,8 @@
         ornEl.classList.toggle("dimmed", Boolean(q) && !isMatched);
       });
 
+      syncExternalViews(matchedOrnaments, matchedChapters);
+
       // Hiển thị thanh thông báo kết quả tìm kiếm
       if (q) {
         const totalHits = matchedOrnaments.length;
@@ -1898,6 +2060,13 @@
       }
 
       return matchedOrnaments;
+    }
+
+    // Gọi đồng bộ Mind Map nếu đã khởi tạo
+    function syncExternalViews(matchedOrnaments, matchedChapters) {
+      if (typeof syncMindmapState === "function") {
+        syncMindmapState(matchedOrnaments, matchedChapters);
+      }
     }
 
     function applySearch(queryText) {
@@ -2302,9 +2471,307 @@
       }
     });
 
+    // =========================================================================
+    // 9. SƠ ĐỒ TƯ DUY (MIND MAP) TƯƠNG TÁC ĐỒNG BỘ 6 CHƯƠNG
+    // =========================================================================
+    const MM_COLORS = {
+      ch1: { stroke: "#d97706", fill: "#fef3c7", text: "#92400e", leafFill: "#fffbeb" },
+      ch2: { stroke: "#2563eb", fill: "#dbeafe", text: "#1e40af", leafFill: "#eff6ff" },
+      ch3: { stroke: "#0d9488", fill: "#ccfbf1", text: "#115e59", leafFill: "#f0fdfa" },
+      ch4: { stroke: "#e11d48", fill: "#ffe4e6", text: "#9f1239", leafFill: "#fff1f2" },
+      ch5: { stroke: "#7c3aed", fill: "#ede9fe", text: "#5b21b6", leafFill: "#f5f3ff" },
+      ch6: { stroke: "#16a34a", fill: "#dcfce7", text: "#166534", leafFill: "#f0fdf4" }
+    };
+
+    const mindmapState = {
+      collapsed: new Set(),
+      zoom: 1.0
+    };
+
+    const mindmapSvg = document.getElementById("mindmapSvg");
+    const mindmapCanvasWrap = document.getElementById("mindmapCanvasWrap");
+    const mmPreviewBar = document.getElementById("mmPreviewBar");
+
+    function svgEl(tag, attrs = {}, textContent = null) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      if (textContent !== null) el.textContent = textContent;
+      return el;
+    }
+
+    function bezierPath(x1, y1, x2, y2) {
+      const mx = (x1 + x2) / 2;
+      return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    }
+
+    function renderMindmap() {
+      mindmapSvg.innerHTML = "";
+      const rootX = 630;
+      const rootY = 360;
+      const rootW = 216;
+      const rootH = 60;
+
+      // Vị trí 3 chương bên trái (Ch.1-3) và 3 chương bên phải (Ch.4-6)
+      const layoutMap = {
+        ch1: { side: "left",  cx: 382, cy: 120, leafYs: [62, 120, 178] },
+        ch2: { side: "left",  cx: 382, cy: 350, leafYs: [292, 350, 408] },
+        ch3: { side: "left",  cx: 382, cy: 590, leafYs: [532, 590, 648] },
+        ch4: { side: "right", cx: 878, cy: 120, leafYs: [62, 120, 178] },
+        ch5: { side: "right", cx: 878, cy: 350, leafYs: [292, 350, 408] },
+        ch6: { side: "right", cx: 878, cy: 590, leafYs: [504, 561, 618, 675] }
+      };
+
+      const chW = 198;
+      const chH = 44;
+      const leafW = 224;
+      const leafH = 36;
+
+      const edgesGroup = svgEl("g");
+      const nodesGroup = svgEl("g");
+      mindmapSvg.appendChild(edgesGroup);
+      mindmapSvg.appendChild(nodesGroup);
+
+      // Vẽ từng nhánh chương và các nút lá
+      TREE_CHAPTERS.forEach(ch => {
+        const pos = layoutMap[ch.id];
+        const pal = MM_COLORS[ch.id];
+        const isLeft = pos.side === "left";
+        const isCollapsed = mindmapState.collapsed.has(ch.id);
+
+        // Đường cong từ Root → Chương
+        const rootEdgeX = isLeft ? rootX - rootW / 2 : rootX + rootW / 2;
+        const chEdgeToRootX = isLeft ? pos.cx + chW / 2 : pos.cx - chW / 2;
+        edgesGroup.appendChild(svgEl("path", {
+          d: bezierPath(rootEdgeX, rootY, chEdgeToRootX, pos.cy),
+          class: "mm-edge",
+          "data-ch": ch.id,
+          stroke: pal.stroke,
+          "stroke-width": 3,
+          opacity: 0.85
+        }));
+
+        // Các nút lá (nếu nhánh không thu gọn)
+        if (!isCollapsed) {
+          const chEdgeToLeafX = isLeft ? pos.cx - chW / 2 : pos.cx + chW / 2;
+          const leafX = isLeft ? 132 : 1128;
+          const leafEdgeX = isLeft ? leafX + leafW / 2 : leafX - leafW / 2;
+
+          ch.ornaments.forEach((orn, idx) => {
+            const ly = pos.leafYs[idx] ?? pos.cy;
+            edgesGroup.appendChild(svgEl("path", {
+              d: bezierPath(chEdgeToLeafX, pos.cy, leafEdgeX, ly),
+              class: "mm-edge mm-leaf-edge",
+              "data-ch": ch.id,
+              "data-orn": orn.id,
+              stroke: pal.stroke,
+              "stroke-width": 2,
+              opacity: 0.72
+            }));
+
+            const leafG = svgEl("g", {
+              class: "mm-node mm-leaf-node",
+              "data-ch": ch.id,
+              "data-orn": orn.id
+            });
+            leafG.appendChild(svgEl("rect", {
+              x: leafX - leafW / 2,
+              y: ly - leafH / 2,
+              width: leafW,
+              height: leafH,
+              rx: 10,
+              fill: pal.leafFill,
+              stroke: pal.stroke,
+              "stroke-width": 1.6
+            }));
+            leafG.appendChild(svgEl("text", {
+              x: leafX,
+              y: ly + 5,
+              "text-anchor": "middle",
+              "font-size": 13,
+              "font-weight": 600,
+              fill: "#0f172a",
+              "font-family": "Segoe UI, system-ui, sans-serif"
+            }, orn.label));
+
+            leafG.addEventListener("click", () => {
+              selectOrnament(ch.id, orn.id);
+              renderMindmapPreview();
+            });
+            nodesGroup.appendChild(leafG);
+          });
+        }
+
+        // Nút Chương
+        const chG = svgEl("g", {
+          class: "mm-node mm-chapter-node",
+          "data-ch": ch.id
+        });
+        chG.appendChild(svgEl("rect", {
+          x: pos.cx - chW / 2,
+          y: pos.cy - chH / 2,
+          width: chW,
+          height: chH,
+          rx: 13,
+          fill: pal.fill,
+          stroke: pal.stroke,
+          "stroke-width": 2.2
+        }));
+        chG.appendChild(svgEl("text", {
+          x: pos.cx - 8,
+          y: pos.cy + 5,
+          "text-anchor": "middle",
+          "font-size": 13.5,
+          "font-weight": 700,
+          fill: pal.text,
+          "font-family": "Segoe UI, system-ui, sans-serif"
+        }, `Tầng ${ch.tier} • ${ch.shortNav}`));
+
+        // Nút nhỏ ± để thu gọn / mở rộng nhánh
+        const toggleX = pos.cx + chW / 2 - 16;
+        const toggleG = svgEl("g", { style: "cursor:pointer;" });
+        toggleG.appendChild(svgEl("circle", {
+          cx: toggleX,
+          cy: pos.cy,
+          r: 10,
+          fill: "#ffffff",
+          stroke: pal.stroke,
+          "stroke-width": 1.5
+        }));
+        toggleG.appendChild(svgEl("text", {
+          x: toggleX,
+          y: pos.cy + 4,
+          "text-anchor": "middle",
+          "font-size": 13,
+          "font-weight": 700,
+          fill: pal.text
+        }, isCollapsed ? "+" : "−"));
+
+        toggleG.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (mindmapState.collapsed.has(ch.id)) mindmapState.collapsed.delete(ch.id);
+          else mindmapState.collapsed.add(ch.id);
+          renderMindmap();
+          updateActiveHighlights();
+        });
+
+        chG.addEventListener("click", () => {
+          selectOrnament(ch.id, ch.ornaments[0].id);
+          renderMindmapPreview();
+        });
+        chG.appendChild(toggleG);
+        nodesGroup.appendChild(chG);
+      });
+
+      // Nút Trung tâm (Root)
+      const rootG = svgEl("g", { class: "mm-node" });
+      rootG.appendChild(svgEl("rect", {
+        x: rootX - rootW / 2,
+        y: rootY - rootH / 2,
+        width: rootW,
+        height: rootH,
+        rx: 18,
+        fill: "#15803d",
+        stroke: "#d97706",
+        "stroke-width": 3
+      }));
+      rootG.appendChild(svgEl("text", {
+        x: rootX,
+        y: rootY - 3,
+        "text-anchor": "middle",
+        "font-size": 15,
+        "font-weight": 700,
+        fill: "#ffffff",
+        "font-family": "Segoe UI, system-ui, sans-serif"
+      }, "TRÍ TUỆ NHÂN TẠO"));
+      rootG.appendChild(svgEl("text", {
+        x: rootX,
+        y: rootY + 17,
+        "text-anchor": "middle",
+        "font-size": 12,
+        "font-weight": 600,
+        fill: "#fde68a",
+        "font-family": "Segoe UI, system-ui, sans-serif"
+      }, "Mind Map Chương 1 → 6"));
+      rootG.addEventListener("click", () => {
+        mindmapState.collapsed.clear();
+        renderMindmap();
+        updateActiveHighlights();
+      });
+      nodesGroup.appendChild(rootG);
+
+      renderMindmapPreview();
+    }
+
+    function syncMindmapState(matchedOrnaments = [], matchedChapters = new Set()) {
+      const q = state.searchQuery.trim();
+      mindmapSvg.querySelectorAll(".mm-chapter-node").forEach(el => {
+        const chId = el.dataset.ch;
+        el.classList.toggle("selected", chId === state.selectedChapterId);
+        el.classList.toggle("search-hit", Boolean(q) && matchedChapters.has(chId));
+        el.classList.toggle("dimmed", Boolean(q) && !matchedChapters.has(chId));
+      });
+      mindmapSvg.querySelectorAll(".mm-leaf-node").forEach(el => {
+        const ornId = el.dataset.orn;
+        const isHit = matchedOrnaments.some(m => m.ornId === ornId);
+        el.classList.toggle("selected", ornId === state.selectedOrnamentId);
+        el.classList.toggle("search-hit", Boolean(q) && isHit);
+        el.classList.toggle("dimmed", Boolean(q) && !isHit);
+      });
+      mindmapSvg.querySelectorAll(".mm-leaf-edge").forEach(el => {
+        const ornId = el.dataset.orn;
+        const isHit = matchedOrnaments.some(m => m.ornId === ornId);
+        el.classList.toggle("dimmed", Boolean(q) && !isHit);
+      });
+      renderMindmapPreview();
+    }
+
+    function renderMindmapPreview() {
+      const ch = TREE_CHAPTERS.find(c => c.id === state.selectedChapterId) || TREE_CHAPTERS[0];
+      const orn = ch.ornaments.find(o => o.id === state.selectedOrnamentId) || ch.ornaments[0];
+      const firstFormula = orn.formulas?.[0]?.expr || "";
+      mmPreviewBar.innerHTML = `
+        <div>
+          <div><strong>📌 Đang chọn trên Mind Map:</strong> Tầng ${ch.tier} (${ch.shortNav}) → <strong>${orn.title}</strong></div>
+          ${firstFormula ? `<div class="mm-preview-formula">📐 ${firstFormula}</div>` : ""}
+        </div>
+        <button class="btn btn-mindmap" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          ↑ Xem chi tiết trên Cây &amp; Thẻ học
+        </button>
+      `;
+    }
+
+    document.getElementById("scrollMindmapBtn").addEventListener("click", () => {
+      document.getElementById("mindmapSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("mmExpandAllBtn").addEventListener("click", () => {
+      mindmapState.collapsed.clear();
+      renderMindmap();
+      updateActiveHighlights();
+    });
+    document.getElementById("mmCollapseAllBtn").addEventListener("click", () => {
+      TREE_CHAPTERS.forEach(c => mindmapState.collapsed.add(c.id));
+      renderMindmap();
+      updateActiveHighlights();
+    });
+    document.getElementById("mmZoomInBtn").addEventListener("click", () => {
+      mindmapState.zoom = Math.min(1.45, +(mindmapState.zoom + 0.15).toFixed(2));
+      mindmapCanvasWrap.style.transform = `scale(${mindmapState.zoom})`;
+    });
+    document.getElementById("mmZoomOutBtn").addEventListener("click", () => {
+      mindmapState.zoom = Math.max(0.7, +(mindmapState.zoom - 0.15).toFixed(2));
+      mindmapCanvasWrap.style.transform = `scale(${mindmapState.zoom})`;
+    });
+    document.getElementById("mmZoomResetBtn").addEventListener("click", () => {
+      mindmapState.zoom = 1.0;
+      mindmapCanvasWrap.style.transform = "scale(1)";
+    });
+
     // Khởi chạy ứng dụng
     buildChapterNav();
     buildTree();
+    renderMindmap();
     updateActiveHighlights();
     renderPinnedSelection();
     initSnow();
