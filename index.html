@@ -161,9 +161,18 @@
       <div class="mindmap-header">
         <div>
           <h2>🗺️ Mind Map — Trí Tuệ Nhân Tạo (Chương 1 → 6)</h2>
-          <p>Click vào nhánh chương hoặc nút kiến thức để đồng bộ với Cây thông và Thẻ học tập • Bấm dấu ± để thu gọn/mở rộng nhánh</p>
+          <p>Chọn từng chương ở danh sách để xem Mind Map chi tiết • Bấm vào nhánh hoặc nút ± để thu gọn/mở rộng</p>
         </div>
         <div class="mindmap-controls">
+          <select class="mm-chapter-select" id="mmChapterFilter" aria-label="Chọn chương hiển thị Mind Map">
+            <option value="all">🌐 Tất cả 6 chương</option>
+            <option value="ch1">⭐ Chương 1: Tổng quan TTNT</option>
+            <option value="ch2">🤖 Chương 2: Tác tử thông minh</option>
+            <option value="ch3">🧭 Chương 3: Tìm kiếm &amp; Đối kháng</option>
+            <option value="ch4">📐 Chương 4: Lôgíc &amp; Phân giải</option>
+            <option value="ch5">🧠 Chương 5: Tri thức &amp; Suy diễn</option>
+            <option value="ch6">🕸️ Chương 6: Học máy &amp; Lôgíc mờ</option>
+          </select>
           <button class="btn" id="mmExpandAllBtn" type="button">⊞ Mở tất cả</button>
           <button class="btn" id="mmCollapseAllBtn" type="button">⊟ Thu gọn nhánh</button>
           <button class="btn" id="mmZoomOutBtn" type="button" title="Thu nhỏ">➖</button>

@@ -48,13 +48,14 @@ function ensureKnowledgeTopVisible() {
   }
 }
 
-function selectOrnament(chId, ornId) {
+function selectOrnament(chId, ornId, opts = {}) {
   state.selectedGiftId = null;
   state.selectedChapterId = chId;
   state.selectedOrnamentId = ornId;
   updateActiveHighlights();
   renderPinnedSelection();
-  ensureKnowledgeTopVisible();
+  if (opts.scroll !== false) ensureKnowledgeTopVisible();
+  else if (panelEl) panelEl.scrollTop = 0;
 }
 
 function selectGift(giftId) {
@@ -887,10 +888,16 @@ const MM_COLORS = {
   ch6: { stroke: "#16a34a", fill: "#dcfce7", text: "#166534", leafFill: "#f0fdf4" }
 };
 
-const mindmapState = { collapsed: new Set(), zoom: 1.0 };
+const mindmapState = {
+  collapsed: new Set(),
+  collapsedOrns: new Set(),
+  focusChapter: "all",
+  zoom: 1.0
+};
 const mindmapSvg = document.getElementById("mindmapSvg");
 const mindmapCanvasWrap = document.getElementById("mindmapCanvasWrap");
 const mmPreviewBar = document.getElementById("mmPreviewBar");
+const mmChapterFilterEl = document.getElementById("mmChapterFilter");
 
 function bezierPath(x1, y1, x2, y2) {
   const mx = (x1 + x2) / 2;
@@ -924,7 +931,7 @@ function appendWrappedSvgText(parent, x, centerY, lines, opts = {}) {
   const textEl = createSvgNode("text", {
     x,
     y: firstBaselineY,
-    "text-anchor": "middle",
+    "text-anchor": opts.align === "left" ? "start" : "middle",
     "font-size": fontSize,
     "font-weight": opts.fontWeight || 600,
     fill: opts.fill || "#0f172a"
@@ -941,6 +948,27 @@ function appendWrappedSvgText(parent, x, centerY, lines, opts = {}) {
   parent.appendChild(textEl);
 }
 
+function getOrnamentDetailNodes(orn) {
+  const items = [];
+  (orn.points || []).forEach(pt => {
+    items.push({ kind: "point", text: `📌 ${pt}` });
+  });
+  if (orn.timeline && Array.isArray(orn.timeline.items)) {
+    orn.timeline.items.forEach(it => {
+      items.push({ kind: "timeline", text: `${it.icon} ${it.tag}: ${it.text}` });
+    });
+  }
+  if (Array.isArray(orn.formulas)) {
+    orn.formulas.forEach(f => {
+      items.push({ kind: "formula", text: `📐 ${f.expr}${f.note ? ` — ${f.note}` : ""}` });
+    });
+  }
+  if (orn.tip) {
+    items.push({ kind: "tip", text: `💡 Mẹo thi: ${orn.tip}` });
+  }
+  return items;
+}
+
 function scrollToKnowledgeContent() {
   const header = document.querySelector(".top-header");
   const headerH = header ? header.getBoundingClientRect().height : 0;
@@ -952,9 +980,188 @@ function scrollToKnowledgeContent() {
   window.scrollTo({ top: y, behavior: "smooth" });
 }
 
+function renderSingleChapterMindmap(ch) {
+  const pal = MM_COLORS[ch.id] || MM_COLORS.ch1;
+  const rootX = 128, rootW = 216;
+  const ornX = 398, ornW = 216;
+  const subX = 890, subW = 680;
+  const subLeft = subX - subW / 2;
+  const padTop = 26, ornGap = 20, subGap = 8;
+
+  let cursorY = padTop;
+  let totalDetailCount = 0;
+
+  const branchLayouts = ch.ornaments.map(orn => {
+    const isCollapsed = mindmapState.collapsedOrns.has(orn.id);
+    const rawDetails = getOrnamentDetailNodes(orn);
+    totalDetailCount += rawDetails.length;
+    const details = isCollapsed ? [] : rawDetails;
+
+    const ornLines = wrapMindmapText(orn.label, 18);
+    const ornH = Math.max(48, ornLines.length * 16 + 20);
+
+    const subBoxes = details.map(d => {
+      const lines = wrapMindmapText(d.text, 84);
+      const h = Math.max(32, lines.length * 16 + 12);
+      return { ...d, lines, h };
+    });
+
+    const subsTotalH = subBoxes.length
+      ? subBoxes.reduce((acc, b) => acc + b.h, 0) + (subBoxes.length - 1) * subGap
+      : 0;
+    const blockH = Math.max(ornH, subsTotalH);
+    const blockTop = cursorY;
+    const ornY = blockTop + blockH / 2;
+
+    let subCursor = blockTop + (blockH - subsTotalH) / 2;
+    const positionedSubs = subBoxes.map(b => {
+      const cy = subCursor + b.h / 2;
+      subCursor += b.h + subGap;
+      return { ...b, cy };
+    });
+
+    cursorY += blockH + ornGap;
+    return { orn, isCollapsed, ornLines, ornH, ornY, positionedSubs, totalCount: rawDetails.length };
+  });
+
+  const totalHeight = Math.max(420, cursorY - ornGap + padTop);
+  mindmapSvg.setAttribute("viewBox", `0 0 1260 ${totalHeight}`);
+
+  const edgesGroup = createSvgNode("g");
+  const nodesGroup = createSvgNode("g");
+  mindmapSvg.appendChild(edgesGroup);
+  mindmapSvg.appendChild(nodesGroup);
+
+  const rootY = totalHeight / 2;
+  const chTopic = ch.shortNav.replace(/^Ch\.\d+\s*/i, "");
+  const rootLines = [`Chương ${ch.tier}`, ...wrapMindmapText(chTopic, 20), `${ch.ornaments.length} nhánh • ${totalDetailCount} ý`];
+  const rootH = Math.max(78, rootLines.length * 18 + 20);
+
+  branchLayouts.forEach(bl => {
+    edgesGroup.appendChild(createSvgNode("path", {
+      d: bezierPath(rootX + rootW / 2, rootY, ornX - ornW / 2, bl.ornY),
+      class: "mm-edge", "data-ch": ch.id, stroke: pal.stroke, "stroke-width": 3, opacity: 0.85
+    }));
+
+    bl.positionedSubs.forEach(sub => {
+      edgesGroup.appendChild(createSvgNode("path", {
+        d: bezierPath(ornX + ornW / 2, bl.ornY, subLeft, sub.cy),
+        class: "mm-edge mm-leaf-edge mm-sub-edge",
+        "data-ch": ch.id,
+        "data-orn": bl.orn.id,
+        "data-text": sub.text.toLowerCase(),
+        stroke: sub.kind === "formula" ? "#3b82f6" : sub.kind === "tip" ? "#d97706" : pal.stroke,
+        "stroke-width": 1.8,
+        opacity: 0.65
+      }));
+
+      let boxFill = pal.leafFill;
+      let boxStroke = pal.stroke;
+      let textFill = "#0f172a";
+      if (sub.kind === "formula") {
+        boxFill = "#eff6ff";
+        boxStroke = "#3b82f6";
+        textFill = "#1e3a8a";
+      } else if (sub.kind === "tip") {
+        boxFill = "#fffbeb";
+        boxStroke = "#d97706";
+        textFill = "#92400e";
+      } else if (sub.kind === "timeline") {
+        boxFill = "#ffffff";
+        textFill = "#1e293b";
+      }
+
+      const subG = createSvgNode("g", {
+        class: "mm-node mm-sub-node",
+        "data-ch": ch.id,
+        "data-orn": bl.orn.id,
+        "data-text": sub.text.toLowerCase()
+      });
+      subG.appendChild(createSvgNode("rect", {
+        x: subLeft, y: sub.cy - sub.h / 2, width: subW, height: sub.h, rx: 10,
+        fill: boxFill, stroke: boxStroke, "stroke-width": 1.5
+      }));
+      appendWrappedSvgText(subG, subLeft + 14, sub.cy, sub.lines, {
+        align: "left",
+        fontSize: 12.2,
+        lineHeight: 16,
+        fontWeight: sub.kind === "formula" || sub.kind === "tip" ? 600 : 500,
+        fill: textFill
+      });
+      subG.addEventListener("click", () => {
+        selectOrnament(ch.id, bl.orn.id);
+        scrollToKnowledgeContent();
+      });
+      nodesGroup.appendChild(subG);
+    });
+
+    const ornG = createSvgNode("g", { class: "mm-node mm-leaf-node", "data-ch": ch.id, "data-orn": bl.orn.id });
+    ornG.appendChild(createSvgNode("rect", {
+      x: ornX - ornW / 2, y: bl.ornY - bl.ornH / 2, width: ornW, height: bl.ornH, rx: 13,
+      fill: pal.fill, stroke: pal.stroke, "stroke-width": 2.2
+    }));
+    appendWrappedSvgText(ornG, ornX - 12, bl.ornY, bl.ornLines, {
+      fontSize: 12.8,
+      lineHeight: 16,
+      fontWeight: 700,
+      fill: pal.text
+    });
+
+    const toggleX = ornX + ornW / 2 - 16;
+    const toggleG = createSvgNode("g", { style: "cursor:pointer;" });
+    toggleG.appendChild(createSvgNode("circle", { cx: toggleX, cy: bl.ornY, r: 10, fill: "#ffffff", stroke: pal.stroke, "stroke-width": 1.5 }));
+    toggleG.appendChild(createSvgNode("text", { x: toggleX, y: bl.ornY + 4, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: pal.text }, bl.isCollapsed ? "+" : "−"));
+    toggleG.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (mindmapState.collapsedOrns.has(bl.orn.id)) mindmapState.collapsedOrns.delete(bl.orn.id);
+      else mindmapState.collapsedOrns.add(bl.orn.id);
+      renderMindmap();
+      updateActiveHighlights();
+    });
+    ornG.addEventListener("click", () => {
+      selectOrnament(ch.id, bl.orn.id);
+      scrollToKnowledgeContent();
+    });
+    ornG.appendChild(toggleG);
+    nodesGroup.appendChild(ornG);
+  });
+
+  const rootG = createSvgNode("g", { class: "mm-node mm-chapter-node", "data-ch": ch.id });
+  rootG.appendChild(createSvgNode("rect", {
+    x: rootX - rootW / 2, y: rootY - rootH / 2, width: rootW, height: rootH, rx: 16,
+    fill: pal.fill, stroke: pal.stroke, "stroke-width": 3
+  }));
+  appendWrappedSvgText(rootG, rootX, rootY, rootLines, {
+    fontSize: 13.2,
+    lineHeight: 18,
+    fontWeight: 700,
+    fill: pal.text
+  });
+  rootG.addEventListener("click", () => {
+    ch.ornaments.forEach(o => mindmapState.collapsedOrns.delete(o.id));
+    renderMindmap();
+    updateActiveHighlights();
+  });
+  nodesGroup.appendChild(rootG);
+  renderMindmapPreview();
+}
+
 function renderMindmap() {
   if (!mindmapSvg) return;
   mindmapSvg.innerHTML = "";
+  if (mmChapterFilterEl && mmChapterFilterEl.value !== mindmapState.focusChapter) {
+    mmChapterFilterEl.value = mindmapState.focusChapter;
+  }
+
+  if (mindmapState.focusChapter !== "all") {
+    const targetCh = TREE_CHAPTERS.find(c => c.id === mindmapState.focusChapter);
+    if (targetCh) {
+      renderSingleChapterMindmap(targetCh);
+      return;
+    }
+  }
+
+  mindmapSvg.setAttribute("viewBox", "0 0 1260 740");
   const rootX = 630, rootY = 360, rootW = 208, rootH = 62;
   const layoutMap = {
     ch1: { side: "left",  cx: 392, cy: 120, leafYs: [58, 120, 182] },
@@ -1066,6 +1273,7 @@ function renderMindmap() {
 function syncMindmapState(matchedOrnaments = [], matchedChapters = new Set()) {
   if (!mindmapSvg) return;
   const q = state.searchQuery.trim();
+  const qLower = q.toLowerCase();
   mindmapSvg.querySelectorAll(".mm-chapter-node").forEach(el => {
     const chId = el.dataset.ch;
     el.classList.toggle("selected", !state.selectedGiftId && chId === state.selectedChapterId);
@@ -1078,6 +1286,13 @@ function syncMindmapState(matchedOrnaments = [], matchedChapters = new Set()) {
     el.classList.toggle("selected", !state.selectedGiftId && ornId === state.selectedOrnamentId);
     el.classList.toggle("search-hit", Boolean(q) && isHit);
     el.classList.toggle("dimmed", Boolean(q) && !isHit);
+  });
+  mindmapSvg.querySelectorAll(".mm-sub-node").forEach(el => {
+    const ornId = el.dataset.orn;
+    const isOrnHit = matchedOrnaments.some(m => m.ornId === ornId);
+    const txtHit = Boolean(qLower) && (el.dataset.text || "").includes(qLower);
+    el.classList.toggle("search-hit", Boolean(q) && txtHit);
+    el.classList.toggle("dimmed", Boolean(q) && !isOrnHit);
   });
   mindmapSvg.querySelectorAll(".mm-leaf-edge").forEach(el => {
     const ornId = el.dataset.orn;
@@ -1106,13 +1321,39 @@ function renderMindmapPreview() {
 document.getElementById("scrollMindmapBtn").addEventListener("click", () => {
   document.getElementById("mindmapSection").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+if (mmChapterFilterEl) {
+  mmChapterFilterEl.addEventListener("change", (e) => {
+    mindmapState.focusChapter = e.target.value || "all";
+    if (mindmapState.focusChapter !== "all") {
+      const targetCh = TREE_CHAPTERS.find(c => c.id === mindmapState.focusChapter);
+      if (targetCh) {
+        targetCh.ornaments.forEach(o => mindmapState.collapsedOrns.delete(o.id));
+        if (state.selectedChapterId !== targetCh.id || state.selectedGiftId) {
+          selectOrnament(targetCh.id, targetCh.ornaments[0].id, { scroll: false });
+        }
+      }
+    }
+    renderMindmap();
+    updateActiveHighlights();
+  });
+}
 document.getElementById("mmExpandAllBtn").addEventListener("click", () => {
-  mindmapState.collapsed.clear();
+  if (mindmapState.focusChapter === "all") {
+    mindmapState.collapsed.clear();
+  } else {
+    const targetCh = TREE_CHAPTERS.find(c => c.id === mindmapState.focusChapter);
+    if (targetCh) targetCh.ornaments.forEach(o => mindmapState.collapsedOrns.delete(o.id));
+  }
   renderMindmap();
   updateActiveHighlights();
 });
 document.getElementById("mmCollapseAllBtn").addEventListener("click", () => {
-  TREE_CHAPTERS.forEach(c => mindmapState.collapsed.add(c.id));
+  if (mindmapState.focusChapter === "all") {
+    TREE_CHAPTERS.forEach(c => mindmapState.collapsed.add(c.id));
+  } else {
+    const targetCh = TREE_CHAPTERS.find(c => c.id === mindmapState.focusChapter);
+    if (targetCh) targetCh.ornaments.forEach(o => mindmapState.collapsedOrns.add(o.id));
+  }
   renderMindmap();
   updateActiveHighlights();
 });

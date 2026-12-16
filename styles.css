@@ -1012,11 +1012,33 @@ mark.hl {
 .mindmap-controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 7px;
+}
+
+.mm-chapter-select {
+  appearance: auto;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mm-chapter-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
 .mindmap-viewport {
   width: 100%;
+  max-height: 76vh;
   overflow: auto;
   background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
   border: 1px solid #cbd5e1;
@@ -2021,6 +2043,10 @@ mark.hl {
   }
 
   .mindmap-controls {
+    width: 100%;
+  }
+
+  .mm-chapter-select {
     width: 100%;
   }
 
