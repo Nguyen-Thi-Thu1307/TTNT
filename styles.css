@@ -578,9 +578,9 @@ body {
 .svg-gift:hover .gift-box-rect,
 .svg-gift.selected-gift .gift-box-rect,
 .svg-gift.search-match .gift-box-rect {
-  stroke: #fde047;
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.8));
+  stroke: #fcd34d;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.42));
 }
 
 /* Hộp nhạc Noel kèm lời chạy karaoke bên dưới cây thông */

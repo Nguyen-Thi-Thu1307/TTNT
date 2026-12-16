@@ -22,14 +22,14 @@ const ORN_PALETTE = {
   "c-pink":   { light: "#f9a8d4", dark: "#be185d", text: "#ffffff" }
 };
 
-// Hình học 6 tầng tán lá trên viewBox 640 x 735
+// Hình học 6 tầng tán lá trên viewBox 640 x 745
 const TIER_GEOM = [
-  { tier: 1, topW: 0,   botW: 176, yTop: 102, yBot: 196 },
-  { tier: 2, topW: 126, botW: 266, yTop: 180, yBot: 274 },
-  { tier: 3, topW: 204, botW: 344, yTop: 258, yBot: 354 },
-  { tier: 4, topW: 278, botW: 418, yTop: 338, yBot: 436 },
-  { tier: 5, topW: 348, botW: 492, yTop: 420, yBot: 520 },
-  { tier: 6, topW: 420, botW: 566, yTop: 504, yBot: 608 }
+  { tier: 1, topW: 0,   botW: 196, yTop: 104, yBot: 200 },
+  { tier: 2, topW: 136, botW: 280, yTop: 186, yBot: 286 },
+  { tier: 3, topW: 214, botW: 360, yTop: 272, yBot: 372 },
+  { tier: 4, topW: 288, botW: 436, yTop: 358, yBot: 458 },
+  { tier: 5, topW: 360, botW: 508, yTop: 444, yBot: 544 },
+  { tier: 6, topW: 432, botW: 582, yTop: 530, yBot: 632 }
 ];
 
 function buildSvgTree() {
@@ -74,18 +74,18 @@ function buildSvgTree() {
 
   // 2. Nền tuyết dưới gốc cây
   svg.appendChild(createSvgNode("ellipse", {
-    cx, cy: 678, rx: 280, ry: 24,
-    fill: "rgba(224, 242, 254, 0.9)"
+    cx, cy: 698, rx: 280, ry: 22,
+    fill: "rgba(224, 242, 254, 0.88)"
   }));
   svg.appendChild(createSvgNode("ellipse", {
-    cx, cy: 682, rx: 250, ry: 15,
-    fill: "rgba(186, 230, 253, 0.55)"
+    cx, cy: 702, rx: 250, ry: 15,
+    fill: "rgba(186, 230, 253, 0.52)"
   }));
 
   // 3. Thân cây gỗ
   svg.appendChild(createSvgNode("rect", {
-    x: cx - 34, y: 604, width: 68, height: 74, rx: 8,
-    fill: "url(#trunkGrad)", stroke: "rgba(251, 191, 36, 0.45)", "stroke-width": 1.5
+    x: cx - 34, y: 630, width: 68, height: 68, rx: 8,
+    fill: "url(#trunkGrad)", stroke: "rgba(251, 191, 36, 0.4)", "stroke-width": 1.4
   }));
 
   // 4. Ngôi sao đỉnh cây (click mở Flashcard)
@@ -131,7 +131,7 @@ function buildSvgTree() {
     const xTR = cx + gInfo.topW / 2;
     const xBL = cx - gInfo.botW / 2;
     const xBR = cx + gInfo.botW / 2;
-    const midY = gInfo.yBot + 9;
+    const midY = gInfo.yBot + 7;
 
     // Thân tầng hình thang / tam giác cong đáy nhẹ
     const dPath = gInfo.topW === 0
@@ -147,12 +147,15 @@ function buildSvgTree() {
       "stroke-linejoin": "round"
     }));
 
-    // Dây đèn Noel uốn cong ngang qua tầng
-    const garY1 = gInfo.yTop + (gInfo.yBot - gInfo.yTop) * 0.42;
+    // Nhãn tên chương đặt gọn dưới đường cong đáy tầng trên để không bị che khuất
+    const labelY = gInfo.tier === 1 ? gInfo.yTop + 44 : gInfo.yTop + 37;
+
+    // Dây đèn Noel uốn cong bên dưới nhãn tên tầng
+    const garY1 = labelY + 12;
     const garX1 = cx - (gInfo.topW + gInfo.botW) * 0.21;
     const garX2 = cx + (gInfo.topW + gInfo.botW) * 0.21;
     tierG.appendChild(createSvgNode("path", {
-      d: `M ${garX1} ${garY1} Q ${cx} ${garY1 + 16} ${garX2} ${garY1}`,
+      d: `M ${garX1} ${garY1} Q ${cx} ${garY1 + 10} ${garX2} ${garY1}`,
       fill: "none",
       stroke: "rgba(253, 224, 71, 0.45)",
       "stroke-width": 1.4
@@ -164,33 +167,34 @@ function buildSvgTree() {
     for (let i = 0; i < bulbCount; i++) {
       const t = (i + 0.5) / bulbCount;
       const bx = (1 - t) * (1 - t) * garX1 + 2 * (1 - t) * t * cx + t * t * garX2;
-      const by = (1 - t) * (1 - t) * garY1 + 2 * (1 - t) * t * (garY1 + 16) + t * t * garY1;
+      const by = (1 - t) * (1 - t) * garY1 + 2 * (1 - t) * t * (garY1 + 10) + t * t * garY1;
       tierG.appendChild(createSvgNode("circle", {
         cx: bx.toFixed(1),
         cy: by.toFixed(1),
-        r: 3.3,
+        r: 3.1,
         fill: bulbColors[(i + ch.tier) % bulbColors.length],
         class: `garland-bulb ${i % 2 === 0 ? "bulb-a" : "bulb-b"}`
       }));
     }
 
-    // Nhãn tên chương trên tầng
-    const labelY = gInfo.tier === 1 ? gInfo.yTop + 34 : gInfo.yTop + 21;
     tierG.appendChild(createSvgNode("text", {
       x: cx,
       y: labelY,
       "text-anchor": "middle",
-      "font-size": gInfo.tier === 1 ? 10.5 : 11.5,
+      "font-size": gInfo.tier === 1 ? 10.6 : 11.6,
       "font-weight": 700,
-      fill: "#ecfdf5",
+      fill: "#f0fdf4",
+      style: "paint-order: stroke; stroke: rgba(6, 78, 59, 0.9); stroke-width: 3.5px; stroke-linejoin: round;",
       class: "tier-title-svg"
     }, `Tầng ${ch.tier}: ${ch.shortNav}`));
 
-    // Huy hiệu tiến độ ôn tập trên từng tầng (từ localStorage)
+    // Huy hiệu tiến độ ôn tập đặt cạnh mép phải tầng, tránh che quả châu
     const prog = progressMap[ch.id] || { done: 0, total: 0, passed: false };
     const badgeW = 54;
-    const badgeX = gInfo.tier === 1 ? xBR + 8 : xBR - badgeW - 14;
-    const badgeY = gInfo.yBot - 22;
+    const ratioY = (labelY - gInfo.yTop) / (gInfo.yBot - gInfo.yTop);
+    const halfWAtLabel = (gInfo.topW + (gInfo.botW - gInfo.topW) * ratioY) / 2;
+    const badgeX = gInfo.tier === 1 ? cx + 74 : cx + halfWAtLabel + 6;
+    const badgeY = labelY - 12;
     const badgeG = createSvgNode("g", { class: "tier-progress-badge", "data-ch": ch.id });
     badgeG.appendChild(createSvgNode("rect", {
       x: badgeX, y: badgeY, width: badgeW, height: 17, rx: 8.5,
@@ -283,11 +287,11 @@ function buildSvgTree() {
     svg.appendChild(tierG);
   });
 
-  // 6. Các hộp quà "Phao nhẩm nhanh & Bẫy thi" đặt dưới gốc cây
+  // 6. Các hộp quà "Phao nhẩm nhanh & Bẫy thi" đặt dưới gốc cây (tông dịu mắt)
   const giftPositions = [
-    { x: 142, y: 634, w: 86, h: 42 },
-    { x: 222, y: 644, w: 86, h: 40 },
-    { x: 422, y: 638, w: 88, h: 42 }
+    { x: 142, y: 654, w: 86, h: 42 },
+    { x: 222, y: 664, w: 86, h: 40 },
+    { x: 422, y: 658, w: 88, h: 42 }
   ];
 
   GIFT_TRAPS.forEach((gift, idx) => {
@@ -300,30 +304,30 @@ function buildSvgTree() {
     });
     gEl.appendChild(createSvgNode("rect", {
       x: gp.x, y: gp.y, width: gp.w, height: gp.h, rx: 7,
-      fill: gift.color, stroke: "#ffffff", "stroke-width": 1.5, class: "gift-box-rect"
+      fill: gift.color, stroke: "rgba(255, 255, 255, 0.48)", "stroke-width": 1.2, class: "gift-box-rect"
     }));
-    // Dây ruy băng chữ thập
+    // Dây ruy băng chữ thập dịu nhẹ
     gEl.appendChild(createSvgNode("rect", {
-      x: gp.x + gp.w / 2 - 4, y: gp.y, width: 8, height: gp.h, fill: gift.ribbon, opacity: 0.9
+      x: gp.x + gp.w / 2 - 4, y: gp.y, width: 8, height: gp.h, fill: gift.ribbon, opacity: 0.78
     }));
     gEl.appendChild(createSvgNode("rect", {
-      x: gp.x, y: gp.y + 11, width: gp.w, height: 6, fill: gift.ribbon, opacity: 0.9
+      x: gp.x, y: gp.y + 11, width: gp.w, height: 6, fill: gift.ribbon, opacity: 0.78
     }));
     // Nơ hộp quà
     gEl.appendChild(createSvgNode("circle", {
-      cx: gp.x + gp.w / 2 - 5, cy: gp.y - 2, r: 4.5, fill: gift.ribbon
+      cx: gp.x + gp.w / 2 - 5, cy: gp.y - 2, r: 4.3, fill: gift.ribbon, opacity: 0.9
     }));
     gEl.appendChild(createSvgNode("circle", {
-      cx: gp.x + gp.w / 2 + 5, cy: gp.y - 2, r: 4.5, fill: gift.ribbon
+      cx: gp.x + gp.w / 2 + 5, cy: gp.y - 2, r: 4.3, fill: gift.ribbon, opacity: 0.9
     }));
     // Nhãn hộp quà
     gEl.appendChild(createSvgNode("rect", {
       x: gp.x + 4, y: gp.y + gp.h - 19, width: gp.w - 8, height: 15, rx: 4,
-      fill: "rgba(15, 23, 42, 0.78)"
+      fill: "rgba(15, 23, 42, 0.68)"
     }));
     gEl.appendChild(createSvgNode("text", {
       x: gp.x + gp.w / 2, y: gp.y + gp.h - 8,
-      "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#fef08a"
+      "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#fef9c3"
     }, gift.label));
 
     gEl.addEventListener("click", () => selectGift(gift.id));

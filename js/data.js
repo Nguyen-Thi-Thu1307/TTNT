@@ -655,8 +655,8 @@ const GIFT_TRAPS = [
   {
     id: "gift-1",
     label: "🎁 Bẫy Ch.1–3",
-    color: "#e11d48",
-    ribbon: "#fde047",
+    color: "#b85d6f",
+    ribbon: "#f3e5ab",
     badge: "🎁 Hộp quà 1 • Phao & Bẫy Chương 1–3",
     title: "Bẫy Kinh Điển: Tác tử, BFS/DFS, A* & Nhánh–Cận",
     subtitle: "Những chi tiết rất dễ mất điểm trong đề thi lý thuyết & tính tay 3 chương đầu.",
@@ -675,8 +675,8 @@ const GIFT_TRAPS = [
   {
     id: "gift-2",
     label: "🎁 Bẫy Ch.4–5",
-    color: "#2563eb",
-    ribbon: "#fde047",
+    color: "#5c82ad",
+    ribbon: "#f1e6c8",
     badge: "🎁 Hộp quà 2 • Phao & Bẫy Chương 4–5",
     title: "Bẫy Kinh Điển: Wong.H, Robinson, CF & Suy diễn",
     subtitle: "Quy tắc nhẩm nhanh Chương 4 (Lôgíc mệnh đề) và Chương 5 (Tri thức & Suy diễn).",
@@ -695,8 +695,8 @@ const GIFT_TRAPS = [
   {
     id: "gift-3",
     label: "🎁 Phao Ch.6",
-    color: "#16a34a",
-    ribbon: "#fef08a",
+    color: "#4e8569",
+    ribbon: "#ede3b8",
     badge: "🎁 Hộp quà 3 • Phao Công Thức Chương 6",
     title: "Phao Nhẩm Nhanh: HopField, MLP & Tập mờ",
     subtitle: "Tổng hợp toàn bộ công thức tính tay trọng tâm của Chương 6 (Học máy).",
