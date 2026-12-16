@@ -175,8 +175,21 @@
         <button class="modal-close" id="closeFlashcardBtn" title="Đóng">✕</button>
       </div>
       <div class="flashcard-meta">
-        <span id="fcCounter">Thẻ 1 / 16</span>
-        <span id="fcMastered">Đã ôn: 0 thẻ</span>
+        <select id="fcFilterSelect" class="music-select" aria-label="Lọc bộ Flashcard">
+          <option value="NEU_ALL" selected>FIT-NEU CNTT1140 (71 câu)</option>
+          <option value="ALL">Tất cả (87 thẻ)</option>
+          <option value="SLIDE">Tóm tắt Slide Ch.1–6 (16 thẻ)</option>
+          <option value="NEU • Tổng quan TTNT">NEU • Tổng quan TTNT (10)</option>
+          <option value="NEU • Tác tử thông minh">NEU • Tác tử thông minh (11)</option>
+          <option value="NEU • Tìm kiếm">NEU • Tìm kiếm (10)</option>
+          <option value="NEU • Lôgíc & Chứng minh">NEU • Lôgíc &amp; Chứng minh (15)</option>
+          <option value="NEU • Tri thức & Suy diễn">NEU • Tri thức &amp; Suy diễn (10)</option>
+          <option value="NEU • Học máy, MNR & Mờ">NEU • Học máy, MNR &amp; Mờ (15)</option>
+        </select>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <span id="fcCounter">Thẻ 1 / 71</span>
+          <span id="fcMastered">Đã ôn: 0 thẻ</span>
+        </div>
       </div>
       <div class="flashcard-scene">
         <div class="flashcard-card" id="flashcardCard">

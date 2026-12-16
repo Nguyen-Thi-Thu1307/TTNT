@@ -14,7 +14,7 @@
 - `js/data.js`: Nguồn dữ liệu duy nhất gồm:
   - `TREE_CHAPTERS` (6 chương, 19 cụm kiến thức bám sát slide Chương 1 → 6)
   - `GIFT_TRAPS` (3 hộp quà *Phao nhẩm nhanh & Bẫy thi* dưới gốc cây)
-  - `FLASHCARDS` (16 thẻ lật 3D)
+  - `FLASHCARDS` (87 thẻ lật 3D: 16 thẻ tóm tắt slide + 71 câu trắc nghiệm từ FIT-NEU CNTT1140, có bộ lọc theo chuyên đề)
   - `QUIZ_BANK` (40 câu trắc nghiệm kèm giải thích & bẫy thi)
 - `js/tree.js`: Dựng cây thông SVG 6 tầng (`buildSvgTree`), huy hiệu tiến độ từ `localStorage`, hộp quà bẫy thi, và Chế độ Trình chiếu (phím `1–6`, `↑↓`, `←→`, `Esc`).
 - `js/quiz.js`: Luyện trắc nghiệm theo từng chương và **Đề thi thử 40 câu / 60 phút** có đồng hồ đếm ngược, chấm điểm, giải thích chi tiết và lưu tiến độ vào `localStorage` (`ttnt_noel_progress_v1`).

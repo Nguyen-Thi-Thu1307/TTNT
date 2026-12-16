@@ -327,7 +327,7 @@ toggleLightsBtn.addEventListener("click", () => {
 });
 
 /* --------------------------------------------------------------------------
- * 4. FLASHCARD NGÔI SAO
+ * 4. FLASHCARD NGÔI SAO (BỘ SLIDE + 71 CÂU FIT-NEU CNTT1140)
  * -------------------------------------------------------------------------- */
 const flashcardModal = document.getElementById("flashcardModal");
 const flashcardCard = document.getElementById("flashcardCard");
@@ -336,22 +336,45 @@ const fcMastered = document.getElementById("fcMastered");
 const fcChapterTag = document.getElementById("fcChapterTag");
 const fcQuestion = document.getElementById("fcQuestion");
 const fcAnswer = document.getElementById("fcAnswer");
+const fcFilterSelect = document.getElementById("fcFilterSelect");
+
+function getFilteredFlashcards() {
+  const f = fcFilterSelect ? fcFilterSelect.value : "NEU_ALL";
+  if (f === "ALL") return FLASHCARDS;
+  if (f === "NEU_ALL") return FLASHCARDS.filter(c => c.ch.startsWith("NEU •"));
+  if (f === "SLIDE") return FLASHCARDS.filter(c => !c.ch.startsWith("NEU •"));
+  return FLASHCARDS.filter(c => c.ch === f);
+}
 
 function renderFlashcard() {
-  const card = FLASHCARDS[state.fcIndex];
+  const list = getFilteredFlashcards();
+  if (!list.length) return;
+  if (state.fcIndex >= list.length) state.fcIndex = 0;
+  const card = list[state.fcIndex];
+  const globalIdx = FLASHCARDS.indexOf(card);
+  state.fcVisited.add(globalIdx);
+  const visitedInList = list.filter(c => state.fcVisited.has(FLASHCARDS.indexOf(c))).length;
+
   flashcardCard.classList.remove("flipped");
-  fcCounter.textContent = `Thẻ ${state.fcIndex + 1} / ${FLASHCARDS.length}`;
-  fcMastered.textContent = `Đã ôn: ${state.fcVisited.size} / ${FLASHCARDS.length} thẻ`;
+  fcCounter.textContent = `Thẻ ${state.fcIndex + 1} / ${list.length}`;
+  fcMastered.textContent = `Đã ôn: ${visitedInList} / ${list.length} thẻ`;
   fcChapterTag.textContent = card.ch;
   fcQuestion.textContent = card.q;
   fcAnswer.textContent = card.a;
 }
 
 function openFlashcardRandom() {
-  state.fcIndex = Math.floor(Math.random() * FLASHCARDS.length);
-  state.fcVisited.add(state.fcIndex);
+  const list = getFilteredFlashcards();
+  state.fcIndex = Math.floor(Math.random() * Math.max(1, list.length));
   renderFlashcard();
   flashcardModal.classList.add("open");
+}
+
+if (fcFilterSelect) {
+  fcFilterSelect.addEventListener("change", () => {
+    state.fcIndex = 0;
+    renderFlashcard();
+  });
 }
 
 document.getElementById("openFlashcardBtn").addEventListener("click", openFlashcardRandom);
@@ -362,17 +385,17 @@ flashcardModal.addEventListener("click", (e) => {
 flashcardCard.addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
 document.getElementById("fcFlipBtn").addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
 document.getElementById("fcNextBtn").addEventListener("click", () => {
-  state.fcIndex = (state.fcIndex + 1) % FLASHCARDS.length;
-  state.fcVisited.add(state.fcIndex);
+  const list = getFilteredFlashcards();
+  state.fcIndex = (state.fcIndex + 1) % list.length;
   renderFlashcard();
 });
 document.getElementById("fcRandomBtn").addEventListener("click", () => {
+  const list = getFilteredFlashcards();
   let next = state.fcIndex;
-  while (next === state.fcIndex && FLASHCARDS.length > 1) {
-    next = Math.floor(Math.random() * FLASHCARDS.length);
+  while (next === state.fcIndex && list.length > 1) {
+    next = Math.floor(Math.random() * list.length);
   }
   state.fcIndex = next;
-  state.fcVisited.add(state.fcIndex);
   renderFlashcard();
 });
 
