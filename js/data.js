@@ -817,3 +817,48 @@ const QUIZ_BANK = [
     explain: "Slide 76, 78, 79 Ch.6: Ngưỡng 0,5 cho Ȧ = {x₂, x₃} (0.0/x₁ + 1.0/x₂ + 1.0/x₃ + 0.0/x₄); tập mức α=0,7 lấy μ≥0,7 là {x₂, x₃} (là TẬP RÕ)."
   }
 ];
+
+/* Bổ sung 71 câu hỏi trắc nghiệm từ bộ Flashcard FIT-NEU (CNTT1140) vào đúng 6 chương ôn thi */
+const NEU_CH_TO_TIER_ID = {
+  "NEU • Tổng quan TTNT": "ch1",
+  "NEU • Tác tử thông minh": "ch2",
+  "NEU • Tìm kiếm": "ch3",
+  "NEU • Lôgíc & Chứng minh": "ch4",
+  "NEU • Tri thức & Suy diễn": "ch5",
+  "NEU • Học máy, MNR & Mờ": "ch6"
+};
+
+const SLIDE_CH_TO_TIER_ID = {
+  "Chương 1": "ch1",
+  "Chương 2": "ch2",
+  "Chương 3": "ch3",
+  "Chương 4": "ch4",
+  "Chương 5": "ch5",
+  "Chương 6": "ch6"
+};
+
+FLASHCARDS.forEach((fc, idx) => {
+  fc.fcId = `fc_${idx + 1}`;
+  fc.tierCh = NEU_CH_TO_TIER_ID[fc.ch] || SLIDE_CH_TO_TIER_ID[fc.ch] || "ch1";
+  if (!fc.ch.startsWith("NEU •")) return;
+
+  const lines = fc.q.split("\n").map(s => s.trim()).filter(Boolean);
+  const optA = (lines.find(l => l.startsWith("A.")) || "").replace(/^A\.\s*/, "");
+  const optB = (lines.find(l => l.startsWith("B.")) || "").replace(/^B\.\s*/, "");
+  const optC = (lines.find(l => l.startsWith("C.")) || "").replace(/^C\.\s*/, "");
+  const optD = (lines.find(l => l.startsWith("D.")) || "").replace(/^D\.\s*/, "");
+  const ansMatch = fc.a.match(/Đáp án:\s*([A-D])/);
+  const letterIdx = { A: 0, B: 1, C: 2, D: 3 };
+
+  if (lines[0] && optA && optB && optC && optD && ansMatch) {
+    QUIZ_BANK.push({
+      id: `neu_${idx + 1}`,
+      ch: fc.tierCh,
+      source: "FIT-NEU CNTT1140",
+      q: lines[0],
+      options: [optA, optB, optC, optD],
+      ans: letterIdx[ansMatch[1]],
+      explain: `Nguồn FIT-NEU (CNTT1140): ${fc.a}`
+    });
+  }
+});

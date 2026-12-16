@@ -41,11 +41,14 @@ function getChapterProgressMap() {
 }
 
 const quizSession = {
-  mode: "menu",        // "menu" | "practice" | "exam" | "result"
+  mode: "menu",        // "menu" | "practice" | "review" | "exam" | "result"
   chapterId: null,
   questions: [],
   userAnswers: {},     // { index: optionIndex }
-  revealed: {},        // { index: true } (cho chế độ luyện tập theo chương)
+  revealed: {},        // { index: true }
+  feedbackByIdx: {},   // { index: { sfxType, badge, title } }
+  questionShownAt: 0,
+  streak: 0,
   currentIndex: 0,
   secondsLeft: 3600,
   timerId: null
@@ -90,13 +93,41 @@ function startChapterPractice(chId) {
   quizSession.questions = QUIZ_BANK.filter(q => q.ch === chId);
   quizSession.userAnswers = {};
   quizSession.revealed = {};
+  quizSession.feedbackByIdx = {};
+  quizSession.streak = 0;
   quizSession.currentIndex = 0;
+  quizSession.questionShownAt = Date.now();
+  renderQuizModal();
+}
+
+function startReviewPractice() {
+  stopQuizTimer();
+  const store = typeof loadStudyStore === "function" ? loadStudyStore() : { quizStatus: {}, wrongIds: {} };
+  const prog = loadQuizProgress();
+  const reviewList = QUIZ_BANK.filter(q =>
+    store.quizStatus[q.id] === "review" ||
+    (store.wrongIds[q.id] === true && !prog.correctIds[q.id])
+  );
+  if (!reviewList.length) {
+    quizSession.mode = "menu";
+    renderQuizModal();
+    return;
+  }
+  quizSession.mode = "review";
+  quizSession.chapterId = null;
+  quizSession.questions = reviewList;
+  quizSession.userAnswers = {};
+  quizSession.revealed = {};
+  quizSession.feedbackByIdx = {};
+  quizSession.streak = 0;
+  quizSession.currentIndex = 0;
+  quizSession.questionShownAt = Date.now();
   renderQuizModal();
 }
 
 function startFullExam40() {
   stopQuizTimer();
-  // Xáo trộn 40 câu từ QUIZ_BANK theo thuật toán Fisher-Yates
+  // Xáo trộn 40 câu từ toàn bộ 111 câu QUIZ_BANK theo thuật toán Fisher-Yates
   const shuffled = [...QUIZ_BANK];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -107,7 +138,10 @@ function startFullExam40() {
   quizSession.questions = shuffled.slice(0, 40);
   quizSession.userAnswers = {};
   quizSession.revealed = {};
+  quizSession.feedbackByIdx = {};
+  quizSession.streak = 0;
   quizSession.currentIndex = 0;
+  quizSession.questionShownAt = Date.now();
   quizSession.secondsLeft = 60 * 60;
 
   quizSession.timerId = setInterval(() => {
@@ -128,6 +162,7 @@ function startFullExam40() {
 function submitQuizExam() {
   stopQuizTimer();
   const prog = loadQuizProgress();
+  const store = typeof loadStudyStore === "function" ? loadStudyStore() : null;
   let correctCount = 0;
 
   quizSession.questions.forEach((q, idx) => {
@@ -135,8 +170,15 @@ function submitQuizExam() {
     if (chosen === q.ans) {
       correctCount += 1;
       prog.correctIds[q.id] = true;
+      if (store && store.wrongIds[q.id]) delete store.wrongIds[q.id];
+    } else if (chosen !== undefined && store) {
+      store.wrongIds[q.id] = true;
     }
   });
+
+  if (store && typeof saveStudyStore === "function") {
+    saveStudyStore(store);
+  }
 
   if (quizSession.mode === "exam") {
     const score10 = +((correctCount / quizSession.questions.length) * 10).toFixed(2);
@@ -152,23 +194,52 @@ function submitQuizExam() {
 
   saveQuizProgress(prog);
   if (typeof updateTreeProgressBadges === "function") updateTreeProgressBadges();
+  if (typeof updateStudyReminderBar === "function") updateStudyReminderBar();
+  if (typeof playFeedbackSfx === "function") {
+    const ratio = correctCount / Math.max(1, quizSession.questions.length);
+    playFeedbackSfx(ratio >= 0.7 ? "finish_good" : "finish_try");
+  }
   quizSession.mode = "result";
   renderQuizModal();
+}
+
+function setQuizMemoryFlag(qId, status) {
+  if (typeof loadStudyStore !== "function") return;
+  const store = loadStudyStore();
+  if (store.quizStatus[qId] === status) {
+    delete store.quizStatus[qId];
+  } else {
+    store.quizStatus[qId] = status;
+  }
+  if (status === "mastered" && store.wrongIds[qId]) {
+    delete store.wrongIds[qId];
+  }
+  saveStudyStore(store);
+  if (typeof updateStudyReminderBar === "function") updateStudyReminderBar();
 }
 
 function renderQuizModal() {
   const body = document.getElementById("quizModalBody");
   if (!body) return;
+  const store = typeof loadStudyStore === "function"
+    ? loadStudyStore()
+    : { quizStatus: {}, wrongIds: {}, sfxEnabled: true };
 
   if (quizSession.mode === "menu") {
     const progMap = getChapterProgressMap();
     const saved = loadQuizProgress();
     const totalDone = Object.values(progMap).reduce((s, p) => s + p.done, 0);
     const totalAll = Object.values(progMap).reduce((s, p) => s + p.total, 0);
+    const reviewPool = QUIZ_BANK.filter(q =>
+      store.quizStatus[q.id] === "review" ||
+      (store.wrongIds[q.id] === true && !saved.correctIds[q.id])
+    );
 
     const chCards = TREE_CHAPTERS.map(ch => {
       const p = progMap[ch.id] || { done: 0, total: 0, passed: false };
       const pct = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
+      const chCardsCount = FLASHCARDS.filter(f => f.tierCh === ch.id).length;
+      const chReviewCount = QUIZ_BANK.filter(q => q.ch === ch.id && (store.quizStatus[q.id] === "review" || (store.wrongIds[q.id] && !saved.correctIds[q.id]))).length;
       return `
         <div class="quiz-ch-card ${p.passed ? "passed" : ""}">
           <div class="quiz-ch-top">
@@ -176,6 +247,10 @@ function renderQuizModal() {
             <span class="quiz-ch-stat">${p.done}/${p.total} câu (${pct}%)</span>
           </div>
           <h4>${ch.shortNav}</h4>
+          <div class="quiz-ch-submeta">
+            <span>📌 ${chCardsCount} flashcard</span>
+            ${chReviewCount > 0 ? `<span style="color:#dc2626; font-weight:700;">• ${chReviewCount} cần xem lại</span>` : ""}
+          </div>
           <div class="quiz-progress-bar"><div style="width:${pct}%"></div></div>
           <button class="btn btn-mindmap quiz-start-ch" data-ch="${ch.id}" type="button">
             ${p.done > 0 ? "Luyện lại chương" : "Bắt đầu luyện"}
@@ -192,24 +267,54 @@ function renderQuizModal() {
       <div class="quiz-menu-banner">
         <div>
           <h3>⏱️ Đề Thi Thử Tổng Hợp (40 Câu / 60 Phút)</h3>
-          <p>Bao phủ toàn bộ Chương 1 → Chương 6 theo slide bài giảng. Tự động chấm điểm và giải thích chi tiết từng bẫy thi.</p>
+          <p>Ngân hàng gồm <strong>${totalAll} câu</strong> (40 câu Slide + 71 câu trắc nghiệm FIT-NEU CNTT1140) trải đều Chương 1 → 6.</p>
           <p class="quiz-best-note">${bestText}</p>
         </div>
-        <button class="btn btn-play-music" id="startExam40Btn" type="button">🚀 Thi thử 40 câu (60 phút)</button>
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+          <button class="btn btn-play-music" id="startExam40Btn" type="button">🚀 Thi thử 40 câu (60 phút)</button>
+          <button class="btn btn-star" id="startReviewQuizBtn" type="button" ${reviewPool.length === 0 ? "disabled" : ""}>
+            🔁 Ôn câu sai &amp; chưa nhớ (${reviewPool.length})
+          </button>
+        </div>
       </div>
 
       <div class="quiz-section-bar">
         <span>📚 Luyện tập từng chương (Tiến độ chung: <strong>${totalDone}/${totalAll}</strong> câu đạt)</span>
-        <button class="btn" id="resetQuizProgBtn" type="button" style="font-size:0.76rem; padding:5px 10px;">🗑️ Đặt lại tiến độ</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="quizSfxToggleBtn" type="button" style="font-size:0.76rem; padding:5px 10px;">
+            ${store.sfxEnabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT"}
+          </button>
+          <button class="btn btn-quiz" id="quizOpenPlannerBtn" type="button" style="font-size:0.76rem; padding:5px 10px;">
+            📅 Lộ trình &amp; Bổ sung kiến thức
+          </button>
+          <button class="btn" id="resetQuizProgBtn" type="button" style="font-size:0.76rem; padding:5px 10px;">🗑️ Đặt lại tiến độ</button>
+        </div>
       </div>
 
       <div class="quiz-ch-grid">${chCards}</div>
     `;
 
     document.getElementById("startExam40Btn").addEventListener("click", startFullExam40);
+    document.getElementById("startReviewQuizBtn").addEventListener("click", startReviewPractice);
+    document.getElementById("quizSfxToggleBtn").addEventListener("click", () => {
+      const s = loadStudyStore();
+      s.sfxEnabled = !s.sfxEnabled;
+      saveStudyStore(s);
+      if (s.sfxEnabled && typeof playFeedbackSfx === "function") playFeedbackSfx("correct");
+      renderQuizModal();
+    });
+    document.getElementById("quizOpenPlannerBtn").addEventListener("click", () => {
+      closeQuizModal();
+      if (typeof openPlannerModal === "function") openPlannerModal();
+    });
     document.getElementById("resetQuizProgBtn").addEventListener("click", () => {
       saveQuizProgress({ correctIds: {}, bestExam: null });
+      const s = loadStudyStore();
+      s.wrongIds = {};
+      s.quizStatus = {};
+      saveStudyStore(s);
       if (typeof updateTreeProgressBadges === "function") updateTreeProgressBadges();
+      if (typeof updateStudyReminderBar === "function") updateStudyReminderBar();
       renderQuizModal();
     });
     body.querySelectorAll(".quiz-start-ch").forEach(btn => {
@@ -218,7 +323,7 @@ function renderQuizModal() {
     return;
   }
 
-  if (quizSession.mode === "practice" || quizSession.mode === "exam") {
+  if (quizSession.mode === "practice" || quizSession.mode === "review" || quizSession.mode === "exam") {
     const isExam = quizSession.mode === "exam";
     const qs = quizSession.questions;
     const idx = quizSession.currentIndex;
@@ -226,6 +331,8 @@ function renderQuizModal() {
     const chosen = quizSession.userAnswers[idx];
     const isRevealed = !isExam && quizSession.revealed[idx];
     const answeredCount = Object.keys(quizSession.userAnswers).length;
+    const memFlag = store.quizStatus[q.id] || "";
+    const fb = quizSession.feedbackByIdx[idx];
 
     const chObj = TREE_CHAPTERS.find(c => c.id === q.ch);
     const navDots = qs.map((item, i) => {
@@ -259,7 +366,9 @@ function renderQuizModal() {
 
     const timerBadge = isExam
       ? `<span class="quiz-timer-badge ${quizSession.secondsLeft <= 300 ? "urgent" : ""}" id="quizTimerBadge">⏱️ ${formatCountdown(quizSession.secondsLeft)}</span>`
-      : `<span class="quiz-timer-badge">📖 Luyện ${chObj ? chObj.shortNav : ""}</span>`;
+      : quizSession.mode === "review"
+        ? `<span class="quiz-timer-badge">🔁 Ôn câu sai &amp; chưa nhớ</span>`
+        : `<span class="quiz-timer-badge">📖 Luyện ${chObj ? chObj.shortNav : ""}</span>`;
 
     body.innerHTML = `
       <div class="quiz-topbar">
@@ -267,6 +376,9 @@ function renderQuizModal() {
         <div class="quiz-topbar-right">
           <span>Đã trả lời: <strong>${answeredCount}/${qs.length}</strong></span>
           ${timerBadge}
+          <button class="btn" id="quizInRunSfxBtn" type="button" style="padding:4px 9px; font-size:0.75rem;">
+            ${store.sfxEnabled ? "🔊" : "🔇"}
+          </button>
           <button class="btn btn-play-music" id="submitQuizBtn" type="button">✅ Nộp bài</button>
         </div>
       </div>
@@ -274,10 +386,20 @@ function renderQuizModal() {
       <div class="q-navigator">${navDots}</div>
 
       <div class="quiz-question-card">
-        <div class="q-meta">Câu ${idx + 1} / ${qs.length} • ${chObj ? chObj.shortNav : ""}</div>
+        <div class="q-meta-row">
+          <div class="q-meta">
+            Câu ${idx + 1} / ${qs.length} • ${chObj ? chObj.shortNav : ""}
+            <span class="q-source-tag">${q.source || "Slide bài giảng"}</span>
+          </div>
+          <div class="q-memory-actions">
+            <button class="btn mem-btn mem-ok ${memFlag === "mastered" ? "active" : ""}" id="qMarkMasteredBtn" type="button">✅ Đã nhớ</button>
+            <button class="btn mem-btn mem-rev ${memFlag === "review" ? "active" : ""}" id="qMarkReviewBtn" type="button">🔁 Chưa nhớ</button>
+          </div>
+        </div>
         <h3 class="q-text">${q.q}</h3>
         <div class="quiz-options">${optsHtml}</div>
         ${isRevealed ? `
+          ${fb ? `<div class="quiz-cheer-banner ${chosen === q.ans ? "ok" : "err"}">${fb.title}</div>` : ""}
           <div class="quiz-explain ${chosen === q.ans ? "ok" : "err"}">
             <strong>${chosen === q.ans ? "✔ Chính xác!" : "✘ Chưa chính xác."}</strong> ${q.explain}
           </div>
@@ -296,11 +418,27 @@ function renderQuizModal() {
       quizSession.mode = "menu";
       renderQuizModal();
     });
+    document.getElementById("quizInRunSfxBtn").addEventListener("click", () => {
+      const s = loadStudyStore();
+      s.sfxEnabled = !s.sfxEnabled;
+      saveStudyStore(s);
+      renderQuizModal();
+    });
     document.getElementById("submitQuizBtn").addEventListener("click", submitQuizExam);
+
+    document.getElementById("qMarkMasteredBtn").addEventListener("click", () => {
+      setQuizMemoryFlag(q.id, "mastered");
+      renderQuizModal();
+    });
+    document.getElementById("qMarkReviewBtn").addEventListener("click", () => {
+      setQuizMemoryFlag(q.id, "review");
+      renderQuizModal();
+    });
 
     body.querySelectorAll(".q-dot").forEach(dot => {
       dot.addEventListener("click", () => {
         quizSession.currentIndex = Number(dot.dataset.idx);
+        quizSession.questionShownAt = Date.now();
         renderQuizModal();
       });
     });
@@ -311,13 +449,29 @@ function renderQuizModal() {
         const oIdx = Number(btn.dataset.opt);
         quizSession.userAnswers[idx] = oIdx;
         if (!isExam) {
-          // Trong chế độ luyện theo chương, lưu tiến độ ngay khi trả lời đúng
+          const elapsedSec = (Date.now() - (quizSession.questionShownAt || Date.now())) / 1000;
+          const isOk = oIdx === q.ans;
+          quizSession.streak = isOk ? quizSession.streak + 1 : 0;
           quizSession.revealed[idx] = true;
-          if (oIdx === q.ans) {
-            const prog = loadQuizProgress();
+
+          const prog = loadQuizProgress();
+          const st = loadStudyStore();
+          if (isOk) {
             prog.correctIds[q.id] = true;
-            saveQuizProgress(prog);
-            if (typeof updateTreeProgressBadges === "function") updateTreeProgressBadges();
+            if (st.wrongIds[q.id]) delete st.wrongIds[q.id];
+          } else {
+            st.wrongIds[q.id] = true;
+            if (!st.quizStatus[q.id]) st.quizStatus[q.id] = "review";
+          }
+          saveQuizProgress(prog);
+          saveStudyStore(st);
+          if (typeof updateTreeProgressBadges === "function") updateTreeProgressBadges();
+          if (typeof updateStudyReminderBar === "function") updateStudyReminderBar();
+
+          if (typeof getMotivationalFeedback === "function") {
+            const fbObj = getMotivationalFeedback(isOk, elapsedSec, quizSession.streak);
+            quizSession.feedbackByIdx[idx] = fbObj;
+            if (typeof playFeedbackSfx === "function") playFeedbackSfx(fbObj.sfxType);
           }
         }
         renderQuizModal();
@@ -334,23 +488,30 @@ function renderQuizModal() {
     document.getElementById("qPrevBtn").addEventListener("click", () => {
       if (quizSession.currentIndex > 0) {
         quizSession.currentIndex -= 1;
+        quizSession.questionShownAt = Date.now();
         renderQuizModal();
       }
     });
     document.getElementById("qNextBtn").addEventListener("click", () => {
       if (quizSession.currentIndex < qs.length - 1) {
         quizSession.currentIndex += 1;
+        quizSession.questionShownAt = Date.now();
         renderQuizModal();
       }
     });
     return;
   }
 
-  // Màn hình kết quả + giải thích chi tiết từng câu
+  // Màn hình kết quả + giải thích chi tiết từng câu + đánh dấu Đã nhớ / Chưa nhớ
   if (quizSession.mode === "result") {
     const qs = quizSession.questions;
     const correctCount = qs.filter((q, i) => quizSession.userAnswers[i] === q.ans).length;
-    const score10 = ((correctCount / qs.length) * 10).toFixed(2);
+    const score10 = ((correctCount / Math.max(1, qs.length)) * 10).toFixed(2);
+    const cheerLine = Number(score10) >= 8
+      ? "🏆 Làm tốt lắm! Phong độ xuất sắc, tiếp tục giữ vững nhé!"
+      : Number(score10) >= 5
+        ? "👍 Khá tốt! Hãy ôn thêm các câu sai/chưa nhớ bên dưới để bứt phá!"
+        : "💪 Cố gắng lên nhé! Hệ thống đã lưu các câu sai để bạn ôn lại ngay.";
 
     const reviewHtml = qs.map((q, i) => {
       const chosen = quizSession.userAnswers[i];
@@ -358,6 +519,7 @@ function renderQuizModal() {
       const letters = ["A", "B", "C", "D"];
       const chosenText = chosen !== undefined ? `${letters[chosen]}. ${q.options[chosen]}` : "Chưa chọn";
       const rightText = `${letters[q.ans]}. ${q.options[q.ans]}`;
+      const memFlag = store.quizStatus[q.id] || "";
       return `
         <div class="review-item ${isOk ? "ok" : "err"}">
           <div class="review-head">
@@ -369,6 +531,10 @@ function renderQuizModal() {
             ${!isOk ? `<span> • Đáp án đúng: <strong style="color:#15803d;">${rightText}</strong></span>` : ""}
           </div>
           <div class="review-exp">💡 ${q.explain}</div>
+          <div class="review-mem-row">
+            <button class="btn mem-btn mem-ok res-mem-btn ${memFlag === "mastered" ? "active" : ""}" data-qid="${q.id}" data-status="mastered" type="button">✅ Đã nhớ</button>
+            <button class="btn mem-btn mem-rev res-mem-btn ${memFlag === "review" ? "active" : ""}" data-qid="${q.id}" data-status="review" type="button">🔁 Chưa nhớ</button>
+          </div>
         </div>
       `;
     }).join("");
@@ -378,9 +544,11 @@ function renderQuizModal() {
         <div>
           <h3>🎉 Kết Quả Bài Làm</h3>
           <p>Đúng <strong>${correctCount} / ${qs.length}</strong> câu • Điểm quy đổi: <strong class="score-big">${score10} / 10</strong></p>
+          <p style="margin-top:4px; color:#0f172a; font-weight:600;">${cheerLine}</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" id="resMenuBtn" type="button">← Về menu Ôn thi</button>
+          <button class="btn btn-quiz" id="resPlannerBtn" type="button">📅 Xem lộ trình bổ sung</button>
           <button class="btn btn-play-music" id="resRetryBtn" type="button">🔄 Làm lại đề 40 câu</button>
         </div>
       </div>
@@ -391,6 +559,16 @@ function renderQuizModal() {
       quizSession.mode = "menu";
       renderQuizModal();
     });
+    document.getElementById("resPlannerBtn").addEventListener("click", () => {
+      closeQuizModal();
+      if (typeof openPlannerModal === "function") openPlannerModal();
+    });
     document.getElementById("resRetryBtn").addEventListener("click", startFullExam40);
+    body.querySelectorAll(".res-mem-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setQuizMemoryFlag(btn.dataset.qid, btn.dataset.status);
+        renderQuizModal();
+      });
+    });
   }
 }

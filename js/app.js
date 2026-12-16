@@ -337,45 +337,129 @@ const fcChapterTag = document.getElementById("fcChapterTag");
 const fcQuestion = document.getElementById("fcQuestion");
 const fcAnswer = document.getElementById("fcAnswer");
 const fcFilterSelect = document.getElementById("fcFilterSelect");
+const fcStatusTag = document.getElementById("fcStatusTag");
+const fcFeedbackMsg = document.getElementById("fcFeedbackMsg");
+const fcMarkMasteredBtn = document.getElementById("fcMarkMasteredBtn");
+const fcMarkReviewBtn = document.getElementById("fcMarkReviewBtn");
 
 function getFilteredFlashcards() {
   const f = fcFilterSelect ? fcFilterSelect.value : "NEU_ALL";
+  const store = typeof loadStudyStore === "function" ? loadStudyStore() : { fcStatus: {} };
   if (f === "ALL") return FLASHCARDS;
   if (f === "NEU_ALL") return FLASHCARDS.filter(c => c.ch.startsWith("NEU •"));
   if (f === "SLIDE") return FLASHCARDS.filter(c => !c.ch.startsWith("NEU •"));
+  if (f === "NEED_REVIEW") return FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review");
+  if (f === "MASTERED") return FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered");
   return FLASHCARDS.filter(c => c.ch === f);
 }
 
+function updateFlashcardFilterCounts() {
+  if (!fcFilterSelect || typeof loadStudyStore !== "function") return;
+  const store = loadStudyStore();
+  const revCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review").length;
+  const okCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered").length;
+  const revOpt = fcFilterSelect.querySelector('option[value="NEED_REVIEW"]');
+  const okOpt = fcFilterSelect.querySelector('option[value="MASTERED"]');
+  if (revOpt) revOpt.textContent = `🔁 Thẻ chưa nhớ (${revCount})`;
+  if (okOpt) okOpt.textContent = `✅ Thẻ đã nhớ (${okCount})`;
+}
+
 function renderFlashcard() {
+  updateFlashcardFilterCounts();
   const list = getFilteredFlashcards();
-  if (!list.length) return;
+  const store = typeof loadStudyStore === "function" ? loadStudyStore() : { fcStatus: {} };
+  const totalOk = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered").length;
+  const totalRev = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review").length;
+  fcMastered.textContent = `Đã nhớ: ${totalOk} • Chưa nhớ: ${totalRev}`;
+
+  if (!list.length) {
+    flashcardCard.classList.remove("flipped");
+    fcCounter.textContent = "0 / 0";
+    fcChapterTag.textContent = "Danh sách trống";
+    fcQuestion.textContent = "Tuyệt vời! Hiện chưa có thẻ nào trong mục lọc này. Bạn hãy chọn bộ thẻ khác ở menu phía trên nhé.";
+    fcAnswer.textContent = "Chọn 'Tất cả (87 thẻ)' hoặc 'FIT-NEU CNTT1140' để tiếp tục ôn tập.";
+    if (fcStatusTag) {
+      fcStatusTag.textContent = "Không có thẻ";
+      fcStatusTag.className = "fc-status-pill";
+    }
+    if (fcMarkMasteredBtn) fcMarkMasteredBtn.classList.remove("active");
+    if (fcMarkReviewBtn) fcMarkReviewBtn.classList.remove("active");
+    return;
+  }
+
   if (state.fcIndex >= list.length) state.fcIndex = 0;
   const card = list[state.fcIndex];
   const globalIdx = FLASHCARDS.indexOf(card);
   state.fcVisited.add(globalIdx);
-  const visitedInList = list.filter(c => state.fcVisited.has(FLASHCARDS.indexOf(c))).length;
+
+  const memState = store.fcStatus[card.fcId] || "";
+  if (fcStatusTag) {
+    fcStatusTag.className = "fc-status-pill " + (memState === "mastered" ? "ok" : memState === "review" ? "rev" : "");
+    fcStatusTag.textContent = memState === "mastered"
+      ? "✅ Đã nhớ"
+      : memState === "review"
+        ? "🔁 Chưa nhớ (cần xem lại)"
+        : "🆕 Chưa đánh dấu";
+  }
+  if (fcMarkMasteredBtn) fcMarkMasteredBtn.classList.toggle("active", memState === "mastered");
+  if (fcMarkReviewBtn) fcMarkReviewBtn.classList.toggle("active", memState === "review");
 
   flashcardCard.classList.remove("flipped");
   fcCounter.textContent = `Thẻ ${state.fcIndex + 1} / ${list.length}`;
-  fcMastered.textContent = `Đã ôn: ${visitedInList} / ${list.length} thẻ`;
   fcChapterTag.textContent = card.ch;
   fcQuestion.textContent = card.q;
   fcAnswer.textContent = card.a;
 }
 
+function setFlashcardStatus(status) {
+  const list = getFilteredFlashcards();
+  if (!list.length || typeof loadStudyStore !== "function") return;
+  const card = list[state.fcIndex];
+  const store = loadStudyStore();
+  if (store.fcStatus[card.fcId] === status) {
+    delete store.fcStatus[card.fcId];
+    if (fcFeedbackMsg) fcFeedbackMsg.textContent = "Đã bỏ đánh dấu thẻ.";
+  } else {
+    store.fcStatus[card.fcId] = status;
+    if (status === "mastered") {
+      if (typeof playFeedbackSfx === "function") playFeedbackSfx("correct");
+      if (fcFeedbackMsg) fcFeedbackMsg.textContent = "🎉 Làm tốt lắm! Đã đánh dấu Đã nhớ!";
+    } else {
+      if (typeof playFeedbackSfx === "function") playFeedbackSfx("wrong");
+      if (fcFeedbackMsg) fcFeedbackMsg.textContent = "💪 Đã đánh dấu Chưa nhớ — cố gắng nhé!";
+    }
+  }
+  saveStudyStore(store);
+  if (typeof updateStudyReminderBar === "function") updateStudyReminderBar();
+  renderFlashcard();
+}
+
 function openFlashcardRandom() {
+  if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
   const list = getFilteredFlashcards();
   state.fcIndex = Math.floor(Math.random() * Math.max(1, list.length));
   renderFlashcard();
   flashcardModal.classList.add("open");
 }
 
+function openFlashcardByFilter(filterVal) {
+  if (fcFilterSelect) fcFilterSelect.value = filterVal;
+  if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
+  state.fcIndex = 0;
+  renderFlashcard();
+  flashcardModal.classList.add("open");
+}
+
 if (fcFilterSelect) {
   fcFilterSelect.addEventListener("change", () => {
+    if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
     state.fcIndex = 0;
     renderFlashcard();
   });
 }
+
+if (fcMarkMasteredBtn) fcMarkMasteredBtn.addEventListener("click", () => setFlashcardStatus("mastered"));
+if (fcMarkReviewBtn) fcMarkReviewBtn.addEventListener("click", () => setFlashcardStatus("review"));
 
 document.getElementById("openFlashcardBtn").addEventListener("click", openFlashcardRandom);
 document.getElementById("closeFlashcardBtn").addEventListener("click", () => flashcardModal.classList.remove("open"));
@@ -385,12 +469,16 @@ flashcardModal.addEventListener("click", (e) => {
 flashcardCard.addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
 document.getElementById("fcFlipBtn").addEventListener("click", () => flashcardCard.classList.toggle("flipped"));
 document.getElementById("fcNextBtn").addEventListener("click", () => {
+  if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
   const list = getFilteredFlashcards();
+  if (!list.length) return;
   state.fcIndex = (state.fcIndex + 1) % list.length;
   renderFlashcard();
 });
 document.getElementById("fcRandomBtn").addEventListener("click", () => {
+  if (fcFeedbackMsg) fcFeedbackMsg.textContent = "";
   const list = getFilteredFlashcards();
+  if (!list.length) return;
   let next = state.fcIndex;
   while (next === state.fcIndex && list.length > 1) {
     next = Math.floor(Math.random() * list.length);
@@ -972,6 +1060,15 @@ document.getElementById("calcModal").addEventListener("click", (e) => {
 document.getElementById("presentationBtn").addEventListener("click", () => togglePresentationMode());
 document.getElementById("exitPresBtn").addEventListener("click", () => togglePresentationMode(false));
 
+const openPlannerBtn = document.getElementById("openPlannerBtn");
+const closePlannerBtn = document.getElementById("closePlannerBtn");
+const plannerModalEl = document.getElementById("plannerModal");
+if (openPlannerBtn) openPlannerBtn.addEventListener("click", () => { if (typeof openPlannerModal === "function") openPlannerModal(); });
+if (closePlannerBtn) closePlannerBtn.addEventListener("click", () => { if (typeof closePlannerModal === "function") closePlannerModal(); });
+if (plannerModalEl) plannerModalEl.addEventListener("click", (e) => {
+  if (e.target.id === "plannerModal" && typeof closePlannerModal === "function") closePlannerModal();
+});
+
 /* Menu thu gọn cho tablet / điện thoại + danh sách trỏ xuống trên thanh header */
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const headerControlsBar = document.getElementById("headerControlsBar");
@@ -1035,3 +1132,4 @@ updateActiveHighlights();
 renderPinnedSelection();
 initSnow();
 initNightSkyCanvas();
+if (typeof initStudyReminders === "function") initStudyReminders();

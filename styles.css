@@ -273,6 +273,12 @@ body {
   color: #4c1d95;
 }
 
+.btn-planner {
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  border-color: #f97316;
+  color: #9a3412;
+}
+
 .btn-pres.on {
   background: #0f172a;
   color: #ffffff;
@@ -1365,6 +1371,324 @@ body.presentation-mode .pres-hud {
   padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; color: #1e293b;
 }
 
+/* ================= NHẮC ÔN TẬP, ĐÁNH DẤU NHỚ & LỘ TRÌNH ÔN THI ================= */
+.study-reminder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border: 1px solid #fdba74;
+  border-left: 4px solid #ea580c;
+  border-radius: 14px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  font-size: 0.83rem;
+  color: #7c2d12;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.1);
+}
+.reminder-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 240px;
+}
+.reminder-bell { font-size: 1.05rem; }
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rem-close-btn {
+  background: transparent;
+  border: none;
+  color: #9a3412;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px 6px;
+}
+
+.fc-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.fc-status-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+.fc-status-pill.ok { background: #dcfce7; border-color: #4ade80; color: #166534; }
+.fc-status-pill.rev { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+.fc-feedback-msg {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.mem-btn { font-size: 0.77rem; padding: 5px 10px; }
+.mem-ok.active { background: #16a34a; border-color: #15803d; color: #ffffff; }
+.mem-rev.active { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+
+.q-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.q-memory-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.q-source-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.quiz-ch-submeta {
+  font-size: 0.76rem;
+  color: #475569;
+  margin-bottom: 7px;
+}
+.quiz-cheer-banner {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  animation: popIn 0.2s ease-out;
+}
+.quiz-cheer-banner.ok {
+  background: linear-gradient(135deg, #dcfce7, #fef3c7);
+  border: 1px solid #4ade80;
+  color: #14532d;
+}
+.quiz-cheer-banner.err {
+  background: linear-gradient(135deg, #fef2f2, #fff7ed);
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+.review-mem-row {
+  margin-top: 8px;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Modal Lộ trình & Thời gian biểu */
+.planner-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.planner-stat-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #334155;
+}
+.planner-stat-box span {
+  display: block;
+  font-size: 0.73rem;
+  color: #64748b;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+.planner-config-card {
+  background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+}
+.planner-config-card h3,
+.planner-section h3 {
+  font-size: 0.98rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.planner-sub {
+  font-size: 0.81rem;
+  color: #475569;
+  margin-bottom: 10px;
+}
+.planner-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.planner-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+.planner-form-grid input[type="date"],
+.planner-form-grid input[type="time"],
+.planner-form-grid select {
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.83rem;
+}
+.notif-ok-tag {
+  font-size: 0.74rem;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.planner-section { margin-top: 16px; }
+.roadmap-list { display: flex; flex-direction: column; gap: 9px; }
+.roadmap-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+.roadmap-step.done {
+  background: #f0fdf4;
+  border-color: #86efac;
+  opacity: 0.88;
+}
+.roadmap-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369a1;
+  min-width: 130px;
+  cursor: pointer;
+}
+.roadmap-content { flex: 1; min-width: 220px; }
+.roadmap-content h4 { font-size: 0.88rem; color: #0f172a; margin-bottom: 2px; }
+.roadmap-content p { font-size: 0.79rem; color: #475569; line-height: 1.4; }
+
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+}
+.gap-card {
+  border-radius: 12px;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.gap-card.gap-high { border-left: 4px solid #dc2626; background: #fef2f2; }
+.gap-card.gap-mid { border-left: 4px solid #d97706; background: #fffbeb; }
+.gap-card.gap-ok { border-left: 4px solid #16a34a; background: #f0fdf4; }
+.gap-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+}
+.gap-pill {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+.gap-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.77rem;
+  color: #334155;
+}
+.gap-warn { color: #dc2626; }
+.gap-missing { font-size: 0.77rem; color: #475569; line-height: 1.42; }
+.gap-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+
+.tt-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tt-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.tt-add-bar select,
+.tt-add-bar input[type="time"],
+.tt-add-bar input[type="text"] {
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.81rem;
+}
+.tt-add-bar input[type="text"] { flex: 1; min-width: 190px; }
+.tt-list { display: flex; flex-direction: column; gap: 6px; }
+.tt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.81rem;
+}
+.tt-row.done { background: #dcfce7; border-color: #86efac; text-decoration: line-through; opacity: 0.82; }
+.tt-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.tt-day { color: #0369a1; }
+.tt-time { color: #b45309; }
+.tt-topic { flex: 1; color: #0f172a; min-width: 180px; }
+.tt-del-btn {
+  background: transparent;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
 /* ================= RESPONSIVE MỌI THIẾT BỊ ================= */
 @media (max-width: 1280px) {
   .header-inner {
@@ -1468,6 +1792,10 @@ body.presentation-mode .pres-hud {
   .main-grid,
   .calc-grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .planner-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .knowledge-panel {
@@ -1668,7 +1996,9 @@ body.presentation-mode .pres-hud {
   }
 
   .quiz-ch-grid,
-  .metric-boxes {
+  .metric-boxes,
+  .planner-summary-grid,
+  .gap-grid {
     grid-template-columns: 1fr;
   }
 

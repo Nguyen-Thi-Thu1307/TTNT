@@ -31,9 +31,10 @@
         </div>
 
         <div class="header-action-group study-group">
-          <button id="openQuizBtn" class="btn btn-quiz" type="button" title="Ôn thi theo chương &amp; Đề 40 câu / 60 phút">📝 Ôn thi 40 câu</button>
-          <button id="openCalcBtn" class="btn btn-calc" type="button" title="Máy tính Hopfield, Suy diễn &amp; Tập mờ">🧮 Máy tính AI</button>
+          <button id="openQuizBtn" class="btn btn-quiz" type="button" title="Ôn thi theo chương &amp; Đề 40 câu / 60 phút">📝 Ôn thi</button>
+          <button id="openCalcBtn" class="btn btn-calc" type="button" title="Máy tính Hopfield, Suy diễn &amp; Tập mờ">🧮 Máy tính</button>
           <button id="openFlashcardBtn" class="btn btn-star" type="button" title="Chế độ ôn nhanh 87 Flashcard">⭐ Flashcard</button>
+          <button id="openPlannerBtn" class="btn btn-planner" type="button" title="Lộ trình ôn thi, thời gian biểu &amp; nhắc nhở">📅 Lộ trình</button>
         </div>
 
         <div class="header-action-group ambient-group">
@@ -55,6 +56,9 @@
   </header>
 
   <div class="app-shell">
+
+    <!-- BANNER NHẮC NHỞ ÔN TẬP THÔNG MINH -->
+    <div id="studyReminderBar" class="study-reminder-bar" style="display:none;" role="status" aria-live="polite"></div>
 
     <!-- THANH CHUYỂN NHANH & GỢI Ý TỪ KHÓA -->
     <div class="quick-strip">
@@ -199,6 +203,8 @@
         <select id="fcFilterSelect" class="music-select" aria-label="Lọc bộ Flashcard">
           <option value="NEU_ALL" selected>FIT-NEU CNTT1140 (71 câu)</option>
           <option value="ALL">Tất cả (87 thẻ)</option>
+          <option value="NEED_REVIEW">🔁 Thẻ chưa nhớ (cần xem lại)</option>
+          <option value="MASTERED">✅ Thẻ đã nhớ</option>
           <option value="SLIDE">Tóm tắt Slide Ch.1–6 (16 thẻ)</option>
           <option value="NEU • Tổng quan TTNT">NEU • Tổng quan TTNT (10)</option>
           <option value="NEU • Tác tử thông minh">NEU • Tác tử thông minh (11)</option>
@@ -207,10 +213,14 @@
           <option value="NEU • Tri thức & Suy diễn">NEU • Tri thức &amp; Suy diễn (10)</option>
           <option value="NEU • Học máy, MNR & Mờ">NEU • Học máy, MNR &amp; Mờ (15)</option>
         </select>
-        <div style="display:flex; gap:12px; align-items:center;">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <span id="fcCounter">Thẻ 1 / 71</span>
-          <span id="fcMastered">Đã ôn: 0 thẻ</span>
+          <span id="fcMastered">Đã nhớ: 0 • Chưa nhớ: 0</span>
         </div>
+      </div>
+      <div class="fc-status-row">
+        <span id="fcStatusTag" class="fc-status-pill">Chưa đánh dấu</span>
+        <span id="fcFeedbackMsg" class="fc-feedback-msg"></span>
       </div>
       <div class="flashcard-scene">
         <div class="flashcard-card" id="flashcardCard">
@@ -227,11 +237,15 @@
         </div>
       </div>
       <div class="modal-actions">
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" id="fcFlipBtn" type="button">🔄 Lật thẻ</button>
-          <button class="btn" id="fcRandomBtn" type="button">🎲 Rút ngẫu nhiên</button>
+          <button class="btn" id="fcRandomBtn" type="button">🎲 Ngẫu nhiên</button>
+          <button class="btn btn-star" id="fcNextBtn" type="button">Tiếp ➜</button>
         </div>
-        <button class="btn btn-star" id="fcNextBtn" type="button">Thẻ tiếp theo ➜</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn mem-btn mem-rev" id="fcMarkReviewBtn" type="button">🔁 Chưa nhớ</button>
+          <button class="btn mem-btn mem-ok" id="fcMarkMasteredBtn" type="button">✅ Đã nhớ</button>
+        </div>
       </div>
     </div>
   </div>
@@ -258,7 +272,19 @@
     </div>
   </div>
 
+  <!-- MODAL LỘ TRÌNH, THỜI GIAN BIỂU & PHÂN TÍCH KIẾN THỨC -->
+  <div class="modal-backdrop" id="plannerModal" role="dialog" aria-modal="true" aria-labelledby="plannerTitle">
+    <div class="wide-modal">
+      <div class="modal-header">
+        <h2 id="plannerTitle">📅 Lộ Trình Ôn Thi, Thời Gian Biểu &amp; Nhắc Nhở Thông Minh</h2>
+        <button class="modal-close" id="closePlannerBtn" title="Đóng">✕</button>
+      </div>
+      <div id="plannerModalBody"></div>
+    </div>
+  </div>
+
   <script defer src="js/data.js"></script>
+  <script defer src="js/planner.js"></script>
   <script defer src="js/quiz.js"></script>
   <script defer src="js/calculators.js"></script>
   <script defer src="js/tree.js"></script>
