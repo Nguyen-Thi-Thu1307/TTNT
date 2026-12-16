@@ -34,6 +34,7 @@ function loadStudyStore() {
     autoShuffle: true,
     planner: {
       configured: false,
+      examCompleted: false,
       examDate: getDefaultExamDateStr(7),
       dailyMinutes: 45,
       reminderTime: "20:00",
@@ -55,6 +56,7 @@ function loadStudyStore() {
       autoShuffle: parsed.autoShuffle !== undefined ? Boolean(parsed.autoShuffle) : true,
       planner: {
         configured: Boolean(parsed.planner?.configured),
+        examCompleted: Boolean(parsed.planner?.examCompleted),
         examDate: parsed.planner?.examDate || fallback.planner.examDate,
         dailyMinutes: Number(parsed.planner?.dailyMinutes) || 45,
         reminderTime: parsed.planner?.reminderTime || "20:00",
@@ -565,17 +567,21 @@ function renderPlannerModal() {
     </div>
   `).join("");
 
+  const isExamFinished = p.examCompleted || (p.configured && daysLeft < 0);
+
   const daysText = !p.configured
     ? "Chưa thiết lập (đang xem mẫu 7 ngày)"
-    : daysLeft > 0
-      ? `Còn <strong>${daysLeft} ngày</strong> tới ngày thi (${p.examDate})`
-      : daysLeft === 0
-        ? "<strong>Hôm nay là ngày thi dự kiến!</strong>"
-        : `Đã qua ngày thi dự kiến (${p.examDate}) — cập nhật ngày mới bên dưới`;
+    : isExamFinished
+      ? `🎓 <strong>Đã thi xong</strong> (${p.examDate}) — Đã tắt nhắc lịch`
+      : daysLeft > 0
+        ? `Còn <strong>${daysLeft} ngày</strong> tới ngày thi (${p.examDate})`
+        : "<strong>Hôm nay là ngày thi dự kiến!</strong>";
 
   const onboardingNoteHtml = !p.configured
     ? `<div class="planner-welcome-note">👋 Bạn chưa thiết lập kế hoạch cá nhân — hãy chọn <strong>Ngày thi dự kiến</strong>, <strong>Thời lượng học/ngày</strong> bên dưới rồi bấm <strong>Lưu &amp; Cập nhật lộ trình</strong> để bật nhắc nhở và đếm ngược chuẩn xác!</div>`
-    : "";
+    : isExamFinished
+      ? `<div class="planner-welcome-note">🎓 <strong>Chúc mừng bạn đã thi xong!</strong> Hệ thống đã tự động tắt toàn bộ thông báo nhắc lịch. Nếu bạn có kỳ thi mới, hãy chọn ngày thi mới bên dưới rồi bấm <strong>Lưu &amp; Cập nhật lộ trình</strong>.</div>`
+      : "";
 
   body.innerHTML = `
     ${onboardingNoteHtml}
@@ -633,6 +639,9 @@ function renderPlannerModal() {
       </div>
       <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-quiz" id="savePlannerCfgBtn" type="button">💾 Lưu &amp; Cập nhật lộ trình</button>
+        ${p.configured && !isExamFinished
+          ? `<button class="btn" id="markExamDoneBtn" type="button">🎓 Đã thi xong (Tắt nhắc)</button>`
+          : ""}
         ${totalFcReview > 0
           ? `<button class="btn btn-star planner-act-btn" data-type="fc_review" data-param="" type="button">⭐ Ôn ${totalFcReview} Flashcard chưa nhớ</button>`
           : ""}
@@ -677,8 +686,10 @@ function renderPlannerModal() {
 
   document.getElementById("savePlannerCfgBtn").addEventListener("click", () => {
     const s = loadStudyStore();
+    const newDate = document.getElementById("plExamDate").value || getDefaultExamDateStr(7);
     s.planner.configured = true;
-    s.planner.examDate = document.getElementById("plExamDate").value || getDefaultExamDateStr(7);
+    s.planner.examDate = newDate;
+    s.planner.examCompleted = getDaysUntilExam(newDate) < 0;
     s.planner.dailyMinutes = Number(document.getElementById("plDailyMinutes").value) || 45;
     s.planner.reminderTime = document.getElementById("plReminderTime").value || "20:00";
     s.planner.reminderEnabled = Boolean(document.getElementById("plReminderEnabled").checked);
@@ -686,6 +697,18 @@ function renderPlannerModal() {
     updateStudyReminderBar(true);
     renderPlannerModal();
   });
+
+  const markDoneBtn = document.getElementById("markExamDoneBtn");
+  if (markDoneBtn) {
+    markDoneBtn.addEventListener("click", () => {
+      const s = loadStudyStore();
+      s.planner.configured = true;
+      s.planner.examCompleted = true;
+      saveStudyStore(s);
+      updateStudyReminderBar();
+      renderPlannerModal();
+    });
+  }
 
   const reqNotifBtn = document.getElementById("reqBrowserNotifBtn");
   if (reqNotifBtn) {
@@ -795,6 +818,11 @@ function updateStudyReminderBar(forceShow = false) {
 
   bar.classList.remove("onboarding");
   const daysLeft = getDaysUntilExam(store.planner.examDate);
+  // Thi xong rồi (đã qua ngày thi hoặc người dùng đã đánh dấu thi xong) -> tắt hẳn nhắc lịch
+  if (store.planner.examCompleted || daysLeft < 0) {
+    bar.style.display = "none";
+    return;
+  }
   const gaps = analyzeChapterGaps();
   const weakest = [...gaps].sort((a, b) => b.priorityScore - a.priorityScore)[0];
   const reviewNeed = gaps.reduce((s, g) => s + g.needReviewCount, 0);
