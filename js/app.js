@@ -899,6 +899,33 @@ document.getElementById("calcModal").addEventListener("click", (e) => {
 document.getElementById("presentationBtn").addEventListener("click", () => togglePresentationMode());
 document.getElementById("exitPresBtn").addEventListener("click", () => togglePresentationMode(false));
 
+/* Menu thu gọn cho tablet / điện thoại trên thanh header full-width */
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const headerControlsBar = document.getElementById("headerControlsBar");
+
+function setMobileMenuOpen(open) {
+  if (!mobileMenuBtn || !headerControlsBar) return;
+  headerControlsBar.classList.toggle("open", open);
+  mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  mobileMenuBtn.textContent = open ? "✕ Đóng" : "☰ Công cụ";
+}
+
+if (mobileMenuBtn && headerControlsBar) {
+  mobileMenuBtn.addEventListener("click", () => {
+    setMobileMenuOpen(!headerControlsBar.classList.contains("open"));
+  });
+
+  headerControlsBar.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (window.innerWidth <= 980) setMobileMenuOpen(false);
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 980) setMobileMenuOpen(false);
+  });
+}
+
 /* --------------------------------------------------------------------------
  * KHỞI CHẠY ỨNG DỤNG
  * -------------------------------------------------------------------------- */

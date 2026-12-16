@@ -9,17 +9,20 @@
 <body class="lights-active">
   <canvas id="snowCanvas"></canvas>
 
-  <div class="app-shell">
-    <!-- STICKY HEADER -->
-    <header class="top-header">
-      <div class="brand">
-        <div class="brand-badge">🎄</div>
-        <div>
-          <h1>Cây Thông Noel Kiến Thức — Trí Tuệ Nhân Tạo</h1>
+  <!-- STICKY FULL-WIDTH HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand">
+          <div class="brand-badge">🎄</div>
+          <div>
+            <h1>Cây Thông Noel Kiến Thức — Trí Tuệ Nhân Tạo</h1>
+          </div>
         </div>
+        <button id="mobileMenuBtn" class="btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="headerControlsBar">☰ Công cụ</button>
       </div>
 
-      <div class="controls-bar">
+      <div id="headerControlsBar" class="controls-bar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input id="searchInput" type="text" placeholder="Tìm từ khóa: Hopfield, PEAS, Wong.H, mờ..." />
@@ -33,7 +36,10 @@
         <button id="scrollMindmapBtn" class="btn btn-mindmap" type="button">🗺️ Mind Map</button>
         <button id="openFlashcardBtn" class="btn btn-star" type="button">⭐ Flashcard</button>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <div class="app-shell">
 
     <!-- THANH CHUYỂN NHANH & GỢI Ý TỪ KHÓA -->
     <div class="quick-strip">
