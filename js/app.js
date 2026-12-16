@@ -37,18 +37,31 @@ function buildChapterNav() {
   });
 }
 
+function ensureKnowledgeTopVisible() {
+  if (!panelEl) return;
+  panelEl.scrollTop = 0;
+  const header = document.querySelector(".top-header");
+  const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+  const panelRect = panelEl.getBoundingClientRect();
+  if (panelRect.top < headerBottom + 4 || (window.innerWidth <= 980 && panelRect.top > window.innerHeight * 0.72)) {
+    scrollToKnowledgeContent();
+  }
+}
+
 function selectOrnament(chId, ornId) {
   state.selectedGiftId = null;
   state.selectedChapterId = chId;
   state.selectedOrnamentId = ornId;
   updateActiveHighlights();
   renderPinnedSelection();
+  ensureKnowledgeTopVisible();
 }
 
 function selectGift(giftId) {
   state.selectedGiftId = giftId;
   updateActiveHighlights();
   renderPinnedSelection();
+  ensureKnowledgeTopVisible();
 }
 
 function renderPinnedSelection() {
@@ -166,6 +179,7 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
   if (calcBtn) {
     calcBtn.addEventListener("click", () => openCalcModal(calcBtn.dataset.tab));
   }
+  panelEl.scrollTop = 0;
 }
 
 function renderGiftCard(gift) {
@@ -207,6 +221,7 @@ function renderGiftCard(gift) {
 
   document.getElementById("giftOpenQuizBtn").addEventListener("click", () => openQuizModal());
   document.getElementById("giftOpenCalcBtn").addEventListener("click", () => openCalcModal());
+  panelEl.scrollTop = 0;
 }
 
 /* --------------------------------------------------------------------------

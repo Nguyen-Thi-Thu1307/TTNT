@@ -1791,6 +1791,11 @@ mark.hl {
     min-width: 0;
     margin-left: 0;
   }
+
+  .knowledge-panel {
+    top: 122px;
+    max-height: calc(100vh - 136px);
+  }
 }
 
 @media (max-width: 980px) {
