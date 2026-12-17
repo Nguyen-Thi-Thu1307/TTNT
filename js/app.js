@@ -136,7 +136,7 @@ function renderKnowledgeCard(chapter, ornament, isPreview) {
   const detailsHtml = Array.isArray(ornament.details) && ornament.details.length
     ? `
       <div class="section-block">
-        <div class="section-heading">🔬 Chi tiết slide &amp; Ranh giới hay hỏi thi</div>
+        <div class="section-heading">🔬 Chi tiết mở rộng &amp; Ranh giới hay hỏi thi</div>
         <div class="detail-stack">
           ${ornament.details.map((sec, sIdx) => `
             <details class="detail-card" ${sIdx === 0 ? "open" : ""}>
@@ -402,7 +402,7 @@ toggleLightsBtn.addEventListener("click", () => {
 });
 
 /* --------------------------------------------------------------------------
- * 4. FLASHCARD NGÔI SAO (BỘ SLIDE + 71 CÂU FIT-NEU CNTT1140)
+ * 4. FLASHCARD NGÔI SAO (TÓM TẮT LÝ THUYẾT + 71 CÂU TRẮC NGHIỆM)
  * -------------------------------------------------------------------------- */
 const flashcardModal = document.getElementById("flashcardModal");
 const flashcardCard = document.getElementById("flashcardCard");
@@ -418,11 +418,11 @@ const fcMarkMasteredBtn = document.getElementById("fcMarkMasteredBtn");
 const fcMarkReviewBtn = document.getElementById("fcMarkReviewBtn");
 
 function getFilteredFlashcards() {
-  const f = fcFilterSelect ? fcFilterSelect.value : "NEU_ALL";
+  const f = fcFilterSelect ? fcFilterSelect.value : "BANK_ALL";
   const store = typeof loadStudyStore === "function" ? loadStudyStore() : { fcStatus: {} };
   if (f === "ALL") return FLASHCARDS;
-  if (f === "NEU_ALL") return FLASHCARDS.filter(c => c.ch.startsWith("NEU •"));
-  if (f === "SLIDE") return FLASHCARDS.filter(c => !c.ch.startsWith("NEU •"));
+  if (f === "BANK_ALL") return FLASHCARDS.filter(c => c.isBank);
+  if (f === "THEORY") return FLASHCARDS.filter(c => !c.isBank);
   if (f === "NEED_REVIEW") return FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review");
   if (f === "MASTERED") return FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered");
   return FLASHCARDS.filter(c => c.ch === f);
@@ -433,16 +433,16 @@ function updateFlashcardFilterCounts() {
   const store = loadStudyStore();
   const revCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "review").length;
   const okCount = FLASHCARDS.filter(c => store.fcStatus[c.fcId] === "mastered").length;
-  const slideCount = FLASHCARDS.filter(c => !c.ch.startsWith("NEU •")).length;
-  const neuCount = FLASHCARDS.filter(c => c.ch.startsWith("NEU •")).length;
+  const theoryCount = FLASHCARDS.filter(c => !c.isBank).length;
+  const bankCount = FLASHCARDS.filter(c => c.isBank).length;
   const allOpt = fcFilterSelect.querySelector('option[value="ALL"]');
-  const slideOpt = fcFilterSelect.querySelector('option[value="SLIDE"]');
-  const neuOpt = fcFilterSelect.querySelector('option[value="NEU_ALL"]');
+  const theoryOpt = fcFilterSelect.querySelector('option[value="THEORY"]');
+  const bankOpt = fcFilterSelect.querySelector('option[value="BANK_ALL"]');
   const revOpt = fcFilterSelect.querySelector('option[value="NEED_REVIEW"]');
   const okOpt = fcFilterSelect.querySelector('option[value="MASTERED"]');
   if (allOpt) allOpt.textContent = `Tất cả (${FLASHCARDS.length} thẻ)`;
-  if (slideOpt) slideOpt.textContent = `Tóm tắt & Chi tiết Slide (${slideCount} thẻ)`;
-  if (neuOpt) neuOpt.textContent = `FIT-NEU CNTT1140 (${neuCount} câu)`;
+  if (theoryOpt) theoryOpt.textContent = `Tóm tắt lý thuyết (${theoryCount} thẻ)`;
+  if (bankOpt) bankOpt.textContent = `Ngân hàng trắc nghiệm (${bankCount} câu)`;
   if (revOpt) revOpt.textContent = `🔁 Thẻ chưa nhớ (${revCount})`;
   if (okOpt) okOpt.textContent = `✅ Thẻ đã nhớ (${okCount})`;
 }
@@ -460,7 +460,7 @@ function renderFlashcard() {
     fcCounter.textContent = "0 / 0";
     fcChapterTag.textContent = "Danh sách trống";
     fcQuestion.textContent = "Tuyệt vời! Hiện chưa có thẻ nào trong mục lọc này. Bạn hãy chọn bộ thẻ khác ở menu phía trên nhé.";
-    fcAnswer.textContent = "Chọn 'Tất cả (87 thẻ)' hoặc 'FIT-NEU CNTT1140' để tiếp tục ôn tập.";
+    fcAnswer.textContent = "Chọn 'Tất cả (87 thẻ)' hoặc 'Ngân hàng trắc nghiệm' để tiếp tục ôn tập.";
     if (fcStatusTag) {
       fcStatusTag.textContent = "Không có thẻ";
       fcStatusTag.className = "fc-status-pill";

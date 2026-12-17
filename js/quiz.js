@@ -318,7 +318,7 @@ function renderQuizModal() {
       <div class="quiz-menu-banner">
         <div>
           <h3>⏱️ Đề Thi Thử Tổng Hợp (40 Câu / 60 Phút)</h3>
-          <p>Ngân hàng gồm <strong>${totalAll} câu</strong> (${QUIZ_BANK.filter(q => !q.source).length} câu Slide &amp; bẫy chi tiết + ${QUIZ_BANK.filter(q => q.source === "FIT-NEU CNTT1140").length} câu FIT-NEU CNTT1140) trải đều Chương 1 → 6.</p>
+          <p>Ngân hàng gồm <strong>${totalAll} câu</strong> (${QUIZ_BANK.filter(q => !q.source).length} câu lý thuyết &amp; bẫy thi + ${QUIZ_BANK.filter(q => q.source === "Trắc nghiệm tổng hợp").length} câu trắc nghiệm tổng hợp) trải đều Chương 1 → 6.</p>
           <p class="quiz-best-note">${bestText}</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
@@ -449,7 +449,7 @@ function renderQuizModal() {
         <div class="q-meta-row">
           <div class="q-meta">
             Câu ${idx + 1} / ${qs.length} • ${chObj ? chObj.shortNav : ""}
-            <span class="q-source-tag">${q.source || "Slide bài giảng"}</span>
+            <span class="q-source-tag">${q.source || "Lý thuyết trọng tâm"}</span>
             ${store.autoShuffle !== false ? `<span class="q-shuffle-tag">🔀 Đã đảo</span>` : ""}
           </div>
           <div class="q-memory-actions">

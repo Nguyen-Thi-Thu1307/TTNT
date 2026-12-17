@@ -1,6 +1,6 @@
 /* ============================================================================
  * MÁY TÍNH THUẬT TOÁN BỎ TÚI (HOPFIELD, SUY DIỄN TIẾN/LÙI, ĐÁNH GIÁ & TẬP MỜ)
- * Bám sát quy ước và bài tập ví dụ trong Slide Chương 5 & Chương 6
+ * Bám sát quy ước và bài tập ví dụ Chương 5 & Chương 6
  * ============================================================================ */
 
 const calcState = {
@@ -148,7 +148,7 @@ function stepHopfield() {
 }
 
 /* --------------------------------------------------------------------------
- * 2. BỘ GIẢI SUY DIỄN TIẾN & SUY DIỄN LÙI (THEO SLIDE CHƯƠNG 5)
+ * 2. BỘ GIẢI SUY DIỄN TIẾN & SUY DIỄN LÙI (CHƯƠNG 5)
  * -------------------------------------------------------------------------- */
 function parseRules(text) {
   const rules = [];
